@@ -121,3 +121,28 @@ All runs use 16 threads unless the row is a thread-scaling row.
 - **Kraken2 is not built from source.** Upstream has no 2.17.2 tag, and the 2.17.1 source build gave broken databases on this machine before.
 - **Small contigs get no reads.** ART rounds reads per contig, so contigs shorter than about 2·L/f get none. This mostly affects the scaffold-level *L. sinapis* and yeast assemblies.
 - **A 10-genome panel is a screening setup.** Kraken2 and Kun-peng are built for large reference databases, and this benchmark does not test that.
+
+## Addendum: FastQ Screen (2026-11-30)
+
+Added after the six tools above had run. This addendum, the converter `calls_fqscreen.py` and the `aggregate.py` entry are committed before FastQ Screen runs on any benchmark set.
+
+**Version:** FastQ Screen 0.16.0 with Bowtie2 2.5.5, from bioconda. They run in their own conda env, because they conflict with the pinned simulation env.
+
+**Sets:** the 27 sets and the timing set are regenerated with the same scripts, seeds and env. Before FastQ Screen runs, each regenerated truth file must match the committed one byte for byte. One bycatch rerun (L150_mid_s2, same commit 4b937e8) must reproduce its committed count table. If either check fails, the run stops.
+
+**Commands:**
+- Index: `bowtie2-build --threads 16`, one index per genome in `genomes_cod10.tsv`. The conf has one `DATABASE` line per genome, in list order.
+- Screen: `fastq_screen --aligner bowtie2 --threads 16 --tag --force` on R1 and on R2 separately. `--tag` implies `--subset 0`, so every read is screened. Aligner settings are FastQ Screen's defaults: `-k 2 --very-fast-local`.
+
+**Category mapping (`calls_fqscreen.py`):**
+- A pair's genomes are those hit by either mate.
+- Exactly one genome hit → that organism. A pair hitting only cod is `cod`.
+- No hit, or two or more genomes hit → `unassigned`.
+
+**Thresholds:** FastQ Screen has no threshold to sweep. Seed 1 is run but picks nothing.
+
+**Resources:** as for the other tools: index build time and size; 3 timed runs at 16 threads on the timing set, plus 1 and 4 threads. A timed run covers both mates.
+
+**Known limits, stated in advance:**
+- FastQ Screen is not pair-aware. The converter merges the mates.
+- Treating every multi-genome pair as unassigned is the strict choice. Pairs that hit cod and a contaminant, such as conserved regions, count as neither host nor contamination.
