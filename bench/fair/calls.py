@@ -4,7 +4,7 @@
 Usage:
   calls.py bycatch  reads.tsv                       # bycatch scan --reads output
   calls.py kraken   out.txt  taxmap  truth.tsv      # Kraken2 / Kun-peng per-read output
-  calls.py deacon   host_names contam_names truth.tsv
+  calls.py deacon   host_names contam_names truth.tsv [host]   # host call name, default cod
 The true organism is the read-name prefix (<organism>_<n>). Pairs missing from an output
 (Kun-peng omits unclassified reads) are counted as "unassigned" via the truth totals.
 taxmap: TSV  taxid  call  -- precomputed per DB: every taxid in the DB's taxonomy mapped to the panel
@@ -59,8 +59,9 @@ def main():
     elif mode == "deacon":
         host = {l.strip() for l in open(sys.argv[2])}
         contam = {l.strip() for l in open(sys.argv[3])}
+        h = sys.argv[5] if len(sys.argv) > 5 else "cod"
         for r in host | contam:
-            c[(org(r), "both" if r in host and r in contam else ("cod" if r in host else "contaminant"))] += 1
+            c[(org(r), "both" if r in host and r in contam else (h if r in host else "contaminant"))] += 1
         fill_missing(c, truth_of(sys.argv[4]))
         write(c)
 

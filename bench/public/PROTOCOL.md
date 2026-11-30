@@ -1,0 +1,108 @@
+# Public benchmark sets: protocol (pre-registered)
+
+This file, `genomes.tsv` and the script changes it relies on are committed before any tool runs on these sets. Anything done differently afterwards is listed under "Deviations" in `README.md`.
+
+The cod-host fair benchmark (`bench/fair/`) uses a 10 Gb panel and cannot be rerun cheaply by others. These sets are small, built only from public data, and anyone can regenerate them or download them from this repository.
+
+bycatch is our own tool. As in the fair benchmark, every rule below is fixed before any results are seen.
+
+## Panel
+
+`genomes.tsv` lists every organism.
+
+| Column | Meaning |
+|---|---|
+| `role` | `host`, `in_panel`, `footnote` (indexed, but left out of the scoring, like phiX in fair) or `off_panel` (not indexed) |
+| `taxid` | NCBI species taxid, used in Kraken2 and Kun-peng library headers |
+| `index` | the assembly every tool indexes |
+| `tier1` | the assembly Tier 1 reads are simulated from |
+| `tier2a`, `tier2b` | the ENA run that Tier 2 reads come from (`-` = no reads in that tier) |
+
+- The host is *S. cerevisiae* S288C.
+- The indexed panel has 10 sequences, about 39 Mb: yeast, *E. coli*, *B. subtilis*, *S. aureus*, *E. faecalis*, *L. monocytogenes*, *C. acnes*, *B. thetaiotaomicron*, human mtDNA, phiX.
+- Every accession was checked against NCBI and ENA on 2026-11-30.
+- Tier 1 strains differ from the indexed ones in every case except phiX, where only one sequence exists.
+
+## Sets
+
+All sets have 20,000 pairs, seed 2. The mix is 90 % host, 7 % in panel (split evenly over the in-panel organisms with reads in that tier) and 3 % off panel (split evenly). Use `mix.py --panel genomes.tsv --tier T --mix 20000,0.07,0.03`. Read names `<organism>_<n>` are the truth.
+
+| Tier | Reads | Length | In panel with reads | Off panel |
+|---|---|---|---|---|
+| 1 | ART HS25 simulated from the `tier1` assemblies, insert N(250, 80). `mix.py` adds adapter read-through and 2 % poly-G, as in fair. | 2×150 | 9 (phiX included, footnote) | senterica, paeruginosa, sparadoxus |
+| 2a | Real reads, ENA PRJEB29504 (ZymoBIOMICS D6300 isolates, Nicholls et al. 2019, GigaScience), Illumina HiSeq 1500 | 2×101 | ecoli, bsubtilis, saureus, efaecalis, lmono | senterica, paeruginosa |
+| 2b | Real reads, contaminants from ENA PRJEB98220 (NovaSeq 6000) and host from PRJEB43186 (NextSeq 500) | 2×50 | ecoli, saureus, bthetaiotaomicron | paeruginosa, ehormaechei, pmirabilis |
+
+**Tier 2a, building the pools:**
+- Take the first 200,000 pairs of each run, streamed from the ENA `fastq_ftp` URLs.
+- Map with bowtie2 `--end-to-end` to that organism's assembly in the ZymoBIOMICS reference set `ZymoBIOMICS.STD.refseq.v2.zip` (SHA256 in `SHA256SUMS.refs`).
+- Keep only pairs that are concordant with MAPQ ≥ 10 on both mates. This removes the run's own contamination and index-hopped reads.
+- Mix with `--no-damage --provenance`.
+
+**Tier 2b, picking the runs.** The rule was applied to ENA metadata on 2026-11-30, and the picks are in `genomes.tsv`:
+- Per species, the lowest run accession in the study.
+- At least 2 M pairs, and every mate exactly 50 nt (base_count = 100 × read_count).
+- Instrument NovaSeq 6000 for the contaminants, NextSeq 500 for the host.
+
+**Tier 2b, building the pools:**
+- Take the first min(4 M, all) pairs of each run.
+- Assemble each run with SKESA (version pinned in `env.yml`).
+- Keep contigs ≥ 1 kb with k-mer coverage ≥ 0.25 × the median of those contigs.
+- Map the first 200,000 pairs to that assembly and filter as in Tier 2a.
+- Mix with `--no-damage --provenance`.
+
+`<set>.provenance` maps each read name to its ENA spot.
+
+## Tools and commands
+
+Versions are frozen as in `bench/fair/PROTOCOL.md`, except bycatch, which runs at this commit. The commands are the same, with the cod panel replaced by this one.
+
+- **bycatch:**
+  - `bycatch build genomes.list --out idx --jobs 4`, then `bycatch scan -i idx --host yeast --every 1 -t 16 --reads reads.tsv --mqc public --name tier<T> R1 R2`.
+  - This runs at the current defaults: `--min-frac 0.15`, window 15.
+  - Tier 2b only: also with an index built using `--window 11`, the README's advice for 2×50 data.
+- **Kraken2 2.17.2:** NCBI taxonomy, defaults. Confidence 0 (default) and 0.2 (fair pick). The flat-taxonomy DB of fair is not repeated.
+- **Kun-peng 0.7.5:** NCBI taxonomy, defaults. `-T` 0 (default) and 0.2 (fair pick).
+- **deacon 0.20.0:**
+  - Host index: yeast.
+  - Contaminant index: `index union` of the other 9 panel sequences, then `index diff` minus yeast.
+  - `-a 2` (default) and `-a 3` (fair pick), `-r 0.01`.
+- **sylph 0.9.0:** `profile`, 30 min limit, sample level only.
+- **sourmash 4.9.4:** `gather`, `--threshold-bp` 50000 (default) and 2000 (fair pick), sample level only.
+- **FastQ Screen 0.16.0 / Bowtie2 2.5.5:**
+  - One bowtie2 index per panel sequence, with conf `DATABASE` lines in `genomes.tsv` order.
+  - `fastq_screen --aligner bowtie2 --threads 16 --tag --force` on R1 and R2.
+
+Category mapping is as in fair (`calls.py`, `calls_fqscreen.py`, `taxmap.py`). The host call is `yeast`, so it is `calls.py deacon … yeast`.
+
+## Metrics
+
+`score.py --panel genomes.tsv`:
+- The metrics are the same as fair, with yeast as host and phiX as the footnote.
+- A panel organism with no reads in a tier is left out of the macro F1. Pairs called as such an organism are reported in the extra column `absent_fp` as false positives: *C. acnes* and human mtDNA in both real tiers, and more in 2b.
+
+**No threshold is tuned on these sets.** Each tool is reported at its default and at the setting the fair benchmark picked.
+
+## Runtime
+
+The 20,000-pair sets are **for accuracy only**: index loading and startup dominate at that size. Runtime uses inputs regenerated by script and never committed:
+- Tier 1: 10 M pairs at 2×150 and at 2×50, seed 9.
+- Tier 2b: the whole host run ERR5324288 (20.7 M pairs) plus the Tier 2b contaminant pools at 1 %.
+
+Timing protocol, as in fair "Resources":
+- 16 threads, warm cache, 3 repeats, median reported.
+- Thread scaling at 1, 4 and 16 threads.
+- Build reported apart from classify.
+- Also new: a 1,000-pair run per tool, reported as its startup and load cost.
+
+A 39 Mb panel fits in cache. These timings measure the cost per read, not the effects of a large index.
+
+## Known limits, stated in advance
+
+- **ART HS25 is a HiSeq 2500 error model** (Tier 1). The poly-G tails are added on top.
+- **The head of a run is not a random sample of it** (Tier 2): it comes from early tiles.
+- **The truth filters drop reads that do not map to their own assembly** (Tier 2): adapters, low-complexity stretches, repeats, low-coverage regions. That makes the real tiers somewhat easier than raw data.
+- **Tier 2b mixes two studies and two instruments.** Its host comes from a mutation-accumulation study, probably of an S288C-like background, so it may sit closer to the indexed host than Tier 1's YJM789 does.
+- **Tier 2b has only 3 in-panel organisms**, so its macro F1 is noisy.
+- **Scores compare within a tier only**, because read lengths differ: 150, 101 and 50.
+- **There is no human host.** It would need a human index in every tool, which conflicts with the goal of a small, cheap set.
