@@ -1,0 +1,31 @@
+# id: 'bycatch_contaminants'
+# section_name: 'bycatch: contaminants'
+# description: 'Non-host organisms, in % of sampled fragments (strict rule), most abundant first; the least abundant pooled as other organisms.'
+# plot_type: 'bargraph'
+# pconfig:
+#     id: 'bycatch_organisms_bargraph'
+#     title: 'bycatch: non-host organisms'
+#     ylab: '% of sampled fragments'
+#     cpswitch: False
+#     tt_decimals: 4
+# categories:
+#     saureus:
+#         name: 'saureus'
+#         color: '#4E79A7'
+#     bthetaiotaomicron:
+#         name: 'bthetaiotaomicron'
+#         color: '#A0CBE8'
+#     ecoli:
+#         name: 'ecoli'
+#         color: '#F28E2B'
+#     sparadoxus:
+#         name: 'sparadoxus'
+#         color: '#FFBE7D'
+#     ehormaechei:
+#         name: 'ehormaechei'
+#         color: '#59A14F'
+#     senterica:
+#         name: 'senterica'
+#         color: '#8CD17D'
+Sample	saureus	bthetaiotaomicron	ecoli	sparadoxus	ehormaechei	senterica
+tier2c_B_w11	2.1950	1.6650	1.3850	0.5400	0.4650	0.0050

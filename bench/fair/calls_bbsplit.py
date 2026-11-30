@@ -6,16 +6,19 @@ Usage:
   calls_bbsplit.py --selftest
 
 Pair call:
-- either mate in an AMBIGUOUS_<ref> file (ambiguous2=split: tie across references) -> "ambiguous"
+- either mate in an AMBIGUOUS_<ref> file -> "ambiguous"
 - otherwise the references whose files hold either mate: exactly one -> that reference,
   two or more -> "discordant"
-- in no file (unmapped, outu) -> "unassigned" via the truth totals
+- in the unmapped files (outu1/outu2 = u_1.fq/u_2.fq) -> "unassigned"
+- in no output at all -> "ambiguous": BBSplit 40.06 with ambiguous2=split writes no AMBIGUOUS_
+  files; pairs tied across references are left out of every output (checked: with
+  ambiguous2=best no pair is missing)
 Ambiguous, discordant and unassigned pairs stay in the denominator: score.py counts them as neither
 host nor contamination.
 """
 import collections, glob, os, re, sys
 
-from calls import fill_missing, org, truth_of, write
+from calls import org, truth_of, write
 
 FILE = re.compile(r"bbs_(?P<ref>.+)_(?P<mate>[12])\.fq(\.gz)?$")
 
@@ -29,7 +32,11 @@ def names(path):
 
 
 def count(out_dir):
-    refs, amb = collections.defaultdict(set), set()
+    refs, amb, unmapped = collections.defaultdict(set), set(), set()
+    for m in (1, 2):
+        u = os.path.join(out_dir, f"u_{m}.fq")
+        if os.path.exists(u):
+            unmapped.update(names(u))
     for path in glob.glob(os.path.join(out_dir, "bbs_*.fq*")):
         m = FILE.search(os.path.basename(path))
         if not m:
@@ -44,7 +51,19 @@ def count(out_dir):
     for n in set(refs) | amb:
         call = "ambiguous" if n in amb else (next(iter(refs[n])) if len(refs[n]) == 1 else "discordant")
         c[(org(n), call)] += 1
+    for n in unmapped - set(refs) - amb:
+        c[(org(n), "unassigned")] += 1
     return c
+
+
+def fill_ambiguous(c, truth):
+    """Pairs in no output file are the ones BBSplit left out as tied across references."""
+    seen = collections.Counter()
+    for (t, _), v in c.items():
+        seen[t] += v
+    for o, k, _ in truth:
+        if k > seen[o]:
+            c[(o, "ambiguous")] += k - seen[o]
 
 
 def selftest():
@@ -55,16 +74,17 @@ def selftest():
         "bbs_ecoli_1.fq": ["ecoli_3"], "bbs_ecoli_2.fq": ["ecoli_3", "ecoli_2"],
         "bbs_AMBIGUOUS_yeast_1.fq": ["sparadoxus_4"], "bbs_AMBIGUOUS_ecoli_1.fq": ["sparadoxus_4"],
         "bbs_AMBIGUOUS_yeast_2.fq": ["sparadoxus_4"], "bbs_AMBIGUOUS_ecoli_2.fq": ["sparadoxus_4"],
+        "u_1.fq": ["yeast_5"], "u_2.fq": ["yeast_5"],
     }
     for fn, rs in files.items():
         with open(os.path.join(d, fn), "w") as f:
             f.writelines(f"@{r}/{fn[-4]}\nACGT\n+\nIIII\n" for r in rs)
     c = count(d)
     assert c == {("yeast", "yeast"): 2, ("ecoli", "discordant"): 1, ("ecoli", "ecoli"): 1,
-                 ("sparadoxus", "ambiguous"): 1}, c
-    truth = [("yeast", 3, "host"), ("ecoli", 2, "in_panel"), ("sparadoxus", 1, "off_panel")]
-    fill_missing(c, truth)
-    assert c[("yeast", "unassigned")] == 1 and sum(c.values()) == 6, c  # unmapped pair kept in the denominator
+                 ("sparadoxus", "ambiguous"): 1, ("yeast", "unassigned"): 1}, c
+    truth = [("yeast", 4, "host"), ("ecoli", 2, "in_panel"), ("sparadoxus", 1, "off_panel")]
+    fill_ambiguous(c, truth)
+    assert c[("yeast", "ambiguous")] == 1 and sum(c.values()) == 7, c  # pair in no output: tied, kept
     print("selftest ok")
 
 
@@ -73,5 +93,5 @@ if __name__ == "__main__":
         selftest()
     else:
         c = count(sys.argv[1])
-        fill_missing(c, truth_of(sys.argv[2]))
+        fill_ambiguous(c, truth_of(sys.argv[2]))
         write(c)

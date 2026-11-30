@@ -1,0 +1,3 @@
+Sample	yeast	unmatched	weak	saureus	senterica	lmono	ecoli	shared	conflict	ehormaechei
+tier2b_B_w11	16980	1335	482	410	261	192	190	126	23	1
+tier2b_B_w15	16226	1454	1251	379	231	144	144	157	13	1

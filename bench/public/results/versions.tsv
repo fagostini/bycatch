@@ -1,0 +1,11 @@
+tool	version
+bycatch	e3db732
+kraken2	2.17.2
+kun_peng	0.7.5
+deacon	0.20.0
+sylph	0.9.0
+sourmash	4.9.4
+fastq_screen	v0.16.0
+bowtie2	2.5.5
+bbmap	40.06
+multiqc	1.35

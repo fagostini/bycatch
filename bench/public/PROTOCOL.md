@@ -212,3 +212,12 @@ The picks are kept. At 2×100, that is still 50–80× coverage for assembly. Th
 **Close relatives.** *S. enterica* (2b) and *E. hormaechei* (2c) are the *E. coli* relatives with real reads. *S. paradoxus* is tested in Tier 1 only.
 
 The sets, low-level sets, mixes and all other rules are as before. Scores compare within a tier only.
+
+### Deviation found after the first run: phiX spike-in in the Tier 2b truth (2026-11-30)
+
+**What was found.** In the first scoring of Tier 2b, every read-level tool called about 0.3 % of the "yeast" host pairs phiX: Kraken2, Kun-peng, bycatch, BBSplit and FastQ Screen, 51–58 pairs each. When all tools agree, the error is in the truth.
+- The HiSeq 4000 host run SRR5584874 contains phiX spike-in reads. SKESA assembled them into a 5,386-bp circular contig, which passed the coverage rule, so the truth filter kept phiX pairs labelled as yeast.
+- The *P. aeruginosa* assembly (ERR2036985) had the same contig.
+- No Tier 2c assembly had one. Tier 2a uses published references, so it cannot have one.
+
+**Fix.** Before the truth filter, any assembly contig with more than half of its 31-mers in phiX is dropped (`dephix.py`). The Tier 2b set and its low-level set were rebuilt and every tool was rerun on them. Only the first-run scores for Tier 2b were replaced. The fix affects every tool the same way, and nothing in it depends on any tool's output, except that tool agreement is what revealed the problem.

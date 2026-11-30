@@ -1,0 +1,2 @@
+Sample	ecoli	efaecalis	saureus	lmono	bsubtilis
+tier2a_A_w15	1.325	1.22	1.17	0.885	0.53

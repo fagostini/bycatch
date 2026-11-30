@@ -1,0 +1,14 @@
+#Fastq_screen version: 0.16.0	#Aligner: bowtie2	#Processing all reads in FASTQ files
+Genome	#Reads_processed	#Unmapped	%Unmapped	#One_hit_one_genome	%One_hit_one_genome	#Multiple_hits_one_genome	%Multiple_hits_one_genome	#One_hit_multiple_genomes	%One_hit_multiple_genomes	Multiple_hits_multiple_genomes	%Multiple_hits_multiple_genomes
+yeast	20000	3256	16.28	14961	74.81	1783	8.91	0	0.00	0	0.00
+ecoli	20000	19701	98.50	292	1.46	7	0.04	0	0.00	0	0.00
+bsubtilis	20000	20000	100.00	0	0.00	0	0.00	0	0.00	0	0.00
+saureus	20000	19567	97.83	426	2.13	7	0.04	0	0.00	0	0.00
+efaecalis	20000	20000	100.00	0	0.00	0	0.00	0	0.00	0	0.00
+lmono	20000	20000	100.00	0	0.00	0	0.00	0	0.00	0	0.00
+cacnes	20000	20000	100.00	0	0.00	0	0.00	0	0.00	0	0.00
+bthetaiotaomicron	20000	19679	98.40	317	1.58	4	0.02	0	0.00	0	0.00
+human_mt	20000	20000	100.00	0	0.00	0	0.00	0	0.00	0	0.00
+phix	20000	20000	100.00	0	0.00	0	0.00	0	0.00	0	0.00
+
+%Hit_no_genomes: 11.02

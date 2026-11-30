@@ -1,0 +1,25 @@
+category	reads	percent	marker_hits	distinct_markers	index_markers	diversity	note	ci95_low	ci95_high	em_percent	marker_density	identity_est
+yeast	15308	76.5400	58116	49943	1442012	0.877	host	75.9437	77.1259	76.5400	0.866	0.9947
+ecoli	239	1.1950	832	822	569062	0.989		1.0526	1.3564	1.1950	0.715	0.9877
+bsubtilis	0	0.0000	0	0	520686			0.0000	0.0195	0.0000		
+saureus	404	2.0200	1588	1585	346764	1.000		1.8329	2.2258	2.0200	0.898	0.9960
+efaecalis	0	0.0000	0	0	410152			0.0000	0.0195	0.0000		
+lmono	0	0.0000	0	0	363844			0.0000	0.0195	0.0000		
+cacnes	0	0.0000	0	0	317726			0.0000	0.0195	0.0000		
+bthetaiotaomicron	304	1.5200	1174	1172	775112	0.999		1.3585	1.7004	1.5200	0.848	0.9939
+human_mt	0	0.0000	0	0	2061			0.0000	0.0195	0.0000		
+phix	0	0.0000	0	0	661			0.0000	0.0195	0.0000		
+shared	0	0.0000						0.0000	0.0195			
+weak	1856	9.2800						8.8831	9.6927			
+conflict	0	0.0000						0.0000	0.0195			
+adapter	26	0.1300						0.0885	0.1909			
+low_complexity	23	0.1150						0.0764	0.1730			
+unmatched	1840	9.2000						8.8047	9.6112			
+# total_fragments	20000
+# sampled_fragments	20000
+# duplicate_design_effect	1.013
+# absent_below_percent	0.0195
+# em_marker_error	0.000100
+# contamination_percent	4.7350
+# contamination_ci95	4.4474	5.0402
+# em_contamination_percent	4.7350

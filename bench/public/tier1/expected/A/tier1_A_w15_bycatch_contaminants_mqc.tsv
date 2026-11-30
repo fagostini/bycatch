@@ -1,0 +1,40 @@
+# id: 'bycatch_contaminants'
+# section_name: 'bycatch: contaminants'
+# description: 'Non-host organisms, in % of sampled fragments (strict rule), most abundant first; the least abundant pooled as other organisms.'
+# plot_type: 'bargraph'
+# pconfig:
+#     id: 'bycatch_organisms_bargraph'
+#     title: 'bycatch: non-host organisms'
+#     ylab: '% of sampled fragments'
+#     cpswitch: False
+#     tt_decimals: 4
+# categories:
+#     phix:
+#         name: 'phix'
+#         color: '#4E79A7'
+#     bsubtilis:
+#         name: 'bsubtilis'
+#         color: '#A0CBE8'
+#     human_mt:
+#         name: 'human_mt'
+#         color: '#F28E2B'
+#     saureus:
+#         name: 'saureus'
+#         color: '#FFBE7D'
+#     cacnes:
+#         name: 'cacnes'
+#         color: '#59A14F'
+#     efaecalis:
+#         name: 'efaecalis'
+#         color: '#8CD17D'
+#     ecoli:
+#         name: 'ecoli'
+#         color: '#B6992D'
+#     bthetaiotaomicron:
+#         name: 'bthetaiotaomicron'
+#         color: '#F1CE63'
+#     lmono:
+#         name: 'lmono'
+#         color: '#499894'
+Sample	phix	bsubtilis	human_mt	saureus	cacnes	efaecalis	ecoli	bthetaiotaomicron	lmono
+tier1_A_w15	0.7750	0.7650	0.7600	0.7350	0.7350	0.7250	0.5800	0.5450	0.4550

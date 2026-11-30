@@ -1,0 +1,2 @@
+Sample	yeast	unmatched	conflict	weak	senterica	ecoli	efaecalis	saureus	lmono	bsubtilis	shared	sparadoxus
+tier2a_B_w15	17320	601	356	331	285	252	244	234	177	106	63	31

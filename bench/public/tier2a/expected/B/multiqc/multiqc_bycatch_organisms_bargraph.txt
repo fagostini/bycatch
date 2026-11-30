@@ -1,0 +1,2 @@
+Sample	senterica	ecoli	efaecalis	saureus	lmono	bsubtilis	sparadoxus
+tier2a_B_w15	1.425	1.26	1.22	1.17	0.885	0.53	0.155

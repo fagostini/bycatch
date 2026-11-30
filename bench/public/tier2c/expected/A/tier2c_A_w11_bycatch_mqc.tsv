@@ -1,0 +1,36 @@
+# id: 'bycatch'
+# section_name: 'bycatch: all fragments'
+# description: 'Sampled fragments per organism and category, most abundant first; the least abundant pooled as other.'
+# plot_type: 'bargraph'
+# pconfig:
+#     id: 'bycatch_bargraph'
+#     title: 'bycatch: sampled fragments'
+#     ylab: 'Fragments'
+#     cpswitch_c_active: False
+# categories:
+#     yeast:
+#         name: 'yeast (host)'
+#         color: '#4E79A7'
+#     unmatched:
+#         name: 'unmatched'
+#         color: '#A0CBE8'
+#     weak:
+#         name: 'weak'
+#         color: '#F28E2B'
+#     saureus:
+#         name: 'saureus'
+#         color: '#FFBE7D'
+#     bthetaiotaomicron:
+#         name: 'bthetaiotaomicron'
+#         color: '#59A14F'
+#     ecoli:
+#         name: 'ecoli'
+#         color: '#8CD17D'
+#     adapter:
+#         name: 'adapter'
+#         color: '#B6992D'
+#     low_complexity:
+#         name: 'low_complexity'
+#         color: '#F1CE63'
+Sample	yeast	unmatched	weak	saureus	bthetaiotaomicron	ecoli	adapter	low_complexity
+tier2c_A_w11	16578	1613	714	439	333	288	21	14

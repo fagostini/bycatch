@@ -6,6 +6,7 @@
 #    (2b: modal length 50; 2c: >= 50), since ENA's base_count is wrong for some studies
 # 2. SKESA assembly; keep contigs >= 1 kb with coverage >= 0.25 x their median (drops the isolate's own
 #    low-level contamination); SHA256 of each kept assembly goes to tier2b/ASSEMBLIES.sha256
+# 2b. drop phiX spike-in contigs (dephix.py; deviation found after the first run, see Addendum B)
 # 3. cut to 50 (2c), then keep the first HEAD pairs (host 300,000, others 200,000) mapping concordantly, MAPQ >= 10 on both
 #    mates, to that assembly. Deviation from PROTOCOL.md (recorded in README): bowtie2 --local, not
 #    --end-to-end, so reads with poly-G or adapter tails stay in when their genomic part maps.
@@ -73,6 +74,10 @@ with open(sys.argv[2], "w") as f:
     f.writelines(f">{n}\n{s}\n" for n, s in keep)
 print(f"contigs {len(recs)}, >=1kb {len(long)}, kept {len(keep)}, {sum(len(s) for _, s in keep)} bp, median cov {med:.1f}")
 E
+  fi
+  # drop phiX spike-in contigs (Addendum B deviation, found after the first run); reindex when any went
+  if python3 "$P/dephix.py" "$ASM/$org.fa" "$WORK/genomes/index/phix.fa" | tee "$d/dephix.log" | grep -qv '^dropped 0$'; then
+    rm -f "$ASM/$org".*.bt2
   fi
   [ -s "$ASM/$org.1.bt2" ] || bowtie2-build -q --threads 16 "$ASM/$org.fa" "$ASM/$org"
   local cut=0; [ "$TIER" = 2c ] && cut=50

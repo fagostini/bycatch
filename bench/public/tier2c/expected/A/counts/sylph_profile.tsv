@@ -1,0 +1,2 @@
+Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lambda_5-95_percentile	Median_cov	Mean_cov_geq1	Containment_ind	Naive_ANI	kmers_reassigned	Contig_name
+tier2c/data/public_R1.fastq.gz	genomes/index/yeast.fa	100.0000	100.0000	97.23	0.103	96.75-97.71	0.103	0.09-0.12	1	1.089	2028/49417	90.21	0	NC_001133.9 Saccharomyces cerevisiae S288C chromosome I, complete sequence
