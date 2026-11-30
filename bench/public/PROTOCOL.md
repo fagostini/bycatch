@@ -178,7 +178,21 @@ From now on, **read length and instrument are taken from the files, not from the
 **Tier 2b (native 2×50).** Real 50-cycle runs. Each organism comes from its own study.
 - **Host:** *S. cerevisiae* SRR5584874 (HiSeq 4000), the newest instrument among the yeast runs checked to be 50 nt.
 - **In panel:** *E. coli* ERR537636 (HiSeq 2500), *S. aureus* ERR1549008 (HiSeq 2000), *L. monocytogenes* ERR6705438 (HiSeq 2000).
-- **Off panel:** *P. aeruginosa* DRR030181 (HiSeq 1000), *S. enterica* SRR19172186 (NextSeq 500, the only 2-colour run of 50 nt or shorter found). The first *P. aeruginosa* pick, ERR1577342, returned HTTP 403 from ENA for both files. It was replaced by the lowest accession among the verified 50-nt *P. aeruginosa* runs whose files can be downloaded.
+- **Off panel:** *P. aeruginosa* DRR030181 (HiSeq 1000), *S. enterica* SRR19172186 (NextSeq 500, the only 2-colour run of 50 nt or shorter found). The first *P. aeruginosa* pick, ERR1577342, returned HTTP 403 from ENA for both files. It was replaced by the lowest accession among the verified 50-nt *P. aeruginosa* runs whose files can be downloaded. That run, DRR030181, was dropped too: 93 % of its pairs map discordantly to its own assembly, so its two files are not in mate order. The next run by the same rule, ERR2036985 (HiSeq 2000), is used.
+
+**Pair counts for Tier 2c.** ENA's read_count for PRJEB98220 counts reads, not pairs. The pick rule's "≥ 2 M pairs" therefore held as "≥ 2 M reads" for this study, and three picks have fewer than 2 M pairs:
+- *S. aureus* ERR15653522: 1.16 M pairs
+- *P. aeruginosa* ERR15652952: about 1.07 M pairs
+- *P. mirabilis* ERR15653424: about 1.52 M pairs
+
+The picks are kept. At 2×100, that is still 50–80× coverage for assembly. The scripts now take the pair count from the files, never from read_count.
+
+**Measured after building, before any tool run: Tier 2c has almost no poly-G.**
+- The uncut 2×251 host run has poly-G tails on 6.95 % of reads, but none fall inside the first 50 cycles.
+- The PRJEB98220 contaminant runs show almost no poly-G even uncut.
+- So the cut set has 0.005 % reads with a run of 10 G. Tier 2c tests 2-colour base calls and binned qualities, not poly-G. Poly-G is tested in Tier 1 only, where it is simulated (about 5 % of reads).
+
+**Host head for Tier 2c:** 400,000 pairs, not 300,000. The cut NovaSeq host reads pass the filter at only 60 %, and the low-level set needs 199,800 host pairs.
 - In-panel reads are split over 3, off-panel over 2. *S. enterica* is also the *E. coli* relative for the close-relative test.
 - These are mostly 4-colour instruments, so the set has hardly any poly-G.
 

@@ -10,7 +10,7 @@ bthetaiotaomicron	in_panel	818	GCF_000011065.1	GCF_019857385.1	-	-	ERR15652908	G
 human_mt	in_panel	9606	NC_012920.1	AF346963.1	-	-	-	NC_012920.1	-
 phix	footnote	10847	NC_001422.1	NC_001422.1	-	-	-	NC_001422.1	-
 senterica	off_panel	28901	-	GCF_000006945.2	ERR2935848	SRR19172186	-	GCF_016028495.1	ecoli
-paeruginosa	off_panel	287	-	GCF_000006765.1	ERR2935853	DRR030181	ERR15652952	-	-
+paeruginosa	off_panel	287	-	GCF_000006765.1	ERR2935853	ERR2036985	ERR15652952	-	-
 sparadoxus	off_panel	27291	-	GCF_002079055.1	-	-	-	GCA_002079085.1	yeast
 ehormaechei	off_panel	158836	-	-	-	-	ERR15652977	GCF_019048245.1	ecoli
 pmirabilis	off_panel	584	-	-	-	-	ERR15653424	-	-

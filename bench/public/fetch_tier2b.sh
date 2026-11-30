@@ -21,22 +21,32 @@ pool() {  # org run
   local org=$1 run=$2 out=$POOLS/${1}_L${L}_s${SEED}
   [ -s "$out.done" ] && return 0
   local head=200000; [ "$org" = yeast ] && head=300000
+  [ "$org" = yeast ] && [ "$TIER" = 2c ] && head=400000  # cut host reads pass the filter at ~60 % (Addendum B)
   local d=$RAW/$org; mkdir -p "$d"
-  local meta; meta=$(curl -sS -f --retry 5 "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=$run&result=read_run&fields=fastq_ftp,read_count" | tail -1)
-  local urls rc; urls=$(cut -f2 <<< "$meta"); rc=$(cut -f3 <<< "$meta")
-  local n=$(( rc < ASM_PAIRS ? rc : ASM_PAIRS ))
-  local m u
+  # ENA's read_count is pairs for some studies and reads for others, so the pair count comes from the
+  # files: files under 1.5 GB are downloaded whole and checked with gzip -t; larger ones are streamed
+  # (their head is cut at ASM_PAIRS, and such runs are far above it)
+  local meta; meta=$(curl -sS -f --retry 5 "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=$run&result=read_run&fields=fastq_ftp,fastq_bytes" | tail -1)
+  local urls bytes; urls=$(cut -f2 <<< "$meta"); bytes=$(cut -f3 <<< "$meta")
+  local m u b try
   for m in 1 2; do
-    [ $m = 1 ] && u=${urls%%;*} || u=${urls##*;}
-    if [ "$(wc -l < "$d/$m.fq" 2>/dev/null || echo 0)" -ne $((n * 4)) ]; then
-      for try in 1 2 3; do  # ENA sometimes returns an empty stream: retry
-        { curl -sS --retry 5 "https://$u" | gzip -dc | head -n $((n * 4)) > "$d/$m.fq"; } 2>/dev/null || true
-        [ "$(wc -l < "$d/$m.fq")" -eq $((n * 4)) ] && break
-        sleep 30
-      done
-      [ "$(wc -l < "$d/$m.fq")" -eq $((n * 4)) ] || { log "$org $run mate $m: short download"; exit 1; }
-    fi
+    [ $m = 1 ] && { u=${urls%%;*}; b=${bytes%%;*}; } || { u=${urls##*;}; b=${bytes##*;}; }
+    [ -s "$d/$m.ok" ] && continue
+    for try in 1 2 3; do  # ENA sometimes returns an empty or broken stream: retry
+      if [ "$b" -lt 1500000000 ]; then
+        curl -sS -f --retry 5 -o "$d/$m.fq.gz" "https://$u" && gzip -t "$d/$m.fq.gz" 2>/dev/null \
+          && { gzip -dc "$d/$m.fq.gz" | head -n $((ASM_PAIRS * 4)) > "$d/$m.fq" || true; rm "$d/$m.fq.gz"; echo whole > "$d/$m.ok"; break; }
+      else
+        { curl -sS --retry 5 "https://$u" | gzip -dc | head -n $((ASM_PAIRS * 4)) > "$d/$m.fq"; } 2>/dev/null || true
+        [ "$(wc -l < "$d/$m.fq")" -eq $((ASM_PAIRS * 4)) ] && { echo head > "$d/$m.ok"; break; }
+      fi
+      sleep 30
+    done
+    [ -s "$d/$m.ok" ] || { log "$org $run mate $m: download failed"; exit 1; }
   done
+  local n=$(( $(wc -l < "$d/1.fq") / 4 ))
+  [ "$n" -eq $(( $(wc -l < "$d/2.fq") / 4 )) ] && [ "$n" -ge "$head" ] \
+    || { log "$org $run: mates differ or fewer than $head pairs ($n)"; exit 1; }
   local len; len=$(head -n 400 "$d/1.fq" | awk 'NR%4==2{print length($0)}' | sort -n | uniq -c | sort -k1nr | head -1 | awk '{print $2}')
   if { [ "$TIER" = 2b ] && [ "$len" -ne 50 ]; } || { [ "$TIER" = 2c ] && [ "$len" -lt 50 ]; }; then
     log "$org $run: modal read length $len, not usable for tier $TIER"; exit 1
