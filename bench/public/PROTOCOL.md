@@ -106,3 +106,58 @@ A 39 Mb panel fits in cache. These timings measure the cost per read, not the ef
 - **Tier 2b has only 3 in-panel organisms**, so its macro F1 is noisy.
 - **Scores compare within a tier only**, because read lengths differ: 150, 101 and 50.
 - **There is no human host.** It would need a human index in every tool, which conflicts with the goal of a small, cheap set.
+
+## Addendum A: BBSplit, close relatives, distinct minimizers (2026-11-30)
+
+This addendum was added after Tier 1 was built and before any tool ran on any set. The converter `calls_bbsplit.py`, the scorer `relatives.py` and the new `genomes.tsv` columns are committed with it.
+
+### BBSplit
+
+**Version:** BBMap 40.06 (bioconda), in its own env, `env_bbsplit.yml`.
+
+**Commands:**
+- Index: `bbsplit.sh build=1 ref=<panel FASTAs, genomes.tsv order> path=idx`.
+- Run on the same inputs, with 16 threads:
+
+      bbsplit.sh build=1 path=idx in1=R1 in2=R2 basename=bbs_%_#.fq outu1=u_1.fq outu2=u_2.fq
+                 ambiguous2=split refstats=refstats.txt
+
+**Cross-reference ties:**
+- The primary setting is `ambiguous2=split`. A pair that maps equally well to two or more references goes to the `AMBIGUOUS_<ref>` files, and its call is `ambiguous`.
+- A second run uses the default, `ambiguous2=best`. There, ties go to the first best reference, which is list order with the host first. That favours the host, and it is stated as a bias.
+
+**Discordant mates:** if the mates of one pair land in the files of different references, the pair is called `discordant`.
+
+**Denominator:** `ambiguous`, `discordant` and unmapped pairs all stay in the denominator. Each counts as neither host nor contamination, like `unassigned`. Their shares are reported in separate columns.
+
+### Close relatives (all 8 tools)
+
+The relatives are the rows with a `relative_of` entry in `genomes.tsv`:
+- `sparadoxus`, a relative of the host
+- `senterica` and `ehormaechei`, relatives of *E. coli*
+
+Two panels:
+- **Panel A** is the panel above, with the relatives left out.
+- **Panel B** adds the relatives, indexed from strains other than the read sources (column `index_b`): *S. paradoxus* N44 GCA_002079085.1, *S. enterica* FDAARGOS_878 GCF_016028495.1, *E. hormaechei* FDAARGOS 1433 GCF_019048245.1.
+
+Every tool builds an index for each panel and runs each tier against both. Each relative pair gets exactly one outcome (`relatives.py`):
+
+| Outcome | Calls |
+|---|---|
+| named | its own name; possible only in panel B |
+| unresolved | `unassigned`, `higher`, `ambiguous`, `discordant`, and bycatch's `shared`, `weak`, `conflict`, `adapter`, `low_complexity`, `unmatched` |
+| called host | the host, or deacon `both` |
+| called its panel relative | for example *S. enterica* called `ecoli` |
+| other panel organism | any other panel organism, or deacon `contaminant` |
+
+The shares are reported per tool, panel and tier, and they come before the F1 tables.
+
+### Distinct minimizers (extends the Kraken2 comparison)
+
+- Every Kraken2 run adds `--report <set>.kreport --report-minimizer-data`. This does not change any read's classification.
+- **Low-level sets:** per tier, 200,000 pairs at the fair "low" mix (99.9 % host, 0.07 % in panel, 0.03 % off panel), seed 2. They are rebuilt by script; their SHA256 is committed, the FASTQ is not. Kraken2 and bycatch run on them with panels A and B.
+- **Per organism row** of the Kraken2 report and the bycatch report, the table lists:
+  - reads assigned
+  - distinct minimizers (Kraken2) or `distinct_markers` and `diversity` (bycatch)
+  - the truth: a true positive, or a false call (an organism with no reads in the set, or one that has reads but makes up less than half of the pairs called it)
+- Rows are pooled over tiers, panels and sets. For each tool and evidence column, one AUC is reported: how well the column separates true rows from false rows. This is descriptive only: no threshold is chosen from it.
