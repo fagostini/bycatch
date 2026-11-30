@@ -1,4 +1,8 @@
-# bycatch
+<p align="center">
+  <img src="assets/icon.svg" alt="" width="120">
+</p>
+
+<h1 align="center">bycatch</h1>
 
 Measures how much of a FASTQ file comes from each organism in a pre-selected
 reference set. Built for very large files (100 GB, gzipped, short or long reads):
@@ -10,6 +14,11 @@ more genomes have in common is recognised and never counts as evidence.
 Performance figures, caveats, limits and ways to scale are in
 [PERFORMANCE.md](PERFORMANCE.md).
 
+**Contents:** [Quick start](#quick-start) ·
+[How the reference index is built](#how-the-reference-index-is-built) ·
+[How reads are searched and classified](#how-reads-are-searched-and-classified) ·
+[Code layout](#code-layout)
+
 ## Quick start
 
 ```bash
@@ -19,7 +28,7 @@ cargo build --release
 Write a genome list, one organism per line: `name<TAB>fasta_path`. FASTA files may
 be gzipped. Blank lines and lines starting with `#` are ignored.
 
-```
+```text
 human	data/hg38.fa.gz
 fish	data/genomes/fish.fa.gz
 ecoli	data/ecoli.fa
@@ -29,7 +38,7 @@ phix	data/phix.fa
 An optional third column puts organisms in a **group**, such as a genus:
 `cod<TAB>cod.fa.gz<TAB>Gadus`. A k-mer found only in genomes of one group then goes to
 that group instead of `shared`, and reads it explains get a group row in the report (see
-"Deciding the read's category"). No taxonomy is needed. Without a third column nothing
+[Deciding the read's category](#3-deciding-the-reads-category)). No taxonomy is needed. Without a third column nothing
 changes, and the index is identical to one built before groups existed.
 
 Build the index (writes `idx.kmers`, `idx.table` and `idx.meta`):
@@ -43,7 +52,7 @@ k-mers, about 2 / (W + 1) of them, so short reads get more chances to hit: usefu
 2×50 data, at the cost of a larger index (W = 7 roughly doubles it). The index records its
 window, and scans and `add` use it. On simulated 2×50 cod-host sets, `--window 11` cut
 unassigned host reads from 19 % to 13 % and raised macro F1 by 0.01–0.03, for a 30 %
-larger index (COMPARISON.md, "Post-hoc: minimizer window"). Longer reads gain nothing.
+larger index ([COMPARISON.md](COMPARISON.md), "Post-hoc: minimizer window"). Longer reads gain nothing.
 
 Scan a single-end file, a read pair, or stdin (`-`):
 
@@ -72,7 +81,7 @@ target/release/bycatch scan -i idx --host fish sample_R1.fastq.gz sample_R2.fast
 1–2 GB of RAM per Gb of genome.
 
 `--precision` and `--max-reads` both stop early, so the sample then comes from the start
-of the file only (see Reading and sampling).
+of the file only (see [Reading and sampling](#1-reading-and-sampling)).
 
 ### A whole run
 
@@ -155,7 +164,7 @@ one per group (unique markers, members).
 target/release/bycatch repack -i idx --out idx_small
 ```
 
-Rewrites the index in the current layout (section 6) without reading genomes: for
+Rewrites the index in the current layout ([section 6](#6-entry-layout-and-prefix-table)) without reading genomes: for
 `count3` (95 organisms) the table goes from 4.3 to 2.15 GB in 3.5 min, and reports are
 byte-identical.
 
@@ -296,7 +305,7 @@ another genome in the list (typically two strains of one species), and few of it
 will be assigned.
 
 Before taking minimizers, `build` and `add` set adapter sequence in the genomes to N: every
-17-mer of the scanner's adapter list (see Report below), widened by 16 bases on each side to
+17-mer of the scanner's adapter list (see [Report](#5-report)), widened by 16 bases on each side to
 catch shorter remnants. Some assemblies still carry adapter at their ends (about 20 RefSeq
 phage records, the *Picea abies* assembly); left in, they pulled adapter read-through reads to
 that genome, and host reads with read-through became `conflict`.
@@ -310,7 +319,7 @@ that genome, and host reads with read-through became `conflict`.
 - Keep the index off encrypted home folders (ecryptfs): they cache every page twice,
   encrypted and decrypted, so a 48 GB index never stays in a 61 GB machine's page cache.
   A full scan of one lane took 966 s from there and 37.6 s from `/var/tmp`; with the
-  index and the input warm in page cache, 3.3 s today (see PERFORMANCE.md).
+  index and the input warm in page cache, 3.3 s today (see [PERFORMANCE.md](PERFORMANCE.md)).
   FASTQ input is read once, front to back, so it can stay in the encrypted home.
 - BGZF input (blocked gzip, bcl-convert's default) is inflated in parallel: batches of
   256 blocks on a quarter of `--threads` (1 to 4) per file, each block checked against its
@@ -369,7 +378,7 @@ other minimizers match nothing, or only `shared` k-mers, so the 90 % rule does n
 them. `--min-frac` also asks for a share of the fragment's minimizers, as Kraken2's
 `--confidence` does. On simulated cod reads those false calls hit a median 11–18 % of
 their minimizers, and true contaminant reads 83–88 %. The default 0.15 was picked on one
-simulated set and checked on fresh ones (COMPARISON.md, "Post-hoc"). `--min-frac 0` gives
+simulated set and checked on fresh ones ([COMPARISON.md](COMPARISON.md), "Post-hoc"). `--min-frac 0` gives
 the rule of earlier versions.
 
 The result is a fraction of **fragments**. A 3 Gb genome does not count more than a
@@ -386,7 +395,9 @@ from one repeated region, hit the same few markers again and again.
 
 The `diversity` column compares the two:
 
-    diversity = distinct / (markers × (1 − e^(−hits / markers)))
+```math
+\text{diversity} = \frac{\text{distinct}}{\text{markers} \times \left(1 - e^{-\text{hits} / \text{markers}}\right)}
+```
 
 The denominator is the number of distinct markers expected if the same number of hits
 fell uniformly over the organism's markers. Real genomes measured 0.59–1.0; 16S artefacts
@@ -428,7 +439,7 @@ organism can be present at: "phix < 0.003 %" rather than a bare 0.
 **Duplicates.** PCR and optical duplicates are copies of one molecule, so they carry less
 information than independent reads. Sampled fragments are grouped by a hash of the first
 32 bases of the read and of its mate; with cluster sizes m, the design effect is
-D = Σm² / Σm (1 without duplicates, 2 if every fragment is there twice), and the interval
+$D = \sum m^2 / \sum m$ (1 without duplicates, 2 if every fragment is there twice), and the interval
 uses n / D fragments. At `--every 50` two copies are rarely both sampled, so D stays near 1:
 sampling already removes most of the duplication. Above 2 M distinct keys only a hash
 fraction of the clusters is kept, which bounds memory and keeps D unbiased. Errors in the
