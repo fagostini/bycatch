@@ -810,7 +810,7 @@ contaminants, scale and statistics.
 - Scale: sylph or ganon handle thousands of genomes. bycatch is limited to 1023 organisms
   and groups, and an index that fits in RAM.
 - Statistics: sylph reports ANI and coverage. bycatch now reports 95 % Wilson intervals
-  and a Bracken-like EM estimate for `weak` and `conflict` reads (see [METHOD.md](METHOD.md)), but
+  and a Bracken-like EM estimate for `conflict` reads (see [METHOD.md](METHOD.md)), but
   `shared` reads are not redistributed.
 - Threads: closed. Classification now runs on `--threads` workers: one real lane pair at
   `--every 1` takes 5.1 s instead of 34.1 s with 16 threads.

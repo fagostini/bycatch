@@ -43,7 +43,8 @@ fn layout(n: u64, ids: usize) -> (u32, usize, u32) {
     let id_bits = usize::BITS - ids.leading_zeros();
     let prefix_bits = COMPACT_BASE_BITS + id_bits;
     // about 8 entries per prefix: table is 1/16 of the entries' size
-    let small_table = (63 - n.max(16).leading_zeros()) - 3;
+    // capped at what `Index::load` accepts; above ~2^33 entries prefixes just hold more
+    let small_table = ((63 - n.max(16).leading_zeros()) - 3).min(COMPACT_MAX_PREFIX_BITS);
     if id_bits > 8 {
         // the compact table would need 2^31 slots or more
         (small_table, 8, id_bits)
@@ -782,6 +783,16 @@ mod tests {
     impl Source for VecSource {
         fn next(&mut self) -> Res<Option<(u64, u16)>> {
             Ok(self.0.next().map(|k| (k, self.1)))
+        }
+    }
+
+    /// Every layout `build` picks is one `Index::load` accepts, however large the index.
+    #[test]
+    fn layout_prefix_bits_loadable() {
+        for ids in [1, 255, 256, MAX_IDS] {
+            for n in [0, 1 << 20, 1 << 33, 1 << 34, 1 << 40, u64::MAX] {
+                assert!(layout(n, ids).0 <= COMPACT_MAX_PREFIX_BITS, "n {n}, ids {ids}");
+            }
         }
     }
 

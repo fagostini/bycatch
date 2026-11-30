@@ -8,7 +8,7 @@ What `scan` and `run` write. Usage is in [README.md](README.md), the method in
 TSV on stdout. One row per organism, in index order, then one per group (note `group`),
 then `shared`, `weak`, `conflict`, `adapter`, `low_complexity` and `unmatched`. The host's
 group (note `group,host_group`) is "host or a close relative": it does not count as
-contamination. The EM estimate splits `weak` and `conflict` reads among organisms only.
+contamination. The EM estimate splits `conflict` reads among organisms only.
 
 | Column | Meaning |
 |---|---|
@@ -21,9 +21,9 @@ contamination. The EM estimate splits `weak` and `conflict` reads among organism
 | `diversity` | see [METHOD.md](METHOD.md#4-distinct-markers-and-the-low_diversity-flag) |
 | `note` | `host`, `group`, `host_group` and/or `low_diversity` |
 | `ci95_low`, `ci95_high` | 95 % Wilson score interval of `percent` (all rows) |
-| `em_percent` | `percent` after the [EM step](METHOD.md#5-adapters-duplicates-and-the-em-step) (organism rows only) |
+| `em_percent` | `percent` after the [EM step](METHOD.md#5-adapters-duplicates-and-the-em-step) (organisms; on group rows it equals `percent`, as EM does not move reads to groups) |
 | `marker_density` | marker hits per minimizer in the organism's assigned fragments, divided by its unique fraction (what reads copied from its reference would give): about 1 for reads of the reference, lower for a diverged strain or relative (organisms with ≥ 20 such hits) |
-| `identity_est` | `marker_density`^(1/27): a rough per-base identity. Sequencing errors lower it too, so compare samples rather than read it as an ANI |
+| `identity_est` | `marker_density`^(1/27), with density capped at 1: a rough per-base identity. Sequencing errors lower it too, so compare samples rather than read it as an ANI |
 
 The interval covers sampling noise only (`--every N`), not classification bias such as
 genome reads lost to `shared`. With 0 reads its upper end, about 3/n, is the most an
@@ -76,7 +76,8 @@ The flags compare each sample with the rest of the run:
 
 A sample's own host reads hopping into other samples are not checked: there is one `--host`
 for the whole run. If a sample fails (missing file, R1/R2 mismatch), the others are still
-written and `run` exits with an error naming it.
+written and `run` exits with an error naming it. If every sample fails, nothing is
+written and the error names them all.
 
 ## MultiQC
 
@@ -87,7 +88,7 @@ MultiQC finds the `*_mqc.tsv` files when it is run on the folder holding them
 |---|---|---|
 | General Statistics | `_bycatch_stats_mqc.tsv` | Contam %, its CI upper end, Unmatched %, Adapter %, 3 decimals |
 | bycatch: all fragments | `_bycatch_mqc.tsv` | stacked bars per sample, in percent: organisms (host included) and special categories |
-| bycatch: contaminants | `_bycatch_contaminants_mqc.tsv` | non-host organisms only, in % of sampled fragments, so traces show next to a host at ~90 % |
+| bycatch: contaminants | `_bycatch_contaminants_mqc.tsv` | non-host organisms and groups ("(group)"), in % of sampled fragments, so traces show next to a host at ~90 % |
 | bycatch: flags | `_bycatch_flags_mqc.tsv` (`run` only) | the `elevated` and `index_hopping` rows; `background` organisms are named in the section text, as one row per sample would bury the rest |
 
 In both bar graphs the columns are sorted by abundance (mean % over the samples). The 19

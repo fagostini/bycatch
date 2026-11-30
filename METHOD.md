@@ -31,12 +31,14 @@ minimizers** are kept:
 - Each k-mer gets a hash: the splitmix64 finalizer of its 54-bit value. The hash is
   bijective (no two k-mers share a hash) and spreads values evenly, so `AAAA…`-like
   k-mers are not favoured the way they would be by plain numeric order.
-- For every run of **w = 15 consecutive k-mers** the one with the smallest hash is
-  selected. Neighbouring windows usually pick the same k-mer, so on average about
-  2/(w+1) ≈ 1 k-mer in 8 is kept.
-- Guarantee: any stretch of k + w − 1 = **41 bases** contains at least one selected
-  k-mer, and a read covering the same 41 bases selects the same one. Reads and genome
-  therefore always meet on the same k-mers.
+- For every run of **w = 15 consecutive k-mers** (the default; `build --window` takes
+  5–31 and the `.meta` file records it) the one with the smallest hash is selected.
+  Neighbouring windows usually pick the same k-mer, so on average about 2/(w+1) ≈ 1
+  k-mer in 8 is kept.
+- Guarantee: any stretch of k + w − 1 = **41 bases** selects one k-mer, and a read
+  covering the same 41 bases selects the same one. Reads and genome therefore always
+  meet on the same k-mers. If the selected k-mer is low-complexity (below) it is
+  dropped and no other takes its place, so such a stretch keeps none.
 - A stretch between two `N`s that is shorter than one full window (27–40 bases) still
   contributes its single best k-mer.
 - The minimum over a sliding window is kept in a monotone queue, so each base costs
@@ -83,12 +85,13 @@ The 54-bit k-mer is split into a **prefix** (its top P bits) and the rest. Becau
 entries are sorted, all k-mers with the same prefix sit next to each other; the prefix
 table stores where each group starts.
 
-- **Large indexes**: the organism id takes only the bits the organism count needs,
-  I = ⌈log₂(organisms + 1)⌉ (7 for 95 organisms, 5 for 23; the all-ones id is
+- **Large indexes**: the organism id takes only the bits the organism and group count
+  needs, I = ⌈log₂(organisms + groups + 1)⌉ (7 for 95, 5 for 23; the all-ones id is
   `shared`), and P = 22 + I. The prefix is no longer stored in the entry, so an entry
   holds the remaining 32 − I k-mer bits and the id: **4 bytes**. The table has 2ᴾ + 1
   offsets of 4 bytes: 2 GB for P = 29, 4 GB for P = 30 (8 id bits, 128 organisms or
-  more). Used from 2ᴾ entries on, where table + 4 bytes per entry beats 8 bytes per entry.
+  more). Used from 2ᴾ entries on, where table + 4 bytes per entry beats 8 bytes per entry
+  (counted before merging, so k-mers shared by several genomes count once per genome).
   Every id bit saved halves the table; entries stay 4 bytes and lookups return the same
   results. Indexes built with P = 30 before this still load; `bycatch repack` converts them.
 - **Smaller indexes**: P is chosen so there are about 8 entries per prefix, and entries
@@ -96,7 +99,7 @@ table stores where each group starts.
   entries' size and only speeds up lookups.
 - **Over 255 organisms and groups**: the compact table would need 2³¹ slots or more
   (8 GB), so entries keep the full k-mer with I = 9 or 10 id bits, `kmer << I | id`,
-  **8 bytes**, plus the small table. Up to 1023 organisms and groups. Such an index takes
+  **8 bytes**, plus the small table, capped at P = 30. Up to 1023 organisms and groups. Such an index takes
   about twice the bytes per entry of a compact one. Indexes up to 255 are unchanged.
 
 Offsets are stored as 32-bit values plus one 64-bit base per block of 2¹⁶ prefixes, so
@@ -127,9 +130,12 @@ Details in [PERFORMANCE.md](PERFORMANCE.md).
 - `<out>.kmers`: the sorted entries as raw 4- or 8-byte integers, nothing else (native
   byte order, so build and scan on the same kind of machine).
 - `<out>.table`: the block bases (u64), then one u32 offset per prefix.
-- `<out>.meta`: text. First line `contam2	27	15	P	B` (format, k, w, prefix bits,
+- `<out>.meta`: text. First line `contam2	27	w	P	B` (format, k, w, prefix bits,
   bytes per entry). Then one line per organism: `name	total_minimizers	unique_markers`.
-  The organism id is the line order.
+  The organism id is the line order. With groups or over 255 ids the first line is
+  `contam3	27	w	P	B	I` (I id bits), organism lines get a 4th column (their group,
+  or `-`), and each group follows as a line `name	0	unique_markers	@group`; group ids
+  continue the line order.
 
 Indexes from earlier versions (`contam1`: 8-byte entries, no `.table` file) still load
 and give the same results, but have no prefix table, so lookups are slower.
@@ -137,7 +143,8 @@ and give the same results, but have no prefix table, so lookups are slower.
 At the end `build` prints each organism's unique fraction. Below 0.5 it prints
 `WARNING: low, reduced sensitivity`: the organism shares most of its k-mers with
 another genome in the list (typically two strains of one species), and few of its reads
-will be assigned.
+will be assigned. Members of a group usually get the warning too, by design: k-mers they
+share with the rest of their group are the group's markers, not theirs.
 
 Before taking minimizers, `build` and `add` set adapter sequence in the genomes to N: every
 17-mer of the scanner's adapter list (see [Adapters, duplicates and the EM step](#5-adapters-duplicates-and-the-em-step)), widened by 16 bases on each side to
@@ -168,9 +175,11 @@ that genome, and host reads with read-through became `conflict`.
 - The sampled fragments go in batches of 4,096 to a pool of `--threads` classifier
   threads, while the reader goes on decompressing. Results are folded in input order,
   so the report and the `--reads` file are the same with any number of threads.
-- With `--max-reads M` the scan stops right after the M-th classified fragment, so it
-  reads about M × N records instead of the whole file. R2 is not read further, and the
-  R1/R2 record counts are not compared. The sample then comes from the start of the file
+- With `--max-reads M` the scan stops when the file has an (M+1)-th fragment to
+  sample, so it reads about M × N records instead of the whole file. R2 is not read
+  further, and the R1/R2 record counts are not compared; the same holds when
+  `--precision` stops the scan. If the file ends first, nothing was cut short: the
+  counts are compared and the report is the same as without the limit. The sample then comes from the start of the file
   only (the first tiles of the flow cell), not from all of it: prefer a larger N with no
   limit when the whole run must be represented.
 
@@ -193,13 +202,13 @@ For a sampled read (or pair):
 | Condition | Category |
 |---|---|
 | no hit, but an adapter 17-mer anywhere in the read or mate | `adapter` |
-| no hit and no minimizer at all (poly-G, simple repeats, shorter than 27 bp) | `low_complexity` |
+| no hit and no minimizer at all (poly-G, simple repeats, shorter than 27 bp, mostly `N`) | `low_complexity` |
 | no hit otherwise | `unmatched` |
 | only `shared` hits | `shared` |
-| top organism has **≥ 2** marker hits **and ≥ 90 %** of all marker hits **and** hits at least `--min-frac` (default 15 %) of the fragment's minimizers; its group's markers count with it toward the 90 % | that organism |
+| top organism has **≥ 2** marker hits **and ≥ 90 %** of all marker hits **and** hits at least `--min-frac` (default 15 %) of the fragment's minimizers; its group's markers count with it toward the 90 %; a tie for top organism assigns neither | that organism |
 | otherwise, a group's markers plus its members' pass the same three tests | that group |
-| markers of one organism only, but too few hits for the rule above | `weak` |
-| anything else (markers of several organisms) | `conflict` |
+| markers of one organism only (and/or its group's), or of one group only, but too few hits for the rules above | `weak` |
+| anything else (markers of several organisms, or of an organism and another group) | `conflict` |
 
 Shared hits never vote. Two hits are required because one k-mer can match by chance or
 through a single sequencing error. The 90 % rule tolerates an odd marker from another
@@ -249,22 +258,26 @@ must leave at least 17 adapter bases in the read (insert ≤ 133 bp for 150 bp r
 
 **Duplicates.** PCR and optical duplicates are copies of one molecule, so they carry less
 information than independent reads. Sampled fragments are grouped by a hash of the first
-32 bases of the read and of its mate; with cluster sizes m, the design effect is
+32 bases of the read and of its mate, leaving out `adapter` fragments (dimers all start
+alike) and fragments whose read or mate starts with a low-complexity 27-mer such as (GT)n;
+D from the rest applies to all; with cluster sizes m, the design effect is
 $D = \sum m^2 / \sum m$ (1 without duplicates, 2 if every fragment is there twice), and the interval
 uses n / D fragments. At `--every 50` two copies are rarely both sampled, so D stays near 1:
 sampling already removes most of the duplication. Above 2 M distinct keys only a hash
 fraction of the clusters is kept, which bounds memory and keeps D unbiased. Errors in the
 first 32 bases split a cluster, so D is a slight underestimate.
 
-**EM step.** `weak` and `conflict` fragments are split between the organisms they hit, in
+**EM step.** `conflict` fragments are split between the organisms they hit, in
 proportion to abundance, as Bracken does for Kraken. Each marker hit of a fragment from
 organism g is taken to be a marker of g with probability 1 − ε, else of another organism;
 ε is the share of off-target hits among strictly assigned fragments (clamped to
 0.0001–0.5). Only organisms with at least 2 hits in the fragment, and at least
-`--min-frac` of its minimizers, are candidates, so 1-hit `weak` reads and host reads with a
-few stray markers stay unassigned; `shared` and `unmatched` fragments are not moved. On
+`--min-frac` of its minimizers, are candidates, so host reads with a few stray markers stay
+unassigned. A `weak` fragment never has a candidate (one that did would have been assigned
+by the strict rule), so `weak` reads are not moved either; `shared` and `unmatched` fragments are not moved. On
 simulated 150 nt reads (10 genomes) it cut the largest error from −0.13 to −0.07
 percentage points. On a real cod lane it raised every trace organism about 1.6×; there
 is no truth to tell whether that is closer. Without the 2-hit filter it raised them up to
-15×, from 1-hit reads that are most likely noise. Treat `em_percent` as a second
+15×, from 1-hit reads that are most likely noise. EM stops after 1000 rounds or when no organism's share moves by 10⁻¹²; it
+normally settles long before. Treat `em_percent` as a second
 estimate; the strict columns are unchanged.

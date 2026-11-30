@@ -230,6 +230,11 @@ fn read_fragments(r1: &str, r2: Option<&str>, sampling: Sampling, tx: SyncSender
         if !(n - 1).is_multiple_of(every) {
             continue;
         }
+        // checked here, not after the M-th read: stopped only if the file has another read to sample
+        if max_reads == Some(sampled) {
+            stopped = true;
+            break;
+        }
         let (mate, mate_raw) = match &mut mates {
             Some(m) => {
                 let (seq, raw) = m.next()?;
@@ -241,10 +246,6 @@ fn read_fragments(r1: &str, r2: Option<&str>, sampling: Sampling, tx: SyncSender
         let raw = if keep_raw { Some((Raw::of(&rec, r1)?, mate_raw)) } else { None };
         batch.push(Fragment { rec: n, id, seq: rec.seq().into_owned(), mate, raw });
         sampled += 1;
-        if max_reads == Some(sampled) {
-            stopped = true;
-            break;
-        }
         if batch.len() == BATCH && tx.send(std::mem::take(&mut batch)).is_err() {
             stopped = true; // the classifier stopped: --precision reached, or its own error
             break;
@@ -276,7 +277,9 @@ fn call(hits: &[(usize, u32, u32)], genomes: usize, group_of: &[Option<usize>], 
     let count = |g: usize| hits.iter().find(|h| h.0 == g).map_or(0, |h| h.1);
     if let Some(&(g, own, _)) = hits.iter().filter(|h| h.0 < genomes).max_by_key(|h| h.1) {
         let support = own + group_of[g].map_or(0, count);
-        if ok(own, support) {
+        // a tie for top organism assigns neither: the group rule below decides
+        let tied = hits.iter().filter(|h| h.0 < genomes && h.1 == own).count() > 1;
+        if !tied && ok(own, support) {
             return Some((g, support));
         }
     }
@@ -289,6 +292,18 @@ fn call(hits: &[(usize, u32, u32)], genomes: usize, group_of: &[Option<usize>], 
         }
     }
     best.filter(|&(_, sum)| ok(sum, sum))
+}
+
+/// Whether the hits are of one organism, its group, or both: an unassigned fragment
+/// is then `weak`, not `conflict`.
+fn one_lineage(hits: &[(usize, u32, u32)], genomes: usize, group_of: &[Option<usize>]) -> bool {
+    let mut orgs = hits.iter().filter(|h| h.0 < genomes);
+    let mut groups = hits.iter().filter(|h| h.0 >= genomes);
+    match (orgs.next(), orgs.next()) {
+        (Some(o), None) => groups.all(|h| group_of[o.0] == Some(h.0)),
+        (None, _) => groups.count() == 1,
+        _ => false,
+    }
 }
 
 /// Hit pattern of a `weak` or `conflict` fragment for EM: the organisms with enough
@@ -804,8 +819,8 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
                     if !pattern.is_empty() {
                         *ambiguous.entry(pattern).or_default() += 1;
                     }
-                    // one organism only, but a single marker is too little evidence
-                    let cat = if c.hits.len() == 1 { C_WEAK } else { C_CONFLICT };
+                    // one organism (or its group) only, but too little evidence
+                    let cat = if one_lineage(&c.hits, idx.genomes, &idx.group_of) { C_WEAK } else { C_CONFLICT };
                     special[cat] += 1;
                     SPECIAL[cat]
                 }
@@ -978,6 +993,20 @@ mod tests {
         assert_eq!(c(&[(3, 6, 0)]), Some((3, 6)), "group markers only");
         assert_eq!(c(&[(2, 6, 0), (3, 6, 0)]), None, "group against an outsider: conflict");
         assert_eq!(c(&[(3, 1, 0)]), None, "one hit is too little");
+        // a tie for top organism is not settled by id: the group takes it
+        assert_eq!(c(&[(0, 2, 0), (1, 2, 0), (3, 40, 0)]), Some((3, 44)));
+        assert_eq!(c(&[(0, 2, 0), (2, 2, 0)]), None, "a tie outside any group: conflict");
+    }
+
+    #[test]
+    fn weak_is_one_lineage() {
+        use super::one_lineage;
+        let group_of = [Some(3), Some(3), None];
+        let w = |hits: &[(usize, u32, u32)]| one_lineage(hits, 3, &group_of);
+        assert!(w(&[(0, 1, 0)]) && w(&[(3, 1, 0)]), "one organism, or one group");
+        assert!(w(&[(0, 1, 0), (3, 1, 0)]), "an organism and its own group");
+        assert!(!w(&[(0, 1, 0), (1, 1, 0)]), "two members of one group: several organisms");
+        assert!(!w(&[(2, 1, 0), (3, 1, 0)]), "an organism and another group");
     }
 
     #[test]

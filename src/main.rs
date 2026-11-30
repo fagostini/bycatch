@@ -70,7 +70,7 @@ enum Cmd {
         /// Fragments in --unmatched-out
         #[arg(long, default_value_t = 1000)]
         unmatched_n: usize,
-        /// Write MultiQC custom-content files <MQC>_bycatch_mqc.tsv and <MQC>_bycatch_stats_mqc.tsv
+        /// Write MultiQC custom-content files <MQC>_bycatch_mqc.tsv, <MQC>_bycatch_contaminants_mqc.tsv and <MQC>_bycatch_stats_mqc.tsv
         #[arg(long)]
         mqc: Option<String>,
         /// Sample name in the MultiQC files (default: from the R1 file name)
