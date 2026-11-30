@@ -1,6 +1,7 @@
 # bycatch: performance, caveats, limits and ways to scale
 
-All numbers were measured on this workstation (16 cores, 61 GB RAM, NVMe disk)
+All numbers were measured on this workstation (8 cores / 16 threads, 61 GB RAM, NVMe disk;
+full details in [HARDWARE.md](HARDWARE.md))
 with the current design: canonical 27-mers, window minimizers with w = 15, and a
 memory-mapped, sorted index with a prefix table (4-byte entries for large indexes,
 8-byte entries below). Rows marked *8-byte* were measured before the

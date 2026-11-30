@@ -161,3 +161,40 @@ The shares are reported per tool, panel and tier, and they come before the F1 ta
   - distinct minimizers (Kraken2) or `distinct_markers` and `diversity` (bycatch)
   - the truth: a true positive, or a false call (an organism with no reads in the set, or one that has reads but makes up less than half of the pairs called it)
 - Rows are pooled over tiers, panels and sets. For each tool and evidence column, one AUC is reported: how well the column separates true rows from false rows. This is descriptive only: no threshold is chosen from it.
+
+## Addendum B: Tier 2b replaced by Tier 2b (native 2×50) and Tier 2c (NovaSeq cropped to 50) (2026-11-30)
+
+This addendum was added before any tool ran on any Tier 2 set. It replaces the Tier 2b definition above.
+
+**Why.** The Tier 2b runs picked from ENA metadata are not 2×50.
+- For PRJEB98220 and PRJEB43186, ENA's base_count is 100 × read_count. The rule read that as 2×50.
+- The files themselves hold 2×100 reads.
+- The host run ERR5324288 is MGI DNBSEQ (`V300…` headers), not NextSeq 500.
+
+From now on, **read length and instrument are taken from the files, not from the metadata**:
+- the modal length of the first 100 reads
+- the instrument id in the read headers, where the headers carry one
+
+**Tier 2b (native 2×50).** Real 50-cycle runs. Each organism comes from its own study.
+- **Host:** *S. cerevisiae* SRR5584874 (HiSeq 4000), the newest instrument among the yeast runs checked to be 50 nt.
+- **In panel:** *E. coli* ERR537636 (HiSeq 2500), *S. aureus* ERR1549008 (HiSeq 2000), *L. monocytogenes* ERR6705438 (HiSeq 2000).
+- **Off panel:** *P. aeruginosa* DRR030181 (HiSeq 1000), *S. enterica* SRR19172186 (NextSeq 500, the only 2-colour run of 50 nt or shorter found). The first *P. aeruginosa* pick, ERR1577342, returned HTTP 403 from ENA for both files. It was replaced by the lowest accession among the verified 50-nt *P. aeruginosa* runs whose files can be downloaded.
+- In-panel reads are split over 3, off-panel over 2. *S. enterica* is also the *E. coli* relative for the close-relative test.
+- These are mostly 4-colour instruments, so the set has hardly any poly-G.
+
+**Tier 2c (NovaSeq, cropped to 50).** 2-colour chemistry.
+- **Contaminants:** the PRJEB98220 runs picked before, all checked to be 2×100 NovaSeq.
+  - In panel: *E. coli* ERR15653014, *S. aureus* ERR15653522, *B. thetaiotaomicron* ERR15652908.
+  - Off panel: *P. aeruginosa* ERR15652952, *E. hormaechei* ERR15652977, *P. mirabilis* ERR15653424.
+- **Host:** *S. cerevisiae* ERR10089777 (NovaSeq 6000, header `A00154`, 2×251). It is the first NovaSeq yeast WGS run, in accession order, whose headers show a NovaSeq instrument id and whose reads have a fixed length.
+- Every read is cut to its first 50 cycles. The cut keeps the dark-cycle poly-G that falls in those cycles. It loses most adapter read-through, because inserts shorter than 50 bp are rare.
+
+**Truth filter for 2b and 2c.** As specified for the old Tier 2b:
+- Assemble with SKESA from up to 4 M pairs. For 2c, the assembly uses the full-length reads.
+- Keep contigs ≥ 1 kb with coverage ≥ 0.25 × median.
+- Map the first 200,000 pairs (host: 300,000), after any cut. Keep concordant pairs with MAPQ ≥ 10 on both mates.
+- Deviation: bowtie2 `--local`, not `--end-to-end`, so reads with poly-G or adapter tails stay in when their genomic part maps. Tier 2a keeps `--end-to-end`, since it is already built.
+
+**Close relatives.** *S. enterica* (2b) and *E. hormaechei* (2c) are the *E. coli* relatives with real reads. *S. paradoxus* is tested in Tier 1 only.
+
+The sets, low-level sets, mixes and all other rules are as before. Scores compare within a tier only.

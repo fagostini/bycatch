@@ -255,7 +255,7 @@ wrong panel organism, but not never:
 
 ### Resources
 
-16 cores and 61 GB RAM, the same machine as PERFORMANCE.md. Index and reads were read into
+8 cores / 16 threads and 61 GB RAM, the same machine as PERFORMANCE.md ([HARDWARE.md](HARDWARE.md)). Index and reads were read into
 page cache before each run.
 
 Build:
@@ -495,7 +495,7 @@ Simulated rows are seeds 2–3 means.
 Superseded for accuracy by "Fair benchmark" above: the reads here come from the indexed
 genomes, and the real lane has no truth.
 
-Same machine as PERFORMANCE.md (16 cores, 61 GB RAM). All three tools used the same genomes:
+Same machine as PERFORMANCE.md (8 cores / 16 threads, 61 GB RAM; [HARDWARE.md](HARDWARE.md)). All three tools used the same genomes:
 the 10-genome set (`genomes10.tsv`, ~9 Gb) for the simulated reads, the 23-genome set
 (`genomes_all.tsv`, 31.4 Gb) for the real lane. Work files were in `/var/tmp/bench_cmp` (deleted).
 
