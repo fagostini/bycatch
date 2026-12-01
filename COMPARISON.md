@@ -21,6 +21,9 @@ On 2026-11-24 all six tools were run again in a pre-registered benchmark on one 
 cod-host panel, with synthetic reads of known composition from non-indexed assemblies (see
 "Fair benchmark"). Its accuracy numbers replace those of the two older sections.
 
+On 2026-12-01 the comparison was repeated on public data (yeast host, 8 tools including FastQ
+Screen and BBSplit), with close-relative tests and runtime: see "Public benchmark sets".
+
 ## Tools at a glance
 
 The tools compared in this document, described by design and documented features. Measured
@@ -489,6 +492,61 @@ Simulated rows are seeds 2–3 means.
 - **High mix:** EM now underestimates more, by about 4.5 % of the truth instead of 2.5 %,
   because it also turns away some true contaminant reads with few markers.
 - **`--min-frac 0`:** gives the old EM. Data: `data/bench/fair4/`.
+
+## Public benchmark sets (2026-12-01)
+
+The fair benchmark above uses a private cod-host panel and cannot be rerun by others. `bench/public/` holds small sets built only from public data that anyone can rerun. Its [README](bench/public/README.md) gives the accessions, exact commands, expected outputs, runtime and deviations.
+
+**The sets.** Each set has 20,000 pairs, with the FASTQ pair and the truth committed. The host is yeast (S288C), and the panel is 10 sequences, about 39 Mb.
+- **Tier 1:** simulated 2×150, with adapter and poly-G damage.
+- **Tier 2a:** real HiSeq 2×101 reads of ZymoBIOMICS isolates.
+- **Tier 2b:** real native 2×50 reads.
+- **Tier 2c:** real NovaSeq reads, cut to 50 cycles.
+
+Eight tools were run: the six of the fair benchmark, plus FastQ Screen and BBSplit. Each ran against panel A (no close relatives) and panel B (three close relatives indexed). The rules were pre-registered in `bench/public/PROTOCOL.md`.
+
+**What they add to the fair benchmark.**
+- **Close relatives, not indexed:** bycatch least often calls a relative the host or *E. coli*.
+
+  | Tool | *S. paradoxus* called host | *S. enterica* called *E. coli* (Tier 2a) |
+  |---|---|---|
+  | bycatch | 10 % | 4 % |
+  | deacon | 12–20 % | 0 % |
+  | Kraken2 c0 | 62 % | 12 % |
+  | Kun-peng c0 | 66 % | 18 % |
+  | FastQ Screen | 46 % | 10 % |
+  | BBSplit | 78 % | 37 % |
+
+  At confidence 0.2, Kraken2 and Kun-peng come close to bycatch (4–9 %), but they lose more in-panel recall.
+- **Real 2×50 reads are bycatch's weak spot.** Macro F1 on Tier 2b, panel A:
+
+  | Tool | Macro F1 |
+  |---|---|
+  | bycatch, window 15 | 0.616 |
+  | bycatch, `--window 11` | 0.700 |
+  | Kraken2 c0 | 0.788 |
+  | FastQ Screen | 0.816 |
+  | Kun-peng c0 | 0.819 |
+  | BBSplit | 0.866 |
+
+  bycatch also leaves 7–15 % of host pairs unassigned on the short real tiers. The cause is the exact 27-mer match: divergent strains lose markers, and a 50-nt read has few markers to lose. On Tier 1 and Tier 2a, bycatch is within 0.02–0.1 of the best F1.
+- **Weak evidence:** bycatch's `diversity` column separates true low-level calls from false ones (AUC 0.84) a little better than Kraken2's distinct minimizers per read (0.79). There are only 8–12 false rows.
+- **Runtime:** 33.9 M real 2×50 pairs at 16 threads, 39 Mb panel.
+
+  | Tool | Wall time |
+  |---|---|
+  | sylph | 29 s |
+  | deacon | 32 s |
+  | bycatch | 35 s |
+  | Kraken2 | 85 s |
+  | Kun-peng | 106 s |
+  | sourmash | 242 s |
+  | BBSplit | 271 s |
+  | FastQ Screen | 2,065 s |
+
+  The panel fits in cache, so this is cost per read only. The cod-panel "Resources" above remain the reference for large indexes.
+
+`bash bench/public/check.sh` rebuilds bycatch, scans all four tiers against both panels, and compares the result with the committed expected outputs in about 40 s.
 
 ## Measured head-to-head: Kraken2 and sourmash (2026-11-21)
 
