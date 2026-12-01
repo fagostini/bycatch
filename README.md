@@ -8,8 +8,8 @@ Measures how much of a FASTQ file comes from each organism in a pre-selected
 reference set. Built for very large files (100 GB, gzipped, short or long reads):
 it reads the whole file once and classifies one read (or read pair) in N.
 
-The reference set may mix genomes from a few Mb to 3 Gb. Sequence that two or
-more genomes have in common is recognised and never counts as evidence.
+The reference set may mix genomes from a few kb (phiX, mitochondria) to 3 Gb.
+Sequence that two or more genomes have in common is recognised and never counts as evidence.
 
 Performance figures, caveats, limits and ways to scale are in
 [PERFORMANCE.md](PERFORMANCE.md).
@@ -50,7 +50,11 @@ k-mers, about 2 / (W + 1) of them, so short reads get more chances to hit: usefu
 2×50 data, at the cost of a larger index (W = 7 roughly doubles it). The index records its
 window, and scans and `add` use it. On simulated 2×50 cod-host sets, `--window 11` cut
 unassigned host reads from 19 % to 13 % and raised macro F1 by 0.01–0.03, for a 30 %
-larger index ([COMPARISON.md](COMPARISON.md), "Post-hoc: minimizer window"). Longer reads gain nothing.
+larger index ([COMPARISON.md](COMPARISON.md), "Post-hoc: minimizer window"). On real 2×50
+reads the gain is larger: on the public Tier 2b set macro F1 rose from 0.616 to 0.700 and
+unassigned host pairs fell from 7.4 % to 4.5 %; on NovaSeq reads cut to 50 nt (Tier 2c),
+0.797 to 0.853 and 15.0 % to 7.9 % ([bench/public/README.md](bench/public/README.md)). On
+the cod sets, 2×100 and 2×150 reads gained nothing.
 
 Scan a single-end file, a read pair, or stdin (`-`):
 
@@ -70,9 +74,9 @@ target/release/bycatch scan -i idx --host fish sample_R1.fastq.gz sample_R2.fast
 | `-t, --threads T` | threads classifying reads, default 4 (plus one reading R1 and one reading R2) |
 | `--reads FILE` | also write one line per classified read |
 | `--unmatched-out FILE` | write a random sample of `unmatched` fragments as FASTA, for BLAST or sylph |
-| `--depleted-out PREFIX` | write every read (or pair) not assigned to the host or its group to `PREFIX_R1.fastq.gz` / `PREFIX_R2.fastq.gz` (`PREFIX.fastq.gz` single-end), in input order; needs `--host` and `--every 1` |
+| `--depleted-out PREFIX` | write every read (or pair) not assigned to the host or its group to `PREFIX_R1.fastq.gz` / `PREFIX_R2.fastq.gz` (`PREFIX.fastq.gz` single-end), in input order; needs `--host` and `--every 1`, and cannot be combined with `--max-reads` or `--precision` |
 | `--unmatched-n N` | fragments in `--unmatched-out`, default 1000 |
-| `--mqc PREFIX` | write MultiQC files `PREFIX_bycatch_mqc.tsv` and `PREFIX_bycatch_stats_mqc.tsv` |
+| `--mqc PREFIX` | write MultiQC files `PREFIX_bycatch_mqc.tsv`, `PREFIX_bycatch_contaminants_mqc.tsv` and `PREFIX_bycatch_stats_mqc.tsv` |
 | `--name NAME` | sample name in the MultiQC files, default from the R1 file name |
 | `R1 [R2]` | FASTQ or FASTA, plain or gzipped; with R2 each pair is classified as one fragment |
 
@@ -90,7 +94,8 @@ List the run's samples, one lane per line: `sample<TAB>lane<TAB>R1[<TAB>R2]`.
 target/release/bycatch run -i idx --host fish -j 8 -t 2 samples.tsv --out run1
 ```
 
-`run` takes the scan options above except `--reads`, `--unmatched-out` and `--mqc`, plus
+`run` takes the scan options above except `--reads`, `--unmatched-out`, `--unmatched-n`,
+`--depleted-out`, `--mqc` and `--name`, plus
 `-j/--jobs` (samples scanned at once, default 4; each holds a "seen" bitmap of one bit per
 index entry, 1.4 GB for the 95-organism `count3`). It writes:
 
@@ -99,7 +104,7 @@ index entry, 1.4 GB for the 95-organism `count3`). It writes:
 | `run1.<sample>.<lane>.tsv` | the `scan` report of that sample and lane |
 | `run1.matrix.tsv` | one row per sample and lane: sampled fragments, duplicate design effect, percent per organism and category, contamination and its CI |
 | `run1.flags.tsv` | one row per sample, lane and non-host organism with ≥ 2 reads: its level, the run median, its prevalence, and flags |
-| `run1_contam*_mqc.tsv` | MultiQC custom content, see [OUTPUT.md](OUTPUT.md#multiqc) |
+| `run1_bycatch_mqc.tsv`, `run1_bycatch_contaminants_mqc.tsv`, `run1_bycatch_stats_mqc.tsv`, `run1_bycatch_flags_mqc.tsv` | MultiQC custom content, see [OUTPUT.md](OUTPUT.md#multiqc) |
 
 Flags, MultiQC sections and every column of the reports are described in [OUTPUT.md](OUTPUT.md).
 
@@ -146,7 +151,7 @@ byte-identical.
 | `src/scan.rs` | sampling, reader threads, parallel classification (lookups prefetched per fragment), adapters, groups, duplicates, Wilson intervals, EM, `--precision`, report, `--depleted-out` |
 | `src/run.rs` | `run`: many samples, matrix, background / elevated / index-hopping flags, MultiQC files |
 | `src/main.rs` | command line |
-| `tests/synthetic.rs` | end-to-end test on three random genomes sharing a block: scan, threads, adapters, `--precision`, `add`, `run`, MultiQC; groups, over 255 organisms, `--depleted-out` |
+| `tests/synthetic.rs` | end-to-end test on three random genomes sharing a block: scan, threads, adapters, `--precision`, `add`, `run`, MultiQC; groups, over 255 organisms, `--depleted-out`, a smaller window on 50 bp reads, BGZF input |
 
 ```bash
 cargo test --release

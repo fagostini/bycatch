@@ -1,6 +1,6 @@
 # bycatch: performance, caveats, limits and ways to scale
 
-All numbers were measured on this workstation (8 cores / 16 threads, 61 GB RAM, NVMe disk;
+All numbers were measured on one laptop (8 cores / 16 threads, 61.9 GiB RAM, NVMe disk;
 full details in [HARDWARE.md](HARDWARE.md))
 with the current design: canonical 27-mers, window minimizers with w = 15, and a
 memory-mapped, sorted index with a prefix table (4-byte entries for large indexes,
@@ -17,13 +17,15 @@ compact layout existed.
 | `real10` (8-byte) | 10 genomes, 3 mammals | ~9 Gb | 7.4 GB | 90 s | 8.1 GB (11.3 GB with the old build) |
 | `all23` (8-byte) | 23 genomes, 13 of them ≥ 1 Gb | 31.4 Gb | 22.2 GB | 324 s | 14.2 GB (the old build would have needed ~46 GB) |
 | `all23c` (compact) | same 23 genomes | 31.4 Gb | **15.4 GB** (11.1 GB entries + 4.3 GB table) | 333 s | 14.1 GB |
-| `count3` (compact, adapter-masked) | 95 organisms: 23 above, 50 from a run's organism list, 11 microbes, 16 class representatives, RefSeq viruses | ~119 Gb | **47.9 GB** (43.6 GB entries + 4.3 GB table) | 49 min (`--jobs 3`) | 13.6 GB |
+| `count3` (compact, adapter-masked) | 95 organisms: 23 above, 50 from a run's organism list, 11 microbes, 16 class representatives, RefSeq viruses (the lists overlap) | ~119 Gb | **47.9 GB** (43.6 GB entries + 4.3 GB table) | 49 min (`--jobs 3`) | 13.6 GB |
 | `count3r` (`count3` repacked, 7 id bits) | same 95 | ~119 Gb | **45.8 GB** (43.6 GB entries + 2.15 GB table) | 3.5 min (`repack`) | 46.8 GB RSS, mostly the mapped old index |
 
 - Index size grows **linearly** with total genome size: 0.06–0.12 minimizers per base.
   With 4-byte entries that is **0.35 bytes per base** plus a fixed table of 2ᴵ × 16.8 MB for
-  I id bits (2.15 GB for 65–127 organisms, 4.3 GB for 128 or more; `all23c` was built with
-  4.3 GB, 0.49 bytes per base overall); with 8-byte entries it was 0.71 bytes per base
+  I id bits, I being the bit length of the number of organisms plus groups (2.15 GB for
+  64–127, 4.3 GB for 128–255; above 255, and for small indexes, entries are 8 bytes with a
+  small table; `all23c` was built with 4.3 GB, 0.49 bytes per base overall); with 8-byte
+  entries it was 0.71 bytes per base
   (2.77 G entries for 31.4 Gb). `count3` measured 0.37 bytes per base of entries.
 - Repeat-rich genomes cost less per base, because a repeated k-mer is stored once:
   common toad 0.058 and nettle 0.064 minimizers per base, against about 0.10 for mammals.
@@ -50,8 +52,13 @@ index warm in page cache:
 | `all23` (8-byte, binary search over the whole array) | 7.2 s | 196 s | 21.9 GB |
 | `all23c` (compact, prefix table) | **3.5 s** | **53 s** | 15.2 GB |
 
+Both rows are from the first, single-threaded code. The 53 s and the 34.1 s "before" in
+Runtime come from different stages of that code; the run logs are not kept. Current
+figures are in Runtime.
+
 `count3` (47.9 GB), R1 only of lane A (2.22 M reads), `-t 8`, index in
-`/var/tmp`: **1.9 s** at `--every 50`, **37.6 s** at `--every 1`, 47.8 GB RSS. The same scans
+`/var/tmp`: **1.9 s** at `--every 50`, **37.6 s** at `--every 1` (not reproduced, see
+below), 47.8 GB RSS. The same scans
 with the index in the ecryptfs home took 43 s and 966 s (see Hard limits).
 
 Re-measured 2026-11-20 with the index and the FASTQs read into page cache (`cat`) before
@@ -165,10 +172,10 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
 |---|---|---|
 | Organisms per index | 1023 (organisms plus groups) | 10 id bits beside a 54-bit k-mer in 8-byte entries; up to 255, the compact 4-byte layout |
 | Index size | must fit in free RAM (page cache) | lookups are random; from disk the scan is orders of magnitude slower |
-| On this machine | ~55 GB free → ~145 Gb of genomes | 2.15 GB table (65–127 organisms) + 0.35 bytes per base; `count3r` (45.8 GB) uses most of it |
+| On this machine | ~55 GB free → ~145 Gb of genomes | 2.15 GB table (64–127 organisms plus groups) + 0.35 bytes per base; `count3r` (45.8 GB) uses most of it |
 | Encrypted home (ecryptfs) | index must live elsewhere | ecryptfs caches each page twice (encrypted and decrypted), so the index needs twice its size in RAM; `count3` scans were 25× slower from there |
 | Read length | ≥ 41 bp for at least one minimizer, ≥ ~100 bp for reliable calls | w = 15, k = 27, 2-hit rule |
-| k-mer length | fixed at 27 | `kmer << 8 \| id` must fit in 64 bits |
+| k-mer length | fixed at 27 | the 54-bit k-mer and up to 10 id bits must fit in a 64-bit entry |
 | Paired files | R1 and R2 must have the same number of records in the same order | checked; a mismatch is an error |
 | Classification threads | `--threads`, default 4 | plus one reader thread per input file; BGZF input is inflated on 1–4 more threads per file, other gzip on one |
 | Prefix-table offsets | < 2³² entries per block of 2¹⁶ prefixes | never reached in practice; `build` checks it |
@@ -188,7 +195,7 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
 | **Low-complexity masking (sdust)** | small (not measured) | little; `build` already drops k-mers with < 8 distinct 3-mers | Not worth it |
 | **FracMinHash sketch** (sylph / sourmash style, s = 200) | 15.4 GB → ~1.3 GB (s = 1000: ~250 MB) | no per-read output; abundance estimates only | Best for hundreds of species or 50 nt reads |
 | **Two-stage screen**: FracMinHash over many genomes, then the current classifier on the few organisms found | small stage-2 index | two steps | Best long-term design if the reference list grows |
-| Alignment (FastQ Screen, BBSplit) | larger (Bowtie2 ~1.2 bytes per base) | 10–100× slower | Only as an independent cross-check |
+| Alignment (FastQ Screen, BBSplit) | larger (Bowtie2 ~1.2 bytes per base) | 7–60× slower (public sets, `bench/public/README.md`) | Only as an independent cross-check |
 
 ### Scan memory
 
@@ -213,14 +220,26 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
   - the `zlib-rs` backend is already in use.
 - **At `--every 1` index lookups set the speed** (53 s against 3.5 s per lane pair with the
   compact index and one thread; the prefix table already cut it from 196 s). Classification
-  now runs on `--threads` workers. Measured with the 10-genome index, `--every 1`, warm cache:
+  now runs on `--threads` workers. Measured before 2026-11-20 (before prefetch and LTO),
+  with the 10-genome index unless stated, `--every 1`, warm cache:
 
   | Input | before (1 thread) | `-t 1` | `-t 4` | `-t 16` |
   |---|---|---|---|---|
   | 500,000 simulated 150 nt reads | 35.9 s | 16.6 s | 4.3 s | 2.2 s |
   | 20,000 simulated long reads | 21.9 s | 21.0 s | 5.3 s | 2.8 s |
-
   | One real lane pair (lane A, 2.22 M pairs, `all23c`) | 34.1 s | 30.4 s | 9.3 s | 5.1 s (`-t 8`: 6.0 s) |
+
+  Current code, 10 M simulated pairs at 2×150, `--every 1` (16-thread values are medians
+  of 3):
+
+  | Index | `-t 1` | `-t 4` | `-t 16` |
+  |---|---|---|---|
+  | fair benchmark, cod + 9 (3.2 GB), 2026-11-24 | 78.6 s | 29.4 s | 20.0 s |
+  | public panel A, yeast + 9 (40 MB), 2026-12-01 | 65 s | 27 s | 17.4 s |
+
+  These gain about 4× from 1 to 16 threads, against 6× for lane A on the 15.4 GB
+  `all23c`, probably because lookups into a larger index miss the cache more often, and
+  that time spreads well over threads.
 
   `-t 1` is faster than before because decompression now runs on its own thread. Above
   8 threads the gain flattens: R1 decompression alone takes 2.7 s, and random lookups

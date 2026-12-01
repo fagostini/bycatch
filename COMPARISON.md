@@ -1,6 +1,6 @@
 # bycatch compared with published contamination screening tools
 
-As of 2026-11-18.
+As of 2026-12-01.
 
 ## Summary
 
@@ -8,9 +8,11 @@ bycatch is closest to Kraken2 and KrakenUniq. The other main approaches are Brac
 (abundance re-estimation), sylph (sketch-based profiling) and FCS-GX (assembly screening).
 
 bycatch keeps canonical 27-mer window minimizers (w = 15) in a sorted, memory-mapped index.
-A k-mer found in two or more genomes is tagged `shared` and never votes. A read (or pair)
-is assigned to an organism when it has at least 2 marker hits and that organism holds at
-least 90 % of them. A `diversity` score flags organisms whose hits pile onto a few markers.
+A k-mer found in two or more genomes is tagged `shared` and never votes, unless all those
+genomes are in one user-defined group: then it goes to the group. A read (or pair) is
+assigned to an organism when it has at least 2 marker hits, that organism (with its group)
+holds at least 90 % of them, and its hits are at least 15 % of the pair's minimizers
+(`--min-frac 0.15`). A `diversity` score flags organisms whose hits pile onto a few markers.
 
 Kraken2 and sourmash were run on bycatch's data on 2026-11-20/21 (see "Measured head-to-head"
 below). Three tools written in Rust, deacon, Kun-peng and sylph, were run on the same data on
@@ -27,7 +29,9 @@ Screen and BBSplit), with close-relative tests and runtime: see "Public benchmar
 ## Tools at a glance
 
 The tools compared in this document, described by design and documented features. Measured
-speed, resources and accuracy are in "Fair benchmark" below. They are not used here.
+speed, resources and accuracy are in "Fair benchmark" and "Public benchmark sets" below.
+They are not used here. FastQ Screen and BBSplit were measured only on the public sets and
+are not in these tables.
 
 ### Strengths and weaknesses
 
@@ -76,7 +80,7 @@ and the table above.
 
 | Missing feature | Tools lacking it | bycatch | How |
 |---|---|---|---|
-| An answer from a sample of the reads, stopping once it is precise enough | all five: each reads or sketches every read | Addressed | `--every N` samples across the whole file. `--precision` stops once the confidence interval is narrow enough. |
+| An answer from a sample of the reads, stopping once it is precise enough | all five: each reads or sketches every read (FastQ Screen, not in this table, screens a fixed `--subset` of reads) | Addressed | `--every N` samples across the whole file. `--precision` stops once the confidence interval is narrow enough. |
 | A confidence interval on the contamination fraction | all five (sylph gives intervals on ANI, not on abundance) | Addressed | 95 % Wilson intervals on every organism and on total contamination. |
 | An estimate corrected for PCR and optical duplicates | all five | Addressed | Duplicates are found from read starts. The design effect widens the interval. |
 | A run-level view: background contamination, outlier samples, index hopping | all five: each sample is judged alone | Addressed | `bycatch run`: one matrix per run, with `background`, `elevated` and `index_hopping` flags. |
@@ -143,7 +147,7 @@ the mean of seeds 2 and 3. A 10 M-pair 2×150 mid set is used only for timing.
 | sylph 0.9.0 profile | none | - | - | - |
 
 - Kraken2 and Kun-peng were also built on a flat taxonomy. The scores are almost the same,
-  so only the NCBI rows are shown.
+  so only the NCBI rows are shown. On the flat build, Kun-peng's pick was `-T` 0.1, not 0.2.
 - Rust tools were built with `-C target-cpu=native`.
 
 **Scoring**
@@ -205,7 +209,7 @@ Each cell is low mix / mid mix.
 | bycatch | 0.87 / 0.91 | 0.83 / 0.95 | 0.75 / 0.94 |
 | bycatch 0.15 (post-hoc) | 0.87 / 0.91 | 0.87 / 0.95 | 0.89 / 0.96 |
 | Kraken2 c0.2 | 0.74 / 0.92 | 0.89 / 0.95 | 0.90 / 0.96 |
-| Kun-peng c0.2 | 0.78 / 0.92 | 0.94 / 0.96 | 0.95 / 0.95 |
+| Kun-peng c0.2 | 0.78 / 0.92 | 0.94 / 0.96 | 0.94 / 0.95 |
 | deacon a3 | 0.64 / 0.65 | 0.90 / 0.95 | 0.89 / 0.95 |
 | deacon a2 (default) | 0.78 / 0.85 | 0.82 / 0.94 | 0.80 / 0.94 |
 
@@ -235,8 +239,9 @@ In-panel contamination estimate. Each cell is low mix (truth 0.07 %) / high mix 
 - The sourmash estimate is a share of k-mers, not reads.
 - sylph's `Sequence_abundance` is normalised over the genomes it detects.
 - At the sourmash default, the mid mix (truth 0.7 %) reads 0 / 0.32 / 0.50 %. The default
-  finds 0–3 of 9 organisms at low and mid. th2000 finds all 9.
-- sylph finds 0 organisms at mid and 2.5–5 of 9 at high. The 2×100 and 2×150 low-mix
+  finds 0–6 of 9 organisms at low and mid (6 only at 2×150 mid). th2000 finds all 9.
+- sylph finds 0 organisms at mid (0.5 on average at 2×150) and 2.5–5 of 9 at high. The
+  2×100 and 2×150 low-mix
   profiles did not finish within 30 min.
 
 ### Off-panel reads (mid mix)
@@ -268,7 +273,7 @@ Build:
 | bycatch | 1:47 | 5.9 GB | 3.2 GB | |
 | Kraken2 | 16:39 + 18:15 | 10.1 GB | 9.7 GB | library + build |
 | Kun-peng | 2:27 | 4.0 GB | 11.3 GB | 56.9 GB peak temp disk (flat build) |
-| deacon | 31:44 | 18.9 GB | 6.0 GB | mostly `index union` |
+| deacon | 31:44 | 18.0 GB | 6.0 GB | mostly `index union` |
 | sylph | 0:16 | 1.7 GB | 0.23 GB | |
 | sourmash | 3:17 | | 0.04 GB | |
 
@@ -286,7 +291,7 @@ Classify, 10 M pairs, 2×150 (median of 3 at 16 threads):
 - `--min-frac` adds one comparison per read and did not change bycatch's speed (see Post-hoc).
 - sylph and sourmash were timed only per set, not on the 10 M-pair set. On a 0.5 M-pair
   2×150 set:
-  - sylph: sketch 0.9 s, `query` 2.9 s, `profile` 15:07. `profile` ran on one core despite
+  - sylph: sketch 0.9 s, `query` 2.9 s, `profile` 15:12. `profile` ran on one core despite
     `-t 16`, and timed out at 30 min on 2 M pairs.
   - sourmash: sketch 6.1 s + gather 13.1 s.
 
@@ -299,9 +304,11 @@ Classify, 10 M pairs, 2×150 (median of 3 at 16 threads):
   - bycatch had no threshold, and its default sat near their tuned setting.
   - With `--min-frac 0.15` (post-hoc, now the default), bycatch comes close to tuned Kraken2
     and Kun-peng at 2×100 and 2×150 in the low mix: contamination F1 0.87–0.89 against
-    0.89–0.95, and host false positives 0.010–0.013 % against 0.0003–0.009 %.
-- **bycatch is best at 2×50.** Its host false positive rate (0.005 %) and contamination F1
-  (0.87 low) are the best of all tools at 2×50.
+    0.89–0.95. In the mid mix, their host false positives are 0.010–0.013 % against
+    0.0003–0.009 %.
+- **bycatch is best at 2×50.** Its contamination F1 (0.87 low) is the best of all tools at
+  2×50. Its host false positive rate (0.005 %) is second only to deacon a3 (0.002 %), which
+  leaves 52.8 % of host reads unassigned.
 - **Kraken2 and Kun-peng (tuned) lead at 2×100 and 2×150 in the low mix.** Their F1 is
   0.89–0.95 against bycatch's 0.75–0.83. bycatch's host false positive rate grows with read
   length (0.005 → 0.034 %): longer reads carry more chances for a stray exact 27-mer.
@@ -415,12 +422,14 @@ the stored seed 2–3 count tables byte for byte on all 18 sets.
   stay unassigned.
 - The sweep tried w = 7, 11 and 15. The pick on 2×50 mid, seed 1, by macro F1 was
   **w = 11** (0.9375; w = 7 0.9375 to four decimals but lower; w = 15 0.910).
+  `data/bench/fair3/results/selected.tsv` lists w = 7: `aggregate.py` applies its generic
+  rule there (in-panel error at 2×150), not this study's rule.
 
 Seeds 2–3 means, 2×50:
 
 | Mix | Metric | w = 15 | w = 11 | w = 7 |
 |---|---|---|---|---|
-| low | host reads unassigned | 19.4 % | 12.8 % | 10.8 % |
+| low | host reads unassigned | 19.4 % | 12.7 % | 10.8 % |
 | | host reads called contaminant | 0.005 % | 0.011 % | 0.026 % |
 | | contamination F1 | 0.87 | 0.87 | 0.79 |
 | | macro F1 | 0.87 | 0.88 | 0.85 |
@@ -428,9 +437,9 @@ Seeds 2–3 means, 2×50:
 | high | macro F1 | 0.91 | 0.94 | 0.95 |
 | | index size | 3.2 GB | 4.1 GB | 6.1 GB |
 | | build time | 2:05 | 2:14 | 2:54 |
-| | scan, 2 M pairs 2×50 | 2.3 s | 2.4 s | 3.2 s |
+| | scan, 2 M pairs 2×50 | 2.4 s | 2.5 s | 3.3 s |
 
-- At 2×100 and 2×150 the window changes every metric by less than 0.005.
+- At 2×100 and 2×150 the window changes every metric by less than 0.01.
 - w = 11 recovers a third of the unassigned host reads at 2×50. It raises macro F1 by
   0.01–0.03 and roughly doubles a still-small host false positive rate, for a 30 % larger
   index.
@@ -488,7 +497,8 @@ Data: `data/bench/fair3/` (count tables, calibration, scripts).
 | 2×50, all mixes | | unchanged | |
 
 Simulated rows are seeds 2–3 means.
-- **Low mix:** the relative error falls from about 75 % to 20 %.
+- **Low mix:** the relative error falls from about 75 % to 20 % at 2×150, and from 40 % to
+  26 % at 2×100.
 - **High mix:** EM now underestimates more, by about 4.5 % of the truth instead of 2.5 %,
   because it also turns away some true contaminant reads with few markers.
 - **`--min-frac 0`:** gives the old EM. Data: `data/bench/fair4/`.
@@ -506,18 +516,18 @@ The fair benchmark above uses a private cod-host panel and cannot be rerun by ot
 Eight tools were run: the six of the fair benchmark, plus FastQ Screen and BBSplit. Each ran against panel A (no close relatives) and panel B (three close relatives indexed). The rules were pre-registered in `bench/public/PROTOCOL.md`.
 
 **What they add to the fair benchmark.**
-- **Close relatives, not indexed:** bycatch least often calls a relative the host or *E. coli*.
+- **Close relatives, not indexed:** at each tool's default, bycatch least often calls a relative the host or *E. coli*.
 
-  | Tool | *S. paradoxus* called host | *S. enterica* called *E. coli* (Tier 2a) |
+  | Tool | *S. paradoxus* called host (Tier 1) | *S. enterica* called *E. coli* (Tier 2a) |
   |---|---|---|
   | bycatch | 10 % | 4 % |
-  | deacon | 12–20 % | 0 % |
+  | deacon | 12–20 % | 0 % (4 % "other": deacon names no organism) |
   | Kraken2 c0 | 62 % | 12 % |
   | Kun-peng c0 | 66 % | 18 % |
   | FastQ Screen | 46 % | 10 % |
   | BBSplit | 78 % | 37 % |
 
-  At confidence 0.2, Kraken2 and Kun-peng come close to bycatch (4–9 %), but they lose more in-panel recall.
+  At confidence 0.2, Kraken2 and Kun-peng match or beat bycatch here: *S. paradoxus* called host 9 % and 3.5 %, *S. enterica* called *E. coli* 4 % and 3 %. Their Tier 2a macro F1 then falls to 0.82 and 0.79 (bycatch 0.82; 0.91 and 0.92 at their defaults).
 - **Real 2×50 reads are bycatch's weak spot.** Macro F1 on Tier 2b, panel A:
 
   | Tool | Macro F1 |
@@ -529,7 +539,7 @@ Eight tools were run: the six of the fair benchmark, plus FastQ Screen and BBSpl
   | Kun-peng c0 | 0.819 |
   | BBSplit | 0.866 |
 
-  bycatch also leaves 7–15 % of host pairs unassigned on the short real tiers. The cause is the exact 27-mer match: divergent strains lose markers, and a 50-nt read has few markers to lose. On Tier 1 and Tier 2a, bycatch is within 0.02–0.1 of the best F1.
+  bycatch also leaves 7–15 % of host pairs unassigned on the short real tiers in panel A, and up to 21 % in panel B. The main cause is the exact 27-mer match: divergent strains lose markers, and a 50-nt read has few markers to lose. Kraken2, also an exact k-mer matcher, loses 14–16 % of host pairs on Tier 2c. On Tier 1 and Tier 2a, bycatch is within 0.02–0.11 of the best macro F1.
 - **Weak evidence:** bycatch's `diversity` column separates true low-level calls from false ones (AUC 0.84) a little better than Kraken2's distinct minimizers per read (0.79). There are only 8–12 false rows.
 - **Runtime:** 33.9 M real 2×50 pairs at 16 threads, 39 Mb panel.
 
@@ -578,7 +588,7 @@ Every database or index was read into page cache before each scan was timed.
 | 10 genomes: time | 112 s | 20 min (`--build`) + 16 min (add + mask) | sketching not timed separately |
 | 10 genomes: size, peak RAM | 3.98 GB, 7.7 GB | 12.4 GB, 12.9 GB | — |
 | 23 genomes: time | 6 min 40 s | 67 min (`--build`) + 82 min (add + mask, overlapping another build) | 4 min 16 s (8 genomes at a time, overlapping a build) |
-| 23 genomes: size, peak RAM | 11 GB, 13.9 GB | 37.0 GB, 37.8 GB | 159 MB, 4.8 GB |
+| 23 genomes: size, peak RAM | 11 GB (entries; 15.4 GB with the prefix table of the current compact layout), 13.9 GB | 37.0 GB, 37.8 GB | 159 MB, 4.8 GB |
 
 The Kraken2 library step also writes an uncompressed copy of every genome: 30 GB for the
 23 genomes.
@@ -631,8 +641,9 @@ unclassified at confidence 0, 11.55 % at 0.1.
   - sourmash reports 0.30 % of k-mers, which is not the same unit as reads.
 
   The simulated set suggests the Kraken2 c 0 figure is mostly cross-assignment of reads,
-  but there is no truth for this lane. Checking a sample of each tool's non-cod reads with
-  BLAST would settle it; that has not been done.
+  but there is no truth for this lane. A BLAST check of 100 non-cod reads per tool against
+  part of core_nt (2026-11-24, `data/bench/blast_check/`) was inconclusive: 83–95 % of the
+  reads found no hit, and so did 29 of 50 control reads that every tool calls cod.
 - **Speed**:
   - Classifying every read, bycatch is 2.4× faster than Kraken2 on short10 and 5× faster on
     the real lane. On the lane Kraken2 has to load 37 GB.
@@ -640,7 +651,8 @@ unclassified at confidence 0, 11.55 % at 0.1.
   - sourmash spends its time on hashing and gather, and is the slowest of the three on a
     real lane.
 - **Footprint**:
-  - The Kraken2 database is 3.1–3.4× larger than bycatch's index and must fit in private RAM.
+  - The Kraken2 database is 3.1–3.4× larger than bycatch's index entries (2.4× against the
+    15.4 GB compact index with its table) and must fit in private RAM.
   - Its build is about 20× slower (adding and masking the genomes included), and its library step needs a 30 GB uncompressed copy of the
     genomes.
   - sourmash is about 70× smaller than bycatch.
@@ -805,7 +817,7 @@ differ mainly in how they handle k-mers shared between genomes.
 |---|---|---|
 | Kraken2 (Wood 2019) | Minimizers (k = 35, ℓ = 31, spaced seeds) in a compact probabilistic hash table. A k-mer shared by several genomes goes to their lowest common ancestor (LCA) in a taxonomy, not to a single `shared` tag. Reads are assigned along the root-to-leaf path, with a `--confidence` threshold. | Very fast, millions of reads per minute, multithreaded. Standard database about 50–100 GB, or capped at 8/16 GB with lower sensitivity. Hash collisions cause a small false-positive rate. Many false positives at low abundance unless `--confidence` is about 0.1 or higher. |
 | KrakenUniq (Breitwieser 2018) | Kraken 1 exact k-mers, plus a HyperLogLog count of distinct k-mers per taxon. This is the same idea as bycatch's `distinct_markers` and `diversity`. | Its distinct-k-mer count is the standard published way to reject 16S and repeat artefacts. Exact database, so large (about 1 byte per base or more). Slower than Kraken2. |
-| Bracken (Lu 2017) | Runs after Kraken2. A Bayesian step moves reads stuck at higher taxonomy levels down to species. | Better species-level abundance than raw Kraken output. bycatch has no such step: its `shared` and `conflict` reads are simply not counted. |
+| Bracken (Lu 2017) | Runs after Kraken2. A Bayesian step moves reads stuck at higher taxonomy levels down to species. | Better species-level abundance than raw Kraken output. bycatch's EM estimate (`em_percent`) shares out `weak` and `conflict` reads, but not `shared` reads. |
 | CLARK (Ounit 2015) | Keeps only discriminative k-mers per target and deletes shared ones. | Precise, but needs a lot of RAM. bycatch keeps shared k-mers, so common sequence is not mistaken for absent sequence. |
 | ganon / ganon2 (Piro 2020, 2024) | Interleaved Bloom filters plus minimizers. Shared k-mers are resolved by a re-assignment step (EM-like) instead of LCA. | Smaller indexes and faster builds than Kraken2, with similar precision. Suited to frequent RefSeq updates. |
 | Taxor, KMCP, Metabuli | Taxor uses a hierarchical interleaved Bloom filter (HIBF). KMCP checks k-mer coverage across genome chunks, close to bycatch's diversity check. Metabuli also matches amino acids, for divergent organisms. | KMCP is strong on low-abundance precision. Metabuli helps when the contaminant is a different strain or species from the reference. |
@@ -818,7 +830,7 @@ index size.
 | Tool | How it differs from bycatch | Performance (approximate, published) |
 |---|---|---|
 | Centrifuge / Centrifuger (Kim 2016, Song 2024) | BWT/FM-index with variable-length exact matches, not a fixed k. Genomes are compressed against each other. | Index about 4–10× smaller than Kraken. Somewhat more tolerant of divergence. Slower per read. Centrifuger fixes most of Centrifuge's speed and precision problems. |
-| FastQ Screen, BBSplit | Align reads with Bowtie2 or BBMap against each genome. | Most tolerant of divergence. Roughly 10–100× slower than bycatch. PERFORMANCE.md already lists them as cross-checks only. |
+| FastQ Screen, BBSplit | Align reads with Bowtie2 or BBMap against each genome. | Tolerant of divergence: BBSplit has the best macro F1 on the public 2×50 tiers. That tolerance also calls close relatives the host (BBSplit 78 % of *S. paradoxus* pairs, FastQ Screen 46 %; bycatch 10 %). Measured on the public sets: BBSplit 7–35× and FastQ Screen about 60× slower than bycatch. PERFORMANCE.md lists them as cross-checks only. |
 | NCBI FCS-GX (Astashyn 2024) | Built to screen assemblies, not reads. Very large multi-kingdom database (about 470 GB). | Strongest published taxonomy-wide contamination screen, but too heavy for routine read QC. |
 
 ## Sketch and abundance tools
@@ -833,17 +845,22 @@ These tools give a presence and abundance profile per sample, with no per-read c
 ## Where bycatch stands
 
 For a fixed list of up to 1023 genomes and groups, bycatch is exact, lean (15.4 GB for 23 genomes,
-31.4 Gb; 45.8 GB for 95 organisms, ~119 Gb) and needs no taxonomy. It falls behind on close relatives, divergent
-contaminants, scale and statistics.
+31.4 Gb; 45.8 GB for 95 organisms, ~119 Gb) and needs no taxonomy. At default
+settings it is the most cautious tool with a close relative that is not in the panel, but
+it names indexed relatives less often than the others on 2×50 reads. It falls behind on
+divergent contaminants, short reads, scale and statistics.
 
 **What bycatch does better**
 
 - Exact matches, so no hash false positives (unlike Kraken2).
 - An explicit `shared` category, and no taxonomy needed.
-- The 2-hit / 90 % rule works for both short and long reads.
+- Close relatives not in the panel: at default settings it is the least likely to call them
+  the host or a panel relative (public sets: *S. paradoxus* called host 10 %, against 20–78 %
+  for the other per-read tools at their defaults).
 - The `diversity` flag does what KrakenUniq's distinct-k-mer count does.
 - A memory-mapped index shared by all scans running at once.
-- `--every N` sampling over the whole file, which none of the tools above offer natively.
+- `--every N` sampling over the whole file. Of the tools above, only FastQ Screen samples
+  (`--subset`, a fixed number of reads).
 - Run-level QC (`bycatch run`): one matrix for all samples of a run, and flags for
   background contamination (present in most samples, as the decontam prevalence idea),
   samples well above the run median, and possible index hopping from a sample on the same
@@ -863,22 +880,72 @@ contaminants, scale and statistics.
 
 - Hierarchy: Kraken2/Bracken assign reads shared within a genus to the genus. bycatch does
   so only for groups named in the genome list; other shared reads stay `shared`.
-- Divergence: Centrifuger, Metabuli and alignment tools still find a contaminant whose
-  reference is a different strain or species. Exact 27-mers do not (caveat 6).
+- Divergence and short reads: Centrifuger, Metabuli and alignment tools still find a
+  contaminant whose reference is a different strain or species. Exact 27-mers do not
+  ([PERFORMANCE.md](PERFORMANCE.md), caveat 6). On real 2×50 reads bycatch has the lowest
+  macro F1 of the per-read tools (public Tier 2b: 0.62, or 0.70 with `--window 11`, against
+  0.79–0.87 for the others at their defaults). See "Improving accuracy" below.
 - Scale: sylph or ganon handle thousands of genomes. bycatch is limited to 1023 organisms
   and groups, and an index that fits in RAM.
 - Statistics: sylph reports ANI and coverage. bycatch now reports 95 % Wilson intervals
-  and a Bracken-like EM estimate for `conflict` reads (see [METHOD.md](METHOD.md)), but
-  `shared` reads are not redistributed.
-- Threads: closed. Classification now runs on `--threads` workers: one real lane pair at
-  `--every 1` takes 5.1 s instead of 34.1 s with 16 threads.
+  and a Bracken-like EM estimate for `weak` and `conflict` reads (see [METHOD.md](METHOD.md)),
+  but `shared` reads are not redistributed.
 
-**Expected speed (estimate, not measured)**
+**Measured speed** (lane A, 2.22 M pairs, 16 threads, warm cache; [PERFORMANCE.md](PERFORMANCE.md))
 
-- At `--every 1`, one real lane pair takes 34.1 s on one thread and 5.1 s on 16 (6.0 s
-  on 8). Above 8 threads decompression and memory bandwidth set the limit.
-- At `--every 50`, bycatch takes 3.5 s per lane pair and is limited by decompression. No
-  competitor is likely to be much faster there.
+- At `--every 1`, one real lane pair takes 6.0 s with the 95-organism index (45.8 GB).
+  Classification runs on `--threads` workers; above 8 threads decompression and memory
+  bandwidth set the limit. `--rescue` adds about 16 % (see METHOD.md).
+- At `--every 50`, it takes 1.7 s (BGZF input inflated on several threads) and is limited
+  by parsing on the reader thread. No competitor is likely to be much faster there.
+
+### Improving accuracy (item 1 implemented as `--rescue`, the rest suggestions)
+
+bycatch's misses come from exact matching of a few minimizers per read. They hurt most
+with divergent strains and 50-nt reads. The suggestions below trade some speed for recall
+and keep the caution with close relatives. The numbers come from an offline prototype run
+on 2026-11-30. It reimplements bycatch's minimizers and call rule, and it reproduces
+bycatch's own call on every one of 2,000–3,000 checked pairs per set. Recall here is the
+share of in-panel pairs called the right organism.
+
+1. **Rescue pass, opt-in: implemented as `--rescue`** (off by default,
+   [METHOD.md](METHOD.md#3-deciding-the-reads-category)). For pairs left `weak`,
+   `conflict` or `unmatched` (in the code also `adapter` and `low_complexity`), look up
+   every canonical 27-mer of the pair, not only its minimizers. Then apply the same call
+   rule, with the `min_frac` denominator still the pair's minimizer count. The code matches
+   the prototype on all 12,898 second-pass pairs of the public sets.
+
+   | Set (public, panel A) | Pairs rescanned | Recall before → after | Cost on this set |
+   |---|---|---|---|
+   | Tier 1, 2×150 | 5.0 % | 0.848 → 0.861 | 1.24× |
+   | Tier 2a, 2×101 real | 5.7 % | 0.724 → 0.756 | 1.32× |
+   | Tier 2b, 2×50 real | 13.2 % | 0.481 → 0.582 | 1.68× |
+   | Tier 2c, 2×50 NovaSeq | 18.7 % | 0.676 → 0.748 | 1.91× |
+
+   - No in-panel pair was called the wrong organism, and no host pair a contaminant.
+   - 0.3–1.8 % of off-panel pairs were newly named.
+   - Measured cost on a real 2×150 cod lane (95-organism index, 16 threads): 1.16×
+     (5.7 s against 4.9 s). The prototype had estimated about 1.3×.
+   - Rescued hits stay out of `distinct_markers`, `diversity`, `marker_density` and
+     `identity_est`, which assume minimizer sampling.
+   - On 2×50 data its gain overlaps with `--window 11`: Tier 2b in-panel recall is 0.570
+     with `--window 11` alone and 0.616 with both.
+2. **`--window 11` for reads of 60 nt or less.** It needs no code. Public Tier 2b macro F1
+   goes 0.616 → 0.700, and host pairs lost 7.4 → 4.5 %. The cost is about 30 % more index.
+   - A small addition would help: `scan` warns when the reads are short (median ≤ 60 nt)
+     and the index has w = 15.
+3. **Several strains per species, in one group** (third column of the genome list). Reads of
+   a divergent strain then match a closer reference, at no scan cost, while relatives in
+   other groups stay apart. This needs a test first. Good cases: *B. subtilis* in Tier 2a
+   (recall 0.38) and *L. monocytogenes*, each with strains other than the read sources.
+4. **Later: verify candidates instead of enumerating mismatches.** Align a `weak` pair to its
+   one candidate organism, and accept the call only above an identity floor (for example
+   97 %). This costs microseconds per pair, but it needs the genome sequences next to the
+   index.
+5. **Not recommended: matches with one mismatch.** Looking up all 1-substitution variants
+   of every k-mer recovers the most (Tier 2a 0.72 → 0.87), but it costs 20–70× in scan
+   time. It also calls about 58 % of *S. paradoxus* pairs host, against 10 % now, which
+   gives up bycatch's main advantage.
 
 ## Sources and caveats
 
@@ -887,4 +954,7 @@ cited above, which were not opened or checked for this document. The figures for
 come from [README.md](README.md), [METHOD.md](METHOD.md) and [PERFORMANCE.md](PERFORMANCE.md).
 
 Kraken2, sourmash, deacon, Kun-peng and sylph were measured on bycatch's data (see "Fair
-benchmark" and the two "Measured head-to-head" sections). The other tools were not.
+benchmark" and the two "Measured head-to-head" sections). FastQ Screen and BBSplit were
+measured with them on the public sets ("Public benchmark sets"). FastQ Screen was also
+pre-registered for the fair benchmark (bench/fair/PROTOCOL.md, addendum) but was not run on
+the cod sets. The other tools were not measured.
