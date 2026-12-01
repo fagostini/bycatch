@@ -1,0 +1,245 @@
+# run 2026-12-01
+genome	rpickettii	GCF_016466415.2	-
+genome	bdiazoefficiens	GCF_001642675.1	-
+genome	dacidovorans	GCF_000018665.1	-
+genome	spaucimobilis	GCF_016027095.1	-
+genome	mextorquens	GCF_000083545.1	-
+genome	bcepacia	GCF_009586235.1	-
+genome	abaumannii	GCF_009035845.1	-
+genome	paeruginosa	GCF_000006765.1	-
+genome	smaltophilia	GCF_020641395.2	-
+genome	axylosoxidans	GCF_016728825.1	-
+genome	cmetallidurans	GCF_000196015.1	-
+genome	bdiminuta	GCF_004102925.1	-
+genome	cvibrioides	GCF_000022005.1	-
+genome	hseropedicae	GCF_001040945.1	-
+genome	cacnes	GCF_006739385.1	-
+genome	sepidermidis	GCF_006094375.1	-
+genome	camycolatum	GCF_016889425.1	-
+genome	mluteus	GCF_013426035.1	-
+genome	smitis	GCF_018603625.2	-
+genome	mosloensis	GCF_001553955.1	-
+genome	mhyorhinis	GCF_900476065.1	-
+genome	mfermentans	GCF_000186005.1	-
+genome	morale	GCF_900660435.1	-
+genome	marginini	GCF_001547975.1	-
+genome	alaidlawii	GCF_000018785.1	-
+genome	mhominis	GCF_000767725.1	-
+genome	hhepaticus	GCF_000007905.1	-
+genome	lmurinus	GCF_003288115.1	-
+genome	mintestinale	GCF_001688845.2	-
+genome	lreuteri	GCF_000439275.1	-
+genome	ljohnsonii	GCF_014058685.1	-
+genome	rpneumotropicus	GCF_000730685.1	-
+genome	cbovis	GCF_016128075.1	-
+genome	btheta	GCF_014131755.1	-
+genome	amuciniphila	GCF_009731575.1	-
+genome	ecoli	GCF_000005845.2	-
+genome	saureus	GCF_000013425.1	-
+genome	kpneumoniae	GCF_000240185.1	-
+genome	efaecalis	GCF_000007785.1	-
+genome	bsubtilis	GCF_000009045.1	-
+genome	hinfluenzae	GCF_020736045.1	-
+genome	cperfringens	GCF_016027375.1	-
+genome	mtuberculosis	GCF_000195955.2	-
+genome	spyogenes	GCF_900475035.1	-
+genome	rinsidiosa	-	GCF_001663855.1
+genome	belkanii	-	GCF_023278185.1
+genome	dtsuruhatensis	-	GCF_029215875.1
+genome	bcenocepacia	-	GCF_001718895.1
+genome	apittii	-	GCF_000191145.1
+genome	pputida	-	GCF_000412675.1
+genome	shominis	-	GCF_003812505.1
+genome	cgranulosum	-	GCF_030295285.1
+genome	cstriatum	-	GCF_016728105.1
+genome	soralis	-	GCF_900637025.1
+genome	msalivarium	-	GCF_900660445.2
+genome	htyphlonius	-	GCF_001460635.1
+genome	lfermentum	-	GCF_005341425.1
+genome	bfragilis	-	GCF_000025985.1
+genome	efergusonii	-	GCF_020097475.1
+genome	kvariicola	-	GCF_020525545.1
+genome	efaecium	-	GCF_009734005.1
+genome	bvelezensis	-	GCF_000015785.2
+genome	hparainfluenzae	-	GCF_016127215.1
+genome	senterica	-	GCF_000006945.2
+genome	smarcescens	-	GCF_030291735.1
+genome	ecloacae	-	GCF_905331265.2
+genome	pmirabilis	-	GCF_000069965.1
+genome	cindologenes	-	GCF_900460995.1
+genome	vparadoxus	-	GCF_048305125.1
+genome	ctestosteroni	-	GCF_016599875.1
+genome	rerythropolis	-	GCF_000696675.2
+genome	ppolymyxa	-	GCF_022811565.1
+genome	scopri	-	GCF_020735445.1
+genome	nmeningitidis	-	GCF_022869645.1
+genome	krhizophila	-	GCF_035990065.1
+genome	llactis	-	GCF_003176835.1
+genome	uurealyticum	-	GCF_000169535.1
+genome	mpneumoniae	-	GCF_900660465.1
+isolate	329	SRR13110230	no NovaSeq instrument id in headers
+isolate	329	SRR16251432	no NovaSeq instrument id in headers
+isolate	329	SRR24947445	OK
+isolate	1355477	DRR587205	OK
+isolate	80866	DRR294119	OK
+isolate	13689	SRR11671405	no NovaSeq instrument id in headers
+isolate	13689	SRR25337554	OK
+isolate	408	DRR1241543	OK
+isolate	292	SRR10150634	no NovaSeq instrument id in headers
+isolate	292	SRR15526476	no NovaSeq instrument id in headers
+isolate	292	SRR15526478	no NovaSeq instrument id in headers
+isolate	292	SRR15526504	no NovaSeq instrument id in headers
+isolate	292	SRR15526505	no NovaSeq instrument id in headers
+isolate	292	SRR15526507	no NovaSeq instrument id in headers
+isolate	292	SRR15526509	no NovaSeq instrument id in headers
+isolate	292	SRR15526510	no NovaSeq instrument id in headers
+isolate	292	SRR15526511	no NovaSeq instrument id in headers
+isolate	292	SRR16134364	no NovaSeq instrument id in headers
+isolate	292	SRR16134366	no NovaSeq instrument id in headers
+isolate	292	SRR16134369	no NovaSeq instrument id in headers
+isolate	292	SRR16134372	no NovaSeq instrument id in headers
+isolate	292	SRR16134373	no NovaSeq instrument id in headers
+isolate	292	SRR16134376	no NovaSeq instrument id in headers
+isolate	470	DRR1092835	OK
+isolate	287	DRR1244982	OK
+isolate	40324	DRR293946	OK
+isolate	85698	DRR827703	read error: HTTP Error 403: Forbidden
+isolate	85698	ERR16686295	OK
+isolate	119219	SRR30984968	OK
+isolate	293	ERR15899215	OK
+isolate	964	SRR15712950	no NovaSeq instrument id in headers
+isolate	964	SRR35182054	OK
+isolate	1747	ERR10502718	OK
+isolate	1282	DRR827778	OK
+isolate	43765	SRR14231695	OK
+isolate	1270	ERR15087744	OK
+isolate	28037	ERR13748142	no NovaSeq instrument id in headers
+isolate	28037	ERR14758845	OK
+isolate	34062	SRR31357714	OK
+isolate	2100	SRR28538756	OK
+isolate	1622	SRR16294910	no NovaSeq instrument id in headers
+isolate	1622	SRR28119318	OK
+isolate	1796646	ERR4552605	OK
+isolate	1598	ERR10502706	OK
+isolate	33959	SRR17309641	no NovaSeq instrument id in headers
+isolate	33959	SRR26087526	OK
+isolate	36808	SRR24748851	OK
+isolate	818	ERR10618000	OK
+isolate	239935	ERR4552563	OK
+isolate	562	DRR1061665	OK
+isolate	1280	DRR237263	no NovaSeq instrument id in headers
+isolate	1280	DRR237264	no NovaSeq instrument id in headers
+isolate	1280	DRR237265	no NovaSeq instrument id in headers
+isolate	1280	DRR237267	no NovaSeq instrument id in headers
+isolate	1280	DRR237268	no NovaSeq instrument id in headers
+isolate	1280	DRR237270	no NovaSeq instrument id in headers
+isolate	1280	DRR237271	no NovaSeq instrument id in headers
+isolate	1280	DRR237273	read error: HTTP Error 403: Forbidden
+isolate	1280	DRR237274	read error: HTTP Error 403: Forbidden
+isolate	1280	DRR237275	no NovaSeq instrument id in headers
+isolate	1280	DRR237277	read error: HTTP Error 403: Forbidden
+isolate	1280	DRR362483	read error: HTTP Error 403: Forbidden
+isolate	1280	DRR362484	no NovaSeq instrument id in headers
+isolate	1280	DRR362485	no NovaSeq instrument id in headers
+isolate	1280	DRR362486	no NovaSeq instrument id in headers
+isolate	573	DRR1061667	OK
+isolate	1351	DRR686810	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686812	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686814	no NovaSeq instrument id in headers
+isolate	1351	DRR686815	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686816	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686818	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686826	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686833	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686834	read error: HTTP Error 403: Forbidden
+isolate	1351	DRR686835	no NovaSeq instrument id in headers
+isolate	1351	DRR686836	no NovaSeq instrument id in headers
+isolate	1351	DRR686838	no NovaSeq instrument id in headers
+isolate	1351	DRR686841	read error: Not a gzipped file (b'<!')
+isolate	1351	DRR686842	no NovaSeq instrument id in headers
+isolate	1351	DRR686844	no NovaSeq instrument id in headers
+isolate	1423	DRR294303	OK
+isolate	727	DRR1080812	OK
+isolate	1502	DRR631666	OK
+isolate	1773	DRR1015758	OK
+isolate	1314	DRR511668	read error: HTTP Error 403: Forbidden
+isolate	1314	DRR511669	read error: HTTP Error 403: Forbidden
+isolate	1314	DRR511670	read error: HTTP Error 403: Forbidden
+isolate	1314	DRR511671	read error: HTTP Error 403: Forbidden
+isolate	1314	DRR511672	OK
+blank	human	SRR14724532	no NovaSeq instrument id in headers
+blank	human	SRR14724528	no NovaSeq instrument id in headers
+blank	human	SRR10965088	no NovaSeq instrument id in headers
+blank	human	SRR8454589	no NovaSeq instrument id in headers
+blank	mouse	DRR324402	no NovaSeq instrument id in headers
+blank	mouse	DRR324403	no NovaSeq instrument id in headers
+blank	mouse	DRR463308	OK
+blank	mouse	SRR10270348	no NovaSeq instrument id in headers
+blank	mouse	SRR10270349	no NovaSeq instrument id in headers
+blank	mouse	SRR10270350	no NovaSeq instrument id in headers
+blank	mouse	SRR10338063	read error: [Errno 104] Connection reset by peer
+blank	mouse	SRR10851045	no NovaSeq instrument id in headers
+blank	mouse	SRR10851046	no NovaSeq instrument id in headers
+blank	mouse	SRR10851047	no NovaSeq instrument id in headers
+blank	mouse	SRR12689944	no NovaSeq instrument id in headers
+# rerun reads 2026-12-01: header rule relaxed (ids stripped by SRA)
+# run 2026-12-01
+isolate	329	SRR13110230	OK
+isolate	1355477	DRR587205	OK
+isolate	80866	DRR294119	OK
+isolate	13689	SRR11671405	OK
+isolate	408	DRR1241543	OK
+isolate	292	SRR10150634	OK
+isolate	470	DRR1092835	OK
+isolate	287	DRR1244982	OK
+isolate	40324	DRR293946	OK
+isolate	85698	DRR827703	OK
+isolate	119219	SRR30984968	OK
+isolate	293	ERR15899215	OK
+isolate	964	SRR15712950	OK
+isolate	1747	ERR10502718	OK
+isolate	1282	DRR827778	OK
+isolate	43765	SRR14231695	OK
+isolate	1270	ERR15087744	OK
+isolate	28037	ERR13748142	non-NovaSeq instrument id in headers
+isolate	28037	ERR14758845	OK
+isolate	34062	SRR31357714	OK
+isolate	2100	SRR28538756	OK
+isolate	1622	SRR16294910	OK
+isolate	1796646	ERR4552605	OK
+isolate	1598	ERR10502706	OK
+isolate	33959	SRR17309641	OK
+isolate	36808	SRR24748851	OK
+isolate	818	ERR10618000	OK
+isolate	239935	ERR4552563	OK
+isolate	562	DRR1061665	OK
+isolate	1280	DRR237263	OK
+isolate	573	DRR1061667	OK
+isolate	1351	DRR686810	non-NovaSeq instrument id in headers
+isolate	1351	DRR686812	non-NovaSeq instrument id in headers
+isolate	1351	DRR686814	non-NovaSeq instrument id in headers
+isolate	1351	DRR686815	non-NovaSeq instrument id in headers
+isolate	1351	DRR686816	non-NovaSeq instrument id in headers
+isolate	1351	DRR686818	non-NovaSeq instrument id in headers
+isolate	1351	DRR686826	non-NovaSeq instrument id in headers
+isolate	1351	DRR686833	non-NovaSeq instrument id in headers
+isolate	1351	DRR686834	non-NovaSeq instrument id in headers
+isolate	1351	DRR686835	non-NovaSeq instrument id in headers
+isolate	1351	DRR686836	non-NovaSeq instrument id in headers
+isolate	1351	DRR686838	non-NovaSeq instrument id in headers
+isolate	1351	DRR686841	non-NovaSeq instrument id in headers
+isolate	1351	DRR686842	non-NovaSeq instrument id in headers
+isolate	1351	DRR686844	read error: HTTP Error 403: Forbidden
+isolate	1423	DRR294303	read error: HTTP Error 403: Forbidden
+isolate	1423	DRR311026	non-NovaSeq instrument id in headers
+isolate	1423	DRR460835	OK
+isolate	727	DRR1080812	OK
+isolate	1502	DRR631666	OK
+isolate	1773	DRR1015758	OK
+isolate	1314	DRR511668	OK
+blank	human	SRR14724532	OK
+blank	human	SRR14724528	OK
+blank	human	SRR10965088	OK
+blank	mouse	DRR324402	OK
+blank	mouse	DRR463308	OK
+blank	mouse	SRR10270348	OK
