@@ -2,7 +2,7 @@
 """BBSplit output -> count table (true_organism, call, pairs). Frozen before runs (bench/public Addendum A).
 
 Usage:
-  calls_bbsplit.py OUT_DIR truth.tsv      # OUT_DIR holds bbs_<ref>_1.fq / bbs_<ref>_2.fq (basename=bbs_%_#.fq)
+  calls_bbsplit.py OUT_DIR truth.tsv [--bacteria FILE]      # OUT_DIR holds bbs_<ref>_1.fq / bbs_<ref>_2.fq (basename=bbs_%_#.fq)
   calls_bbsplit.py --selftest
 
 Pair call:
@@ -13,6 +13,9 @@ Pair call:
 - in no output at all -> "ambiguous": BBSplit 40.06 with ambiguous2=split writes no AMBIGUOUS_
   files; pairs tied across references are left out of every output (checked: with
   ambiguous2=best no pair is missing)
+With --bacteria FILE (bench/mammal, ambiguous2=all, one panel bacterium per line): a pair in the
+files of two or more references, all of them listed in FILE -> "bacterial" (a tie or a split among
+bacteria); with any other reference among them it stays "discordant". Without it nothing changes.
 Ambiguous, discordant and unassigned pairs stay in the denominator: score.py counts them as neither
 host nor contamination.
 """
@@ -31,7 +34,7 @@ def names(path):
             yield line[1:].split()[0].removesuffix("/1").removesuffix("/2")
 
 
-def count(out_dir):
+def count(out_dir, bacteria=None):
     refs, amb, unmapped = collections.defaultdict(set), set(), set()
     for m in (1, 2):
         u = os.path.join(out_dir, f"u_{m}.fq")
@@ -49,7 +52,12 @@ def count(out_dir):
                 refs[n].add(ref)
     c = collections.Counter()
     for n in set(refs) | amb:
-        call = "ambiguous" if n in amb else (next(iter(refs[n])) if len(refs[n]) == 1 else "discordant")
+        if n in amb:
+            call = "ambiguous"
+        elif len(refs[n]) == 1:
+            call = next(iter(refs[n]))
+        else:
+            call = "bacterial" if bacteria and refs[n] <= bacteria else "discordant"
         c[(org(n), call)] += 1
     for n in unmapped - set(refs) - amb:
         c[(org(n), "unassigned")] += 1
@@ -85,6 +93,14 @@ def selftest():
     truth = [("yeast", 4, "host"), ("ecoli", 2, "in_panel"), ("sparadoxus", 1, "off_panel")]
     fill_ambiguous(c, truth)
     assert c[("yeast", "ambiguous")] == 1 and sum(c.values()) == 7, c  # pair in no output: tied, kept
+    d = tempfile.mkdtemp()  # bench/mammal, ambiguous2=all: ties go to every best reference
+    files = {"bbs_ba_1.fq": ["b_1", "b_2"], "bbs_ba_2.fq": ["b_1", "b_2"],
+             "bbs_bb_1.fq": ["b_1"], "bbs_bb_2.fq": ["b_1"], "bbs_host_1.fq": ["b_2"], "bbs_host_2.fq": ["b_2"]}
+    for fn, rs in files.items():
+        with open(os.path.join(d, fn), "w") as f:
+            f.writelines(f"@{r}/{fn[-4]}\nACGT\n+\nIIII\n" for r in rs)
+    c = count(d, {"ba", "bb"})
+    assert c == {("b", "bacterial"): 1, ("b", "discordant"): 1}, c
     print("selftest ok")
 
 
@@ -92,6 +108,10 @@ if __name__ == "__main__":
     if sys.argv[1] == "--selftest":
         selftest()
     else:
-        c = count(sys.argv[1])
-        fill_ambiguous(c, truth_of(sys.argv[2]))
+        a = sys.argv[1:]
+        bac = None
+        if "--bacteria" in a:
+            i = a.index("--bacteria"); bac = {l.strip() for l in open(a[i + 1]) if l.strip()}; del a[i:i + 2]
+        c = count(a[0], bac)
+        fill_ambiguous(c, truth_of(a[1]))
         write(c)

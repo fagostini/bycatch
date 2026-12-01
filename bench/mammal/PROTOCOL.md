@@ -19,7 +19,7 @@ This benchmark keeps the earlier rules: pre-registration, defaults plus one tune
 | Host | Index | Simulated host reads | Real host reads (blanks) |
 |---|---|---|---|
 | human | GRCh38.p14 (GCF_000001405.40): the Primary Assembly unit (chromosomes, unlocalized and unplaced scaffolds, chrM). No alt loci, patches, decoys or chrEBV. | HG002 curated maternal and paternal assemblies (GCA_021951015.1, GCA_021950905.1) | 3 runs, `blanks.tsv` |
-| mouse | GRCm39 (GCF_000001635.27): the Primary Assembly unit plus chrMT | DBA/2J v3 (GCA_921998315.2) | 3 runs, `blanks.tsv` |
+| mouse | GRCm39 (GCF_000001635.27): chromosomes (chrMT included), unlocalized and unplaced scaffolds; no alt loci or patches | DBA/2J v3 (GCA_921998315.2) | 3 runs, `blanks.tsv` |
 
 The simulated host reads come from another individual or strain than the index, as in fair.
 
@@ -61,6 +61,12 @@ No read is ever simulated from an indexed assembly. Every in-panel species gets 
 - The pick is the candidate at the median ANI among those with 95 % ≤ ANI < 99.9 %. The upper bound keeps resequenced copies of the indexed strain out. With an even count, it is the lower of the two middle values. Ties in ANI go to the lower accession.
 - Species with no candidate get no strain rung, and the protocol says so.
 - The ANI of every rung source to its nearest indexed genome is reported. It describes the ladder only.
+
+**Outcome of the strain rule (stage 1, 2026-12-01, before any tool run):** 39 of 44 species have a strain rung (`strains.tsv`; every candidate's ANI is in `strains_ani.tsv`). Their ANI to the index ranges from 95.06 % to 99.87 % (median 98.24 %). Five species have none:
+- *C. bovis*, *H. hepaticus* and *M. orale*: the only candidate is at ANI ≥ 99.9 %.
+- *M. intestinale* and *S. mitis*: every candidate is below 95 %.
+
+One candidate (GCF_022654015.1) could not be downloaded within 5 minutes and counts as `NA`.
 
 **Real isolate reads (`real_run`).** Per in-panel species:
 - The lowest run accession in ENA with: `tax_tree(taxid)`, PAIRED, WGS, GENOMIC, read_count ≥ 1 M, and instrument NovaSeq 6000, X or X Plus.
@@ -218,12 +224,12 @@ Seed-1 pools only, and the pick is committed before any seed-2 run.
 | Kraken2 | `--confidence` 0, 0.05, 0.1, 0.2, 0.5 | Kraken2 manual |
 | Kun-peng | `-T` 0, 0.05, 0.1, 0.2, 0.5 | Kun-peng README |
 | deacon | `-a` 2, 1, 3 | deacon README |
-| FastQ Screen | default; `--bowtie2 "--very-sensitive-local"`; `--bowtie2 "--end-to-end --very-sensitive"` | FastQ Screen and Bowtie2 manuals |
+| FastQ Screen | default (`--very-fast-local`); `--bowtie2 "-D 15 -R 2 -N 0 -L 20 -i S,1,0.75"` (the `--sensitive-local` values); `--bowtie2 "-D 20 -R 3 -N 0 -L 20 -i S,1,0.50"` (the `--very-sensitive-local` values) | FastQ Screen and Bowtie2 manuals |
 | BBSplit | `minid` 0.76, 0.90, 0.97 | BBSplit / BBMap docs |
 | sylph | `-m` 95, 90 | sylph manual |
 | sourmash | `--threshold-bp` 50000, 2000 | sourmash docs |
 
-Stage 1 checks that each FastQ Screen `--bowtie2` setting passes through without clashing with its defaults. A setting that cannot run is dropped, and the drop is recorded.
+**Stage 1 finding (2026-12-01, before any benchmark run).** FastQ Screen 0.16.0 builds its command as `bowtie2 <--bowtie2 options> -k 2 --very-fast-local ...`. The preset it appends after the user's options wins, so `--bowtie2 "--very-sensitive-local"` or `"--end-to-end ..."` changes nothing: on chr21, all three of the first settings gave the same hit rates. Explicit values do override the preset: the `--very-sensitive-local` expansion mapped 6,111 reads against 4,689. The settings are therefore the explicit expansions of the two more sensitive local presets. An end-to-end mode is not possible through FastQ Screen, and is dropped.
 
 **Blinding.** `score_mammal.py` writes nothing to `results/` until every tool and setting of that host has a `.done` marker. Tuning reads only seed-1 count tables.
 
@@ -245,6 +251,11 @@ Per tool and host:
 - thread scaling at 1 and 4 threads on the first 2 M pairs of that input, 1 run each
 - a 1,000-pair run for startup cost
 - `bench/hwinfo.sh` is recorded first
+
+**Stage 1 feasibility results (`feasibility.sh`, chr21 / chr1 indexes, 2026-12-01):**
+- BBSplit peak RSS, extrapolated linearly from two index sizes: 36.8 GB for human, 33.0 GB for mouse. It runs with `-Xmx50g`.
+- Kun-peng temporary disk, projected: 24 GB for human, 21 GB for mouse, under the 250 GB limit. Kun-peng runs.
+- With `ambiguous2=all`, BBSplit writes no `AMBIGUOUS_` files, as expected.
 
 **Kun-peng.** A trial build on the panel plus human chr1 projects its temporary disk. If the projection for the full build is above 250 GB, or the build fails, Kun-peng is not run, and that is stated.
 

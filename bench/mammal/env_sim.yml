@@ -1,0 +1,7 @@
+# Simulation and ANI (own env: InSilicoSeq pins its own numpy/biopython). Solved versions: env_sim.lock.yml
+name: bench_mammal_sim
+channels: [conda-forge, bioconda]
+dependencies:
+  - insilicoseq
+  - skani
+  - ncbi-datasets-cli
