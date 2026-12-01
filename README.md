@@ -66,6 +66,7 @@ target/release/bycatch scan -i idx --host fish sample_R1.fastq.gz sample_R2.fast
 | `--max-reads M` | stop after classifying M reads (or pairs), or at the end of the file if that comes first |
 | `--precision P` | stop once the contamination 95 % CI is within ± P percentage points (needs `--host`; checked every 4,096 fragments, from 10,000 on) |
 | `--min-frac F` | the top organism must also hit at least this share of the fragment's minimizers, default 0.15; 0 turns it off; see [METHOD.md](METHOD.md#3-deciding-the-reads-category) |
+| `--rescue` | look up every k-mer, not only minimizers, of fragments the rules leave unassigned; same rules decide; more reads of divergent strains and of 2×50 data assigned, about 1.2× the scan time; off by default, see [METHOD.md](METHOD.md#3-deciding-the-reads-category) |
 | `-t, --threads T` | threads classifying reads, default 4 (plus one reading R1 and one reading R2) |
 | `--reads FILE` | also write one line per classified read |
 | `--unmatched-out FILE` | write a random sample of `unmatched` fragments as FASTA, for BLAST or sylph |

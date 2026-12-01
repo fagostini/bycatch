@@ -326,6 +326,7 @@ struct Call {
     minimizers: usize,
     adapter: bool, // only looked for when nothing else matched
     key: Option<u64>, // start of the fragment, to find PCR and optical duplicates
+    rescued: Option<(usize, u32)>, // --rescue decision, when the strict rule assigned nothing
 }
 
 /// Whether the read's first 27 bases can tell molecules apart: not a microsatellite
@@ -350,8 +351,10 @@ fn dup_key(f: &Fragment) -> Option<u64> {
 
 /// Per-thread scratch space of `classify`: minimizers, and their index ranges.
 type Scratch = (Vec<u64>, Vec<(usize, usize)>);
+type Scratch2<'a> = (&'a mut Vec<u64>, &'a mut Vec<(usize, usize)>);
 
-fn classify(idx: &Index, seen: &[AtomicU64], f: &Fragment, (mins, ranges): &mut Scratch) -> Call {
+/// Index hits of one fragment. `rescue` is `Some(min_frac)` with `--rescue`.
+fn classify(idx: &Index, seen: &[AtomicU64], f: &Fragment, (mins, ranges): &mut Scratch, rescue: Option<f64>) -> Call {
     mins.clear();
     minimizers(&f.seq, idx.w, mins);
     if let Some(m) = &f.mate {
@@ -359,28 +362,20 @@ fn classify(idx: &Index, seen: &[AtomicU64], f: &Fragment, (mins, ranges): &mut 
     }
     mins.sort_unstable();
     mins.dedup();
-    // Lookups are random memory reads: issue all of one stage before using any, so
-    // the cache misses of a fragment overlap.
-    mins.iter().for_each(|&k| idx.prefetch_table(k));
-    ranges.clear();
-    ranges.extend(mins.iter().map(|&k| idx.range(k)));
-    ranges.iter().for_each(|r| idx.prefetch_entries(r.0));
     let (mut hits, mut shared) = (Vec::<(usize, u32, u32)>::new(), 0);
-    for (&kmer, &(lo, hi)) in mins.iter().zip(ranges.iter()) {
-        match idx.find_in(kmer, lo, hi) {
-            None => {}
-            Some((_, SHARED)) => shared += 1,
-            Some((pos, id)) => {
-                let bit = 1u64 << (pos % 64);
-                // fetch_or returns the old word: exactly one thread sees the bit unset
-                let new = (seen[pos / 64].fetch_or(bit, Relaxed) & bit == 0) as u32;
-                match hits.iter_mut().find(|h| h.0 == id as usize) {
-                    Some(h) => (h.1, h.2) = (h.1 + 1, h.2 + new),
-                    None => hits.push((id as usize, 1, new)),
-                }
-            }
+    lookup(idx, mins, ranges, |pos, id| {
+        if id == SHARED {
+            shared += 1;
+            return;
         }
-    }
+        let bit = 1u64 << (pos % 64);
+        // fetch_or returns the old word: exactly one thread sees the bit unset
+        let new = (seen[pos / 64].fetch_or(bit, Relaxed) & bit == 0) as u32;
+        match hits.iter_mut().find(|h| h.0 == id as usize) {
+            Some(h) => (h.1, h.2) = (h.1 + 1, h.2 + new),
+            None => hits.push((id as usize, 1, new)),
+        }
+    });
     hits.sort_unstable();
     let mut adapter = false;
     if hits.is_empty() && shared == 0 {
@@ -389,7 +384,63 @@ fn classify(idx: &Index, seen: &[AtomicU64], f: &Fragment, (mins, ranges): &mut 
             kmers(s, ADAPTER_K, |k| adapter |= set.contains(&k));
         }
     }
-    Call { hits, shared, minimizers: mins.len(), adapter, key: dup_key(f) }
+    let minimizers = mins.len();
+    let rescued = match rescue {
+        // a `shared` fragment matches only k-mers of several genomes: nothing to rescue
+        Some(min_frac) if !(hits.is_empty() && shared > 0) => {
+            match call(&hits, idx.genomes, &idx.group_of, minimizers, min_frac) {
+                None => rescue_call(idx, f, minimizers, min_frac, (mins, ranges)),
+                Some(_) => None,
+            }
+        }
+        _ => None,
+    };
+    Call { hits, shared, minimizers, adapter, key: dup_key(f), rescued }
+}
+
+/// Looks up canonical k-mers and calls `hit(position, id)` for each one in the index.
+/// Lookups are random memory reads: all of one stage are issued before any is used, so
+/// the cache misses of a fragment overlap.
+fn lookup(idx: &Index, kmers: &[u64], ranges: &mut Vec<(usize, usize)>, mut hit: impl FnMut(usize, u16)) {
+    kmers.iter().for_each(|&k| idx.prefetch_table(k));
+    ranges.clear();
+    ranges.extend(kmers.iter().map(|&k| idx.range(k)));
+    ranges.iter().for_each(|r| idx.prefetch_entries(r.0));
+    for (&kmer, &(lo, hi)) in kmers.iter().zip(ranges.iter()) {
+        if let Some((pos, id)) = idx.find_in(kmer, lo, hi) {
+            hit(pos, id);
+        }
+    }
+}
+
+/// `--rescue`: a second look at a fragment the strict rule left unassigned. Every canonical
+/// k-mer of the fragment is looked up, not only its minimizers, so markers that a read
+/// error or a divergent strain moved out of the minimizer set still count. The same rule
+/// decides, with the same `min_frac` denominator (the fragment's minimizers), so the bar
+/// does not move. Only the decision is returned: marker statistics, the divergence
+/// calibration and EM keep their first-pass inputs. Uses the scratch space as its own.
+fn rescue_call(idx: &Index, f: &Fragment, minimizers: usize, min_frac: f64, (all, ranges): Scratch2) -> Option<(usize, u32)> {
+    all.clear();
+    for s in std::iter::once(&f.seq).chain(&f.mate) {
+        kmers(s, K, |k| {
+            if !low_complexity(k) {
+                all.push(k)
+            }
+        });
+    }
+    all.sort_unstable();
+    all.dedup();
+    let mut hits = Vec::<(usize, u32, u32)>::new();
+    lookup(idx, all, ranges, |_, id| {
+        if id == SHARED {
+            return;
+        }
+        match hits.iter_mut().find(|h| h.0 == id as usize) {
+            Some(h) => h.1 += 1,
+            None => hits.push((id as usize, 1, 0)),
+        }
+    });
+    call(&hits, idx.genomes, &idx.group_of, minimizers, min_frac)
 }
 
 /// 95 % Wilson score interval for a fraction p of n trials, in percent. Stays inside
@@ -497,6 +548,8 @@ pub struct Opts {
     pub min_frac: f64,
     /// write the fragments not assigned to the host (or its group) to <prefix>[_R1/_R2].fastq.gz
     pub depleted_out: Option<String>,
+    /// look up every k-mer of fragments the strict rule leaves unassigned
+    pub rescue: bool,
 }
 
 /// Fragments sampled before --precision may stop the scan.
@@ -780,9 +833,10 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
     let sampling = Sampling { every, max_reads, keep_ids, keep_raw, decoders: decoders(opts.threads) };
     let reader = std::thread::spawn(move || read_fragments(&r1s, r2s.as_deref(), sampling, tx));
     let pool = rayon::ThreadPoolBuilder::new().num_threads(opts.threads).build()?;
+    let rescue = opts.rescue.then_some(opts.min_frac);
     for batch in rx {
         let calls: Vec<Call> =
-            pool.install(|| batch.par_iter().map_init(Scratch::default, |s, f| classify(idx, &seen, f, s)).collect());
+            pool.install(|| batch.par_iter().map_init(Scratch::default, |s, f| classify(idx, &seen, f, s, rescue)).collect());
         // fold in input order, so reports and --reads are the same with any number of threads
         for (f, c) in batch.iter().zip(&calls) {
             sampled += 1;
@@ -796,7 +850,8 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
                 hits[g] += h as u64;
                 distinct[g] += d as u64;
             }
-            let decision = call(&c.hits, idx.genomes, &idx.group_of, c.minimizers, opts.min_frac);
+            let strict = call(&c.hits, idx.genomes, &idx.group_of, c.minimizers, opts.min_frac);
+            let decision = strict.or(c.rescued);
             if let (Some(d), Some((raw1, raw2))) = (&mut depleted, &f.raw) {
                 if !decision.is_some_and(|(g, _)| Some(g) == host || Some(g) == host_group) {
                     raw1.fastq(&f.seq, &mut d.r1);
@@ -808,10 +863,14 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
             let category = match decision {
                 Some((g, support)) => {
                     reads[g] += 1;
-                    own_hits[g] += c.hits.iter().find(|h| h.0 == g).map_or(0, |h| h.1) as u64;
-                    own_minimizers[g] += c.minimizers as u64;
-                    assigned_hits += total as u64;
-                    off_target += (total - support) as u64;
+                    // divergence and EM's error rate come from strict calls only: a rescued
+                    // fragment's support counts k-mers, not minimizers
+                    if strict.is_some() {
+                        own_hits[g] += c.hits.iter().find(|h| h.0 == g).map_or(0, |h| h.1) as u64;
+                        own_minimizers[g] += c.minimizers as u64;
+                        assigned_hits += total as u64;
+                        off_target += (total - support) as u64;
+                    }
                     idx.names[g].as_str()
                 }
                 None if !c.hits.is_empty() => {
@@ -919,7 +978,8 @@ pub fn scan(idx: &Index, host: Option<&str>, opts: &Opts, r1: &str, r2: Option<&
 
 #[cfg(test)]
 mod tests {
-    use super::{diversity, em, wilson, Dups};
+    use super::{call, classify, diversity, em, mix, wilson, Dups, Fragment, Index, Scratch};
+    use std::sync::atomic::AtomicU64;
     use std::collections::HashMap;
 
     #[test]
@@ -1032,5 +1092,60 @@ mod tests {
         assert!((diversity(1_400_000, 661, 661).unwrap() - 1.0).abs() < 1e-6);
         // 16S-like pile-up: 2,500 hits on 30 markers
         assert!(diversity(2_500, 30, 569_000).unwrap() < 0.02);
+    }
+
+    /// `--rescue` on a two-genome index: pairs of genome a with a substitution every 20–59
+    /// bases. The strict minimizer pass misses some; every k-mer recovers a share of them,
+    /// and neither pass ever names genome b.
+    #[test]
+    fn rescue_recovers_divergent_pairs() {
+        let dir = std::env::temp_dir().join(format!("bycatch_rescue_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut x = 11u64;
+        let mut rand = move || {
+            x = mix(x.wrapping_add(0x9e3779b97f4a7c15));
+            x
+        };
+        let mut genome = |n: usize| (0..n).map(|_| b"ACGT"[(rand() & 3) as usize]).collect::<Vec<u8>>();
+        let (a, b) = (genome(50_000), genome(50_000));
+        let mut list = String::new();
+        for (name, seq) in [("a", &a), ("b", &b)] {
+            let fa = dir.join(format!("{name}.fa"));
+            std::fs::write(&fa, [b">x\n".as_slice(), seq, b"\n"].concat()).unwrap();
+            list += &format!("{name}\t{}\n", fa.display());
+        }
+        let p = |n: &str| dir.join(n).to_str().unwrap().to_string();
+        std::fs::write(p("list.tsv"), list).unwrap();
+        crate::index::build(&p("list.tsv"), &p("idx"), 1, crate::kmer::W).unwrap();
+        let idx = Index::load(&p("idx")).unwrap();
+        let seen: Vec<AtomicU64> = (0..idx.len() / 64 + 1).map(|_| AtomicU64::new(0)).collect();
+        let mut r = 5u64;
+        let mut next = move || {
+            r = mix(r.wrapping_add(0x9e3779b97f4a7c15));
+            r
+        };
+        let (mut strict, mut rescued, mut wrong) = (0, 0, 0);
+        for _ in 0..400 {
+            let start = (next() % (a.len() as u64 - 300)) as usize;
+            let mut frag = a[start..start + 300].to_vec();
+            let mut i = (next() % 12) as usize;
+            while i < frag.len() {
+                frag[i] = b"ACGT"[((b"ACGT".iter().position(|&c| c == frag[i]).unwrap() as u64 + 1 + next() % 3) % 4) as usize];
+                i += 20 + (next() % 40) as usize;
+            }
+            let f = Fragment { rec: 0, id: vec![], seq: frag[..100].to_vec(), mate: Some(frag[200..].to_vec()), raw: None };
+            let c = classify(&idx, &seen, &f, &mut Scratch::default(), Some(0.15));
+            match (call(&c.hits, idx.genomes, &idx.group_of, c.minimizers, 0.15), c.rescued) {
+                (Some(_), Some(_)) => panic!("rescue runs only on unassigned fragments"),
+                (Some((g, _)), None) => (strict += 1, wrong += (g != 0) as i32),
+                (None, Some((g, _))) => (rescued += 1, wrong += (g != 0) as i32),
+                (None, None) => ((), ()),
+            };
+            // without --rescue nothing is rescued
+            assert!(classify(&idx, &seen, &f, &mut Scratch::default(), None).rescued.is_none());
+        }
+        assert_eq!(wrong, 0);
+        assert!(strict > 0 && rescued > 0, "strict {strict}, rescued {rescued}");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

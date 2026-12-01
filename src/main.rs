@@ -114,6 +114,11 @@ struct Common {
     /// Share of a fragment's minimizers the top organism must hit to be assigned (0 = off)
     #[arg(long, default_value_t = 0.15, value_parser = unit_fraction)]
     min_frac: f64,
+    /// Give fragments the strict rule leaves unassigned a second look with every k-mer, not
+    /// only minimizers: more reads of divergent strains and short reads assigned, at about
+    /// 1.2x the scan time. The evidence rule and --min-frac stay the same
+    #[arg(long)]
+    rescue: bool,
     /// Threads classifying reads (plus one reading R1 and one reading R2)
     #[arg(short = 't', long, default_value_t = 4, value_parser = clap::value_parser!(u64).range(1..))]
     threads: u64,
@@ -131,6 +136,7 @@ impl Common {
             unmatched_n: 0,
             min_frac: self.min_frac,
             depleted_out: None,
+            rescue: self.rescue,
         }
     }
 }

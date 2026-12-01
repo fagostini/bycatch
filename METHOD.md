@@ -225,6 +225,29 @@ their minimizers, and true contaminant reads 83–88 %. The default 0.15 was pic
 simulated set and checked on fresh ones ([COMPARISON.md](COMPARISON.md), "Post-hoc"). `--min-frac 0` gives
 the rule of earlier versions.
 
+**`--rescue` (off by default).** A fragment the rules above leave `weak`, `conflict`,
+`unmatched`, `adapter` or `low_complexity` gets a second look. Every canonical 27-mer of
+the read and its mate is looked up, not only the minimizers. Low-complexity k-mers are
+still dropped. A read error or a divergent strain shifts which k-mers are minimizers, but
+the index markers can still sit among the read's other k-mers. The same rules then decide,
+and the `--min-frac` denominator stays the fragment's minimizer count, so the bar does not
+move. `shared` fragments are not looked at again.
+
+Only the category changes. The marker columns, the divergence estimate and EM's error
+rate keep their first-pass inputs, because a rescued fragment's hits count k-mers, not
+minimizers.
+
+What it changed:
+- **Public sets** (`bench/public/`, panel A): in-panel recall rose by 0.013–0.10. The gain
+  was largest on real 2×50 reads, 0.481 to 0.582. No host pair was called a contaminant
+  and no contaminant was misnamed. 0.3–1.8 % of off-panel pairs got a panel organism's
+  name, against 18.8 % for a 1-mismatch search.
+- **Real cod lane** (2.22 M pairs, 95-organism index): scan time was 1.16× (5.7 s against
+  4.9 s at 16 threads). `weak` fell from 3.0 % to 2.6 % of pairs and `conflict` from 1.7 %
+  to 1.6 %. Most rescued pairs went to cod, and 452 to other organisms. That doubled the
+  reported contamination, from 0.019 % to 0.040 %. The lane has no truth, so the share of
+  those 452 that are real is not known.
+
 The result is a fraction of **fragments**. A 3 Gb genome does not count more than a
 5 Mb genome because it has more k-mers; each read is judged on its own.
 
