@@ -74,7 +74,7 @@ One candidate (GCF_022654015.1) could not be downloaded within 5 minutes and cou
 - The first 100 reads must show a modal length of 100–301 nt. Where the headers carry an Illumina instrument id, it must be a NovaSeq id (`A#####` or `LH#####`). SRA often strips the id, and then the ENA instrument model decides, as in public Addendum B. Network errors are retried 3 times.
 - At most 15 candidates are tried per species.
 
-**Outcome of the isolate rule (2026-12-01):** 36 of 44 in-panel species have a real run. There is none for:
+**Outcome of the isolate rule (2026-12-01):** 35 of 44 in-panel species have a real run. There is none for:
 - *C. vibrioides*, *H. hepaticus* and *R. pneumotropicus*
 - five of the six cell-culture species (no NovaSeq WGS in ENA; *M. hyorhinis* has one)
 - *E. faecalis*: its first 15 candidates carry non-NovaSeq ids in their headers
@@ -115,6 +115,11 @@ Read names are `<source>_<n>`, so the truth of every pair is in its name. Rung p
 - Host blank pool: pairs 1–2 M of the run. The real mixes (below) use pairs 2–5 M of blank 1. The timing input uses pairs 5–25 M of blank 1.
 - Isolate pool: the first 20,000 pairs.
 - **No read is filtered. The truth is provenance only.**
+
+**Stage 2 clarifications (2026-12-01, before any tool run):**
+- **Length.** The InSilicoSeq NovaSeq model makes 151-nt reads, and real runs have 150–301 nt. Every read, simulated or real, is cut to its first 150 cycles. Real reads shorter than 150 nt are kept as they are. Of the picked runs, only the *P. aeruginosa* isolate (DRR1244982) has short reads: all of them, mean 124 nt, so the run was probably trimmed before upload. It passed the pick rule, because its modal length is in 100–301.
+- **Case.** InSilicoSeq copies the assembly's soft-masking into the reads. Simulated reads are uppercased, as real reads are.
+- **Real reads.** They are fetched by HTTP byte ranges of the head of each mate file, resumed after drops, because ENA cut long streams. Two isolate runs answered HTTP 403 at first and downloaded fine on retry, so no run was replaced.
 
 **2×50.** Every pool, simulated or real, is also cut to its first 50 cycles per mate, as in public Tier 2c. Both lengths are scored, and scores are compared within one length only.
 
