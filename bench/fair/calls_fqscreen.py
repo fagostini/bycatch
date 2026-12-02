@@ -9,6 +9,9 @@ FastQ Screen is not pair-aware; R1 and R2 are screened apart. It appends "#FQST:
 header, one digit per DATABASE in conf order (0 = no hit, 1 = one hit, 2 = several hits in that
 genome); the first read also carries "name1:name2:...:" before the codes.
 Pair call = genomes hit by either mate: exactly one -> that organism, none or several -> "unassigned".
+R1 and R2 may each be a comma-separated list of tagged files from runs on the same reads with
+disjoint DATABASE lists (bench/mammal: FastQ Screen takes at most 32 genomes, so the 47 run as two
+confs). FastQ Screen aligns to each genome on its own, so the codes are concatenated in list order.
 With --bacteria FILE (bench/mammal, one panel bacterium per line): several genomes hit, all of
 them listed in FILE -> "bacterial". Without it nothing changes.
 """
@@ -28,10 +31,20 @@ def tagged(path):
         yield head[1:].split()[0].removesuffix("/1").removesuffix("/2"), codes, names or None
 
 
+def merged(paths):
+    """tagged() over a comma-separated list of runs on the same reads: codes and names concatenated."""
+    runs = [tagged(p) for p in paths.split(",")]
+    for recs in zip(*runs, strict=True):
+        ids = {r[0] for r in recs}
+        assert len(ids) == 1, f"runs out of order: {ids}"
+        names = None if recs[0][2] is None else [n for r in recs for n in r[2]]
+        yield recs[0][0], "".join(r[1] for r in recs), names
+
+
 def count(r1, r2, bacteria=None):
     c = collections.Counter()
     genomes = None
-    for (id1, c1, n1), (id2, c2, n2) in zip(tagged(r1), tagged(r2), strict=True):
+    for (id1, c1, n1), (id2, c2, n2) in zip(merged(r1), merged(r2), strict=True):
         assert id1 == id2, f"mates out of order: {id1} {id2}"
         if genomes is None:
             genomes = n1
@@ -64,6 +77,14 @@ def selftest():
         with open(os.path.join(d, name), "w") as f:
             f.writelines(f"{h}\nACGT\n+\nIIII\n" for h in heads)
     c = count(os.path.join(d, "1.fq"), os.path.join(d, "2.fq"), {"ba", "bb"})
+    assert c == {("b", "bacterial"): 1, ("b", "unassigned"): 1}, c
+    # two confs on the same reads: same calls as one conf with all genomes
+    for name, heads in (("a1.fq", ["@b_1#FQST:host:ba:01", "@b_2#FQST:11"]), ("a2.fq", ["@b_1#FQST:host:ba:00", "@b_2#FQST:00"]),
+                        ("b1.fq", ["@b_1#FQST:bb:1", "@b_2#FQST:0"]), ("b2.fq", ["@b_1#FQST:bb:0", "@b_2#FQST:0"])):
+        with open(os.path.join(d, name), "w") as f:
+            f.writelines(f"{h}\nACGT\n+\nIIII\n" for h in heads)
+    j = lambda *n: ",".join(os.path.join(d, x) for x in n)
+    c = count(j("a1.fq", "b1.fq"), j("a2.fq", "b2.fq"), {"ba", "bb"})
     assert c == {("b", "bacterial"): 1, ("b", "unassigned"): 1}, c
     print("selftest ok")
 

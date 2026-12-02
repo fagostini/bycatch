@@ -1,0 +1,17 @@
+host	length	tool	default	pick
+human	150	bycatch	default	mf0
+human	150	kraken2	c0	c0
+human	150	kunpeng	c0	c0.05
+human	150	deacon	a2	a2
+human	150	bbsplit	m0.76	m0.76
+human	150	fqscreen	default	sens
+human	150	sylph	m95	m95
+human	150	sourmash	th50000	th50000
+human	50	bycatch	default	rescue
+human	50	kraken2	c0	c0
+human	50	kunpeng	c0	c0
+human	50	deacon	a2	a1
+human	50	bbsplit	m0.76	m0.76
+human	50	fqscreen	default	sens
+human	50	sylph	m95	m95
+human	50	sourmash	th50000	th2000

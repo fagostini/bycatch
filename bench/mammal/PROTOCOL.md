@@ -145,7 +145,7 @@ All classify runs use 16 threads. Each host gets its own index per tool: host + 
 | bycatch | `bycatch build genomes.list --out bc --jobs 4`. The genome list puts every in-panel bacterium in group `Bacteria` (third column; README "groups") and adds a window-11 index for 2×50. | `bycatch scan -i bc --host <host> --every 1 -t 16 --reads reads.tsv --mqc OUT R1 R2` |
 | Kraken2 | headers `kraken:taxid\|<taxid>`, NCBI taxonomy, `kraken2-build` defaults | `kraken2 --paired --confidence C --report R --report-minimizer-data` |
 | Bracken | `bracken-build -k 35 -l 150` (and `-l 50`) on the Kraken2 DB | `bracken -r <len> -l S -t 10` on each real-mix report |
-| Kun-peng | the same library, `kun_peng build` defaults | `kun_peng classify -P -T C` |
+| Kun-peng | `kun_peng hashshard` of the Kraken2 DB (changed in stage 4, see the stage 4 clarifications below) | `kun_peng classify -P -T C` |
 | deacon | host index; contaminant index = `index union` of all non-host sequences, then `index diff` minus host | `deacon filter -a A -r 0.01` against each index |
 | sylph | `sylph sketch` on the genomes | `sylph sketch -1 R1 -2 R2`, then `sylph profile` (60 min limit) |
 | sourmash | `sketch dna -p k=31,scaled=1000` per genome | `gather --threshold-bp T` on the merged read sketch |
@@ -236,6 +236,24 @@ Seed-1 pools only, and the pick is committed before any seed-2 run.
 
 **Stage 1 finding (2026-12-01, before any benchmark run).** FastQ Screen 0.16.0 builds its command as `bowtie2 <--bowtie2 options> -k 2 --very-fast-local ...`. The preset it appends after the user's options wins, so `--bowtie2 "--very-sensitive-local"` or `"--end-to-end ..."` changes nothing: on chr21, all three of the first settings gave the same hit rates. Explicit values do override the preset: the `--very-sensitive-local` expansion mapped 6,111 reads against 4,689. The settings are therefore the explicit expansions of the two more sensitive local presets. An end-to-end mode is not possible through FastQ Screen, and is dropped.
 
+**Stage 4 clarifications (2026-12-02, before any Kun-peng or FastQ Screen result).** Two tool limits came up in a test on 20 k seed-1 pairs:
+- **Kun-peng.** `kun_peng build` 0.7.5, the latest release, assigns wrong taxa with this panel. *M. tuberculosis* reads came back as human, EBV, *Mycoplasma* or *Achromobacter*, changing between builds, while the build's `seqid2taxid.map` was correct. Builds of up to 17 genomes were correct; the fault appears once *C. amycolatum* joins them. By user decision, the Kun-peng index is now Kun-peng's documented conversion of the Kraken2 DB, `kun_peng hashshard`. Kun-peng then classifies with the same k-mer table as Kraken2, so any difference between the two comes only from the classifier. On a 40 k-pair test, 99.5 % of the pairs Kun-peng classified got the same taxid as with Kraken2. Its build cost is the Kraken2 build plus `hashshard`, which takes about 20 s.
+- **FastQ Screen.** FastQ Screen 0.16.0 accepts at most 32 genomes, because it stores 2 bits per genome in one 64-bit integer. The 47 genomes therefore run as two confs on the same reads: the host plus the next 31 genomes, then the other 15. FastQ Screen aligns each genome on its own, so concatenating the two runs' per-genome codes (`calls_fqscreen.py`, self-tested) gives the same calls as one 47-genome run. The run time equals one run's, since the host is aligned once.
+- **Arm (a) details left open above,** fixed in `insilico_mix.py` before any pick:
+  - The tuning F1 is per pair: a contaminant pair with a bacterial call is a true positive, a host pair with one a false positive, a contaminant pair without one a false negative. It is the mean over 100 draws.
+  - F1 values are compared after rounding to 3 decimals, so near-ties go to the default.
+  - The LoD is the lowest level from which every higher level is detected in ≥ 95 % of draws. A level that fails above a passing one therefore does not count.
+  - A level needing more pairs than the pool holds is not scored.
+- **Sample-level tuning details left open above,** fixed in `tune_mixes.sh` and `insilico_mix.py tune_sample` before any sylph or sourmash result was read:
+  - The seed-1 real-format mixes follow the real-mix design (`mix_real.py`): 1,000,000 pairs at f = 1e-3, 3 replicates, replicate r with the r-th real-mix species of the host. The host is the seed-1 simulated blank, and the contaminant is that species' seed-1 strain pool. The blank holds 2.5 M pairs, so the replicates start at host pairs 0, 1 M and 1.5 M, and replicate 3 shares 0.5 M host pairs with replicate 2.
+  - The estimate is the sum over panel bacteria of sylph `Sequence_abundance` / 100 or sourmash `f_unique_weighted`. It is 0 when no bacterium is reported. The score is the median fraction error over the 3 replicates, compared after rounding to 3 decimals; ties go to the default. A setting with a failed or timed-out run is not eligible.
+  - sylph is slow with a mammalian host in its database. `profile` spends more than 27 min on one thread reassigning k-mers for a 1 M-pair sample, against 0.2 s with a panel-only database. The 60 min limit stands. A panel-only database is not an option, because `Sequence_abundance` is normalised to the detected genomes, so without the host the contaminant reads as 100 %.
+
+**Human picks (stage 4c, 2026-12-03, committed before any seed-2 run):** `tuning/picks.tsv`, from the seed-1 tables in `tuning/`.
+- **sylph at 2×150:** 4 of its 6 runs hit the 60 min limit; one run per setting finished. Neither setting is eligible, so the default (`-m 95`) is used by rule.
+- **sylph at 2×50:** all runs finished in about 5 min. Both settings missed 2 of the 3 contaminants and tie, so the default is kept.
+- **sourmash at 2×150:** both thresholds tie, so the default is kept. At 2×50, the default threshold of 50,000 bp reports no contaminant, and 2,000 bp is picked.
+
 **Blinding.** `score_mammal.py` writes nothing to `results/` until every tool and setting of that host has a `.done` marker. Tuning reads only seed-1 count tables.
 
 ## BLAST check (real pools only)
@@ -266,7 +284,7 @@ Per tool and host:
 - A job from another project shared the machine during three human builds: Kraken2, the bowtie2 panel and the bowtie2 host. All three were rebuilt on an idle machine, and the table holds only the idle runs. Foreign load was sampled every 60 s for the rest of stage 3; no other build overlapped it.
 - Peak disk now counts only each build's own files. bycatch, sylph and Kun-peng were rebuilt for this, and the bycatch indexes came out byte-identical. sylph writes its 47 sketches in thread completion order, so its database bytes differ between builds, not its content.
 - Peak disk is not reported for Bracken or bowtie2, whose output folders also hold other indexes.
-- Kun-peng's measured temporary disk (22 GB human, 20 GB mouse) matches the stage 1 projection.
+- The `kun_peng build` run's temporary disk (22 GB human, 20 GB mouse) matched the stage 1 projection, but that build was replaced in stage 4 (see the stage 4 clarifications).
 
 **Kun-peng.** A trial build on the panel plus human chr1 projects its temporary disk. If the projection for the full build is above 250 GB, or the build fails, Kun-peng is not run, and that is stated.
 

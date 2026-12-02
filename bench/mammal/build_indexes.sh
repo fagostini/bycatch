@@ -87,15 +87,13 @@ for S in "$@"; do
       rm -rf "$db/library" "$db"/database.kraken   # both Bracken files built: the library is no longer needed
     fi ;;
   kunpeng)
-    db=$X/kp; dl=$X/kp_dl; rm -rf "$db" "$dl"; mkdir -p "$dl/taxonomy" "$dl/library/custom/custom"
-    cp "$WORK/refs/taxdump/"{nodes,names}.dmp "$dl/taxonomy/"; : > "$dl/library/custom/assembly_summary_custom.txt"; i=0
-    while IFS=$'\t' read -r name taxid fa role; do
-      i=$((i+1)); gzip -1 -c "$fa" > "$dl/library/custom/custom/${name}_genomic.fna.gz"
-      printf 'GCF_%s\tx\tx\tx\tx\t%s\t%s\t%s\tx\tx\tx\tx\tx\tx\tx\tx\tx\tx\tx\tftp/%s\tx\n' $i "$taxid" "$taxid" "$name" "$name" \
-        >> "$dl/library/custom/assembly_summary_custom.txt"
-    done < "$X/panel.tsv"
-    T "build_kunpeng_$H" "$db $dl" kun_peng build -p 16 --download-dir "$dl" --db "$db" > "$X/kp_build.log" 2>&1
-    rm -rf "$dl" "$db/library"; size "build_kunpeng_$H" "$db" ;;
+    # kun_peng build (0.7.5) assigns wrong taxa once the panel passes about 17 genomes (PROTOCOL.md, stage 4
+    # clarifications), so the index is Kun-peng's documented conversion of the Kraken2 DB: hashshard.
+    step kraken2 || { log "ERROR: kraken2 $H not built"; exit 1; }
+    db=$X/kp; rm -rf "$db" "$X/kp_dl"; mkdir -p "$db"
+    cp -l "$X"/k2/{hash,opts,taxo}.k2d "$db/"   # hard links: no extra disk
+    T "build_kunpeng_$H" "$db/hash_*.k2d" kun_peng hashshard --db "$db" > "$X/kp_build.log" 2>&1
+    rm "$db/hash.k2d"; size "build_kunpeng_$H" "$db"/hash_*.k2d ;;
   bbsplit)
     T "build_bbsplit_$H" "$X/bbs" "$BBS/bbsplit.sh" -Xmx50g build=1 ref="$(cut -f3 "$X/panel.tsv" | paste -sd,)" path="$X/bbs" \
       > "$X/bbs_build.log" 2>&1
