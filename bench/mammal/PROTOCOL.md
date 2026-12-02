@@ -262,6 +262,12 @@ Per tool and host:
 - Kun-peng temporary disk, projected: 24 GB for human, 21 GB for mouse, under the 250 GB limit. Kun-peng runs.
 - With `ambiguous2=all`, BBSplit writes no `AMBIGUOUS_` files, as expected.
 
+**Stage 3 build notes (2026-12-02, before any tool run on a set):** build resources are in `build_resources.tsv` (`build_summary.py`), hardware in `hwinfo_build.tsv`.
+- A job from another project shared the machine during three human builds: Kraken2, the bowtie2 panel and the bowtie2 host. All three were rebuilt on an idle machine, and the table holds only the idle runs. Foreign load was sampled every 60 s for the rest of stage 3; no other build overlapped it.
+- Peak disk now counts only each build's own files. bycatch, sylph and Kun-peng were rebuilt for this, and the bycatch indexes came out byte-identical. sylph writes its 47 sketches in thread completion order, so its database bytes differ between builds, not its content.
+- Peak disk is not reported for Bracken or bowtie2, whose output folders also hold other indexes.
+- Kun-peng's measured temporary disk (22 GB human, 20 GB mouse) matches the stage 1 projection.
+
 **Kun-peng.** A trial build on the panel plus human chr1 projects its temporary disk. If the projection for the full build is above 250 GB, or the build fails, Kun-peng is not run, and that is stated.
 
 ## Known limits, stated in advance
