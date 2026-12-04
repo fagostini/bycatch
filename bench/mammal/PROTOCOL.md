@@ -254,6 +254,15 @@ Seed-1 pools only, and the pick is committed before any seed-2 run.
 - **sylph at 2×50:** all runs finished in about 5 min. Both settings missed 2 of the 3 contaminants and tie, so the default is kept.
 - **sourmash at 2×150:** both thresholds tie, so the default is kept. At 2×50, the default threshold of 50,000 bp reports no contaminant, and 2,000 bp is picked.
 
+**Stage 4d notes (2026-12-03, before any seed-2 run):**
+- **Per-read calls for the BLAST check.** The converters (`bench/fair/calls*.py`) gained an optional per-read output (`PER_READ`). It does not change the counts: identical tables were checked on a 20 k-pair real-blank test. `run_tools.sh` keeps these calls for the real isolate pairs of `contam_s2` and for every pair of a real blank.
+- **deacon on real blanks.** deacon's contaminant index holds every non-host sequence, the footnotes included. So EBV reads, present in the lymphoblastoid real blanks, count as bacterial calls for deacon, as defined above. The BLAST-adjusted real-blank rate separates them.
+
+**Stage 4f notes (2026-12-04):**
+- sylph and sourmash, the sample-level tools, also ran on the three real blanks (default and pick), so that every tool has a real-blank result. The per-read tools had run on them in stages 4d and 4e.
+- A script bug stopped the first run after sylph finished on the first mix: the per-read clean-up step failed on a folder that sylph and sourmash never create. sylph's log shows that run completed, so its table was kept, not rerun. The bug is fixed in `run_tools.sh`.
+- sylph at L150 took about 27 min per 1 M-pair real mix, well under the 60 min limit, and no run failed. In tuning (stage 4c), 4 of 6 runs hit the limit. The tuning mixes differ in their contaminant (simulated strain-pool reads, not real isolate reads); the cause of the difference was not investigated. The pick rule stands as applied.
+
 **Blinding.** `score_mammal.py` writes nothing to `results/` until every tool and setting of that host has a `.done` marker. Tuning reads only seed-1 count tables.
 
 ## BLAST check (real pools only)

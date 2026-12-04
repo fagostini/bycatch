@@ -21,7 +21,7 @@ host nor contamination.
 """
 import collections, glob, os, re, sys
 
-from calls import org, truth_of, write
+from calls import keep, org, truth_of, write
 
 FILE = re.compile(r"bbs_(?P<ref>.+)_(?P<mate>[12])\.fq(\.gz)?$")
 
@@ -59,8 +59,10 @@ def count(out_dir, bacteria=None):
         else:
             call = "bacterial" if bacteria and refs[n] <= bacteria else "discordant"
         c[(org(n), call)] += 1
+        keep(n, call)
     for n in unmapped - set(refs) - amb:
         c[(org(n), "unassigned")] += 1
+        keep(n, "unassigned")
     return c
 
 

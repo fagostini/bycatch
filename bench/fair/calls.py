@@ -10,8 +10,20 @@ The true organism is the read-name prefix (<organism>_<n>). Pairs missing from a
 taxmap: TSV  taxid  call  -- precomputed per DB: every taxid in the DB's taxonomy mapped to the panel
 organism whose subtree holds it, else "higher" (rank above all panel species, holding >1) or
 "unassigned" (root and taxa outside every panel subtree).
+Optional, any converter (bench/mammal BLAST check): with PER_READ=FILE in the environment, each pair
+whose read id matches the regex PER_READ_MATCH (default: all) is appended to FILE as "read_id<TAB>call".
+Pairs a tool leaves out of its output are not written (they count as unassigned). The counts do not change.
 """
-import collections, sys
+import collections, os, re, sys
+
+_PR = open(os.environ["PER_READ"], "a") if os.environ.get("PER_READ") else None
+_PM = re.compile(os.environ.get("PER_READ_MATCH", ""))
+
+
+def keep(rid, call):
+    """Record one pair's call for the BLAST check (no-op unless PER_READ is set)."""
+    if _PR and _PM.search(rid):
+        _PR.write(f"{rid}\t{call}\n")
 
 SPECIAL = {"shared", "weak", "conflict", "adapter", "low_complexity", "unmatched"}
 
@@ -46,7 +58,9 @@ def main():
             rid, cat = line.split("\t", 2)[:2]
             if rid in ("read_id", "read"):  # header
                 continue
-            c[(org(rid), "unassigned" if cat in SPECIAL else cat)] += 1
+            call = "unassigned" if cat in SPECIAL else cat
+            c[(org(rid), call)] += 1
+            keep(rid, call)
         write(c)
     elif mode == "kraken":
         taxmap = dict(l.rstrip("\n").split("\t") for l in open(sys.argv[3]))
@@ -54,6 +68,7 @@ def main():
             f = line.split("\t", 3)
             call = "unassigned" if f[0] == "U" else taxmap.get(f[2].split()[-1].rstrip(")"), "unassigned")
             c[(org(f[1]), call)] += 1
+            keep(f[1], call)
         fill_missing(c, truth_of(sys.argv[4]))
         write(c)
     elif mode == "deacon":
@@ -61,7 +76,9 @@ def main():
         contam = {l.strip() for l in open(sys.argv[3])}
         h = sys.argv[5] if len(sys.argv) > 5 else "cod"
         for r in host | contam:
-            c[(org(r), "both" if r in host and r in contam else (h if r in host else "contaminant"))] += 1
+            call = "both" if r in host and r in contam else (h if r in host else "contaminant")
+            c[(org(r), call)] += 1
+            keep(r, call)
         fill_missing(c, truth_of(sys.argv[4]))
         write(c)
 

@@ -17,7 +17,7 @@ them listed in FILE -> "bacterial". Without it nothing changes.
 """
 import collections, gzip, sys
 
-from calls import fill_missing, org, truth_of, write
+from calls import fill_missing, keep, org, truth_of, write
 
 
 def tagged(path):
@@ -57,6 +57,7 @@ def count(r1, r2, bacteria=None):
         else:
             call = "unassigned"
         c[(org(id1), call)] += 1
+        keep(id1, call)
     return c
 
 

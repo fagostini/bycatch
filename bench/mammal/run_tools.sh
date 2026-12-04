@@ -28,7 +28,15 @@ defaults() { case $1 in
   sylph) echo "95 90" ;;
   sourmash) echo "50000 2000" ;;
   *) log "ERROR: unknown tool $1"; exit 1 ;; esac; }
-fin() { mv "$C/$1.tsv.part" "$C/$1.tsv"; log "$S L$L $H $1 done"; }
+# BLAST check (PROTOCOL.md): per-read calls of the real pools are kept (calls.py PER_READ): the real isolate
+# pairs of contam_s2 and every pair of a real blank -> $O/<t>/reads.tsv.gz (read_id, call)
+case $S in contam_s2) export PER_READ_MATCH=__real_ ;; *__blank_s[12]) unset PER_READ_MATCH ;; *__blank_*) export PER_READ_MATCH=. ;;
+  *) unset PER_READ_MATCH ;; esac
+pr() { [ -z "${PER_READ_MATCH:-}" ] && return 0; mkdir -p "$1"; rm -f "$1/reads.tsv"; export PER_READ=$1/reads.tsv; }
+fin() {
+  local f; f=$(find "$O/$1" -name reads.tsv 2>/dev/null | sort || true)  # sylph/sourmash: no $O/$1
+  [ -n "$f" ] && { cat $f | gzip -1 > "$O/$1/reads.tsv.gz"; rm $f; }
+  unset PER_READ; mv "$C/$1.tsv.part" "$C/$1.tsv"; log "$S L$L $H $1 done"; }
 truth_of() {  # R1 file -> truth table of its pairs (all pairs of one organism share a class in $TR)
   zcat "$1" | awk 'NR%4==1{sub(/^@/,""); sub(/[ \t].*/,""); sub(/_[0-9]+$/,""); n[$0]++} END{for(k in n) print k"\t"n[k]}' |
     sort | awk -F'\t' -v OFS='\t' 'NR==FNR{c[$1]=$3; next} {print $1, $2, c[$1]}' "$TR" -
@@ -43,7 +51,7 @@ chunked() {  # tool setting runner: runs "runner DIR R1 R2 TRUTH" per 1 M-pair c
     if [ "$n" = 1 ]; then ln -s "$R1" "$TMP/$t/c_R1.fq.gz"; ln -s "$R2" "$TMP/$t/c_R2.fq.gz"; else
       seqkit range -r $a:$b "$R1" -o "$TMP/$t/c_R1.fq.gz"; seqkit range -r $a:$b "$R2" -o "$TMP/$t/c_R2.fq.gz"; fi
     truth_of "$TMP/$t/c_R1.fq.gz" > "$TMP/$t/c.truth"
-    mkdir -p "$O/$t/$i"
+    mkdir -p "$O/$t/$i"; pr "$O/$t/$i"
     $run "$O/$t/$i" "$TMP/$t/c_R1.fq.gz" "$TMP/$t/c_R2.fq.gz" "$TMP/$t/c.truth" > "$cd/$i.tsv.part"
     mv "$cd/$i.tsv.part" "$cd/$i.tsv"; rm -rf "$TMP/$t"
   done
@@ -92,6 +100,7 @@ for arg in "$@"; do
         *) log "ERROR: bycatch setting $s"; exit 1 ;; esac
       bycatch scan -i "$idx" --host "$H" --every 1 -t 16 "${opt[@]}" --reads "$TMP/$t.reads.tsv" \
         --mqc "$O/$t/$S" --name "$S" "$R1" "$R2" > "$O/$t/report.tsv" 2> "$O/$t/log"
+      pr "$O/$t"
       python3 "$F/calls.py" bycatch "$TMP/$t.reads.tsv" > "$C/$t.tsv.part"; rm "$TMP/$t.reads.tsv"
       fin $t ;;
     kraken2)
@@ -100,12 +109,14 @@ for arg in "$@"; do
         --output "$TMP/$t.out" "$R1" "$R2" 2> "$O/$t/log"
       bracken -d "$X/k2" -i "$O/$t/kreport" -o "$O/$t/bracken.tsv" -w "$O/$t/bracken.kreport" -r $L -l S -t 10 \
         >> "$O/$t/log" 2>&1 || echo "bracken failed" >> "$O/$t/log"
+      pr "$O/$t"
       python3 "$F/calls.py" kraken "$TMP/$t.out" "$X/taxmap.tsv" "$TR" > "$C/$t.tsv.part"; rm "$TMP/$t.out"
       fin $t ;;
     kunpeng)
       t=kunpeng_c$s; [ -s "$C/$t.tsv" ] && continue; mkdir -p "$O/$t"; rm -rf "$TMP/kp" "$TMP/kpc"; mkdir -p "$TMP/kpc"
       kun_peng classify -p 16 -T $s -P --db "$X/kp" --chunk-dir "$TMP/kpc" --output-dir "$TMP/kp" "$R1" "$R2" > "$O/$t/log" 2>&1
       cat "$TMP"/kp/output_*.txt > "$TMP/$t.out"; cp "$TMP"/kp/*.kreport2 "$O/$t/" 2>/dev/null || true
+      pr "$O/$t"
       python3 "$F/calls.py" kraken "$TMP/$t.out" "$X/taxmap.tsv" "$TR" > "$C/$t.tsv.part"; rm -rf "$TMP/$t.out" "$TMP/kp" "$TMP/kpc"
       fin $t ;;
     deacon)
@@ -114,6 +125,7 @@ for arg in "$@"; do
         deacon filter -q -t 16 -a $s -r 0.01 --discard-quality -o "$TMP/$i.fa" -O /dev/null "$X/dc/$i.idx" "$R1" "$R2" 2>> "$O/$t/log"
         names "$TMP/$i.fa" > "$TMP/$i.names"; rm "$TMP/$i.fa"
       done
+      pr "$O/$t"
       python3 "$F/calls.py" deacon "$TMP/host.names" "$TMP/contam.names" "$TR" "$H" > "$C/$t.tsv.part"; rm "$TMP"/*.names
       fin $t ;;
     bbsplit)
