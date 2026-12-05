@@ -1,0 +1,24 @@
+tool	setting	blank_per_million	f1_1e-3	pick
+bycatch	default	0.00	0.9237	
+bycatch	rescue	0.00	0.9288	
+bycatch	mf0	0.00	0.9370	*
+bycatch	mf0.3	0.00	0.8906	
+kraken2	c0	24.80	0.9325	
+kraken2	c0.05	21.60	0.9310	
+kraken2	c0.1	18.00	0.9274	
+kraken2	c0.2	11.20	0.9160	
+kraken2	c0.5	0.00	0.8100	*
+kunpeng	c0	19.20	0.9382	
+kunpeng	c0.05	14.00	0.9348	
+kunpeng	c0.1	10.00	0.9314	
+kunpeng	c0.2	4.00	0.9184	
+kunpeng	c0.5	0.00	0.8030	*
+deacon	a2	0.00	0.9336	*
+deacon	a1	0.00	0.9310	
+deacon	a3	0.00	0.9301	
+bbsplit	m0.76	0.00	0.9458	*
+bbsplit	m0.90	0.00	0.9346	
+bbsplit	m0.97	0.00	0.8858	
+fqscreen	default	0.40	0.9301	
+fqscreen	sens	0.80	0.9336	*
+fqscreen	vsens	0.40	0.9339	
