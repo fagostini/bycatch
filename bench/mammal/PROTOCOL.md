@@ -263,6 +263,17 @@ Seed-1 pools only, and the pick is committed before any seed-2 run.
 - A script bug stopped the first run after sylph finished on the first mix: the per-read clean-up step failed on a folder that sylph and sourmash never create. sylph's log shows that run completed, so its table was kept, not rerun. The bug is fixed in `run_tools.sh`.
 - sylph at L150 took about 27 min per 1 M-pair real mix, well under the 60 min limit, and no run failed. In tuning (stage 4c), 4 of 6 runs hit the limit. The tuning mixes differ in their contaminant (simulated strain-pool reads, not real isolate reads); the cause of the difference was not investigated. The pick rule stands as applied.
 
+**Stage 5 notes (2026-12-06):**
+- Mouse ran the same steps as human (5a-5f). Kraken2 and Kun-peng reached the blank cap (<= 2 per million on the seed-1 simulated blank) only at confidence 0.5, at both lengths; the rule picked that setting.
+- No sylph run hit the 60 min limit for mouse, in tuning or on the real mixes.
+
+**Stage 7a notes, BLAST check (2026-12-06):**
+- **Calls on real blanks** are pooled over the three real blanks of a host: up to 50 pairs per tool and host, not per blank.
+- **Kingdom from the taxid.** Without the local `taxdb` file, remote BLAST returns no kingdom field. The kingdom comes from the top hit's taxid lineage in the NCBI taxonomy dump used for the indexes (`refs/taxdump`).
+- **Post hoc, host check for no-hit reads.** core_nt holds no human or mouse reference genome, so many host reads get no BLAST hit. No-hit reads are aligned to the host's bowtie2 index (the FastQ Screen one, end-to-end defaults). Those that align are reported as `no_hit_host`, in their own column. Added after the human BLAST results were seen.
+- **Post hoc, mostly-unassigned pools.** Some real isolate pools are mostly unassigned by every tool (human: *M. hyorhinis*, about 91 %; *H. seropedicae* and *M. osloensis*, above 50 %). This casts doubt on their provenance labels. So 10 pairs from each pool where more than half the pairs are unassigned by every tool went to BLAST too (`posthoc_unassigned`). This category is trimmed first when a host reaches its cap of 300 pairs. Added after the human scores were seen, and reported apart from the pre-registered categories.
+- Batches are 100 reads per request. One request took about 3.5 h in NCBI's queue.
+
 **Blinding.** `score_mammal.py` writes nothing to `results/` until every tool and setting of that host has a `.done` marker. Tuning reads only seed-1 count tables.
 
 ## BLAST check (real pools only)

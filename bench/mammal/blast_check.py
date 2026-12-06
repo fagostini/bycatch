@@ -16,7 +16,10 @@ At most 50 pairs per category (per tool for blank_calls) and host, picked at ran
 over both hosts, so 300 per host (the posthoc category is trimmed first, then the largest).
 Score: the top BLAST hit (first line of -outfmt 6) gives the kingdom from its taxid lineage in the local NCBI
 taxdump (remote BLAST returns no sskingdoms without taxdb): host (the host's taxid in the lineage), bacterium
-(taxid 2 in the lineage), other, or no_hit (no hit, or a taxid missing from the dump). BLAST-adjusted real-blank rate = raw rate x (share of that tool's
+(taxid 2 in the lineage), other, or no_hit (no hit, or a taxid missing from the dump).
+Post hoc (2026-12-06): core_nt holds no human or mouse reference genome, so host reads often get no hit. No-hit
+reads are aligned to the host's bowtie2 index (blast_check.sh, end-to-end defaults); those that align count as
+no_hit_host (listed in DIR/nohit_host.txt), reported in their own column. BLAST-adjusted real-blank rate = raw rate x (share of that tool's
 checked calls whose top hit is a bacterium).
 """
 import collections, glob, gzip, os, random, subprocess, sys
@@ -123,14 +126,17 @@ def score(host, out):
         q = l.split("\t", 1)[0]
         if q not in top:
             top[q] = kingdom(l, host, par)
+    nh = set(open(f"{out}/nohit_host.txt").read().split()) if os.path.exists(f"{out}/nohit_host.txt") else set()
+    for r in nh - set(top):
+        top[r] = "no_hit_host"
     rows = [l.rstrip("\n").split("\t") for l in open(f"{out}/candidates.tsv")][1:]
     summ = collections.defaultdict(collections.Counter)
     for cat, tool, s, r, lab, called in rows:
         summ[(cat, tool)][top.get(r, "no_hit")] += 1
     with open(f"{out}/blast_summary.tsv", "w") as f:
-        f.write("category\ttool\tchecked\thost\tbacterium\tother\tno_hit\n")
+        f.write("category\ttool\tchecked\thost\tbacterium\tother\tno_hit_host\tno_hit\n")
         for (cat, tool), c in sorted(summ.items()):
-            f.write(f"{cat}\t{tool}\t{sum(c.values())}\t{c['host']}\t{c['bacterium']}\t{c['other']}\t{c['no_hit']}\n")
+            f.write(f"{cat}\t{tool}\t{sum(c.values())}\t{c['host']}\t{c['bacterium']}\t{c['other']}\t{c['no_hit_host']}\t{c['no_hit']}\n")
     bac = {l.strip() for l in open(f"{WORK}/idx/{host}/bacteria.txt") if l.strip()}
     blanks = [l.split("\t")[1] for l in open(f"{P}/blanks.tsv") if l.startswith(host + "\t")]
     with open(f"{out}/blast_adjusted.tsv", "w") as f:
