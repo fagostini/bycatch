@@ -1,0 +1,9 @@
+tool_setting	pools	macro_f1
+bycatch_default	39	0.921387
+bycatch_mf0	39	0.935769
+bycatch_pan	39	0.978338
+bycatch_panc	39	0.977009
+bycatch_pancrescue	39	0.977973
+bycatch_panmf0	39	0.981581
+bycatch_panrescue	39	0.97925
+bycatch_rescue	39	0.926433

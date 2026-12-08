@@ -1,5 +1,0 @@
-arm	sim_blank_fp_per_million	sim_blank_ci95_high	real_blank_calls_of_6M	host_called_host	real_median_bacterial	real_median_own_species	strain_median_own_species	lmurinus_real	hseropedicae_real	mhyorhinis_real	congener_median_bacterial	genus_median_bacterial	congener_median_host	lod_real	lod_strain	lod_congener	lod_genus	macro_f1_1e-2
-bycatch_default	0	0.768319	0	0.9947	0.8428	0.8409	0.8764	0.2636	0.0171	0.0890	0.0382	0.0011	0.0000	1e-05	1e-05	0.0003	0.01	0.921402
-bycatch_rescue	0	0.768319	0	0.9961	0.8480	0.8456	0.8855	0.3090	0.0242	0.0893	0.0450	0.0011	0.0000	1e-05	1e-05	0.0003	0.01	0.926451
-bycatch_pan	0	0.768319	0	0.9947	0.9304	0.9296	0.9858	0.3991	0.0197	0.0901	0.0527	0.0032	0.0000	1e-05	1e-05	0.0003	0.01	0.978339
-bycatch_panrescue	0	0.768319	0	0.9961	0.9332	0.9332	0.9863	0.4622	0.0286	0.0905	0.0624	0.0047	0.0000	1e-05	1e-05	0.0001	0.01	0.979249

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Post-hoc strain test: score the four arms with the benchmark's own scorer, then summarise.
+"""Post-hoc strain test: score the six arms with the benchmark's own scorer, then summarise.
 
 Usage: score.py OUTDIR     (WORK=/var/tmp/bench_mammal_ph unless set)
-Writes OUTDIR/{fp_blank,real_blanks,lod_a,lod_a_summary,ladder,f1_1e-2}.tsv (score_mammal.score) and
-OUTDIR/summary.tsv: one row per arm.
+Per cell (host, read length): OUTDIR/<host>_L<len>/{fp_blank,real_blanks,hotspots,lod_a,lod_a_summary,ladder,f1_1e-2}.tsv
+(score_mammal.score) and summary.tsv, one row per arm. OUTDIR/summary_all.tsv: all cells.
 """
 import os, statistics, sys
 
@@ -11,7 +11,8 @@ os.environ.setdefault("WORK", "/var/tmp/bench_mammal_ph")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import score_mammal as sm  # noqa: E402
 
-ARMS = ["bycatch_default", "bycatch_rescue", "bycatch_pan", "bycatch_panrescue"]
+ARMS = ["bycatch_" + a for a in ("default", "rescue", "mf0", "pan", "panrescue", "panmf0", "panc", "pancrescue")]
+CELLS = [("human", 150), ("human", 50), ("mouse", 150), ("mouse", 50)]
 
 
 def rows(path):
@@ -19,8 +20,8 @@ def rows(path):
     return [dict(zip(lines[0], r)) for r in lines[1:]]
 
 
-def main(out):
-    sm.score("human", 150, out, "posthoc")
+def cell(out, host, L):
+    sm.score(host, L, out, "posthoc")
     for f in ("mixes.tsv", "lod_b.tsv", "consistency.tsv"):  # no real mixes in this test
         os.remove(f"{out}/{f}")
     fp = {r["tool_setting"]: r for r in rows(f"{out}/fp_blank.tsv")}
@@ -34,19 +35,30 @@ def main(out):
            "real_median_bacterial", "real_median_own_species", "strain_median_own_species", "lmurinus_real",
            "hseropedicae_real", "mhyorhinis_real", "congener_median_bacterial", "genus_median_bacterial",
            "congener_median_host", "lod_real", "lod_strain", "lod_congener", "lod_genus", "macro_f1_1e-2"]
+    lines = []
+    for t in ARMS:
+        x = fp[t]
+        v = [t, x["per_million"], x["ci95_high"], sum(int(r["bacterial_calls"]) for r in rb if r["tool_setting"] == t),
+             f"{1 - float(x['not_host_per_million']) / 1e6:.4f}",
+             med(t, "real", "bacterial"), med(t, "real", "own_species"), med(t, "strain", "own_species"),
+             one(t, "lmurinus__real"), one(t, "hseropedicae__real"), one(t, "mhyorhinis__real"),
+             med(t, "congener", "bacterial"), med(t, "genus", "bacterial"), med(t, "congener", "host"),
+             lod[(t, "real")]["median_lod_any"], lod[(t, "strain")]["median_lod_any"],
+             lod[(t, "congener")]["median_lod_any"], lod[(t, "genus")]["median_lod_any"], f1[t]]
+        lines.append([f"{y:.4f}" if isinstance(y, float) else str(y) for y in v])
     with open(f"{out}/summary.tsv", "w") as f:
-        f.write("\t".join(hdr) + "\n")
-        for t in ARMS:
-            x = fp[t]
-            v = [t, x["per_million"], x["ci95_high"], sum(int(r["bacterial_calls"]) for r in rb if r["tool_setting"] == t),
-                 f"{1 - float(x['not_host_per_million']) / 1e6:.4f}",
-                 med(t, "real", "bacterial"), med(t, "real", "own_species"), med(t, "strain", "own_species"),
-                 one(t, "lmurinus__real"), one(t, "hseropedicae__real"), one(t, "mhyorhinis__real"),
-                 med(t, "congener", "bacterial"), med(t, "genus", "bacterial"), med(t, "congener", "host"),
-                 lod[(t, "real")]["median_lod_any"], lod[(t, "strain")]["median_lod_any"],
-                 lod[(t, "congener")]["median_lod_any"], lod[(t, "genus")]["median_lod_any"], f1[t]]
-            f.write("\t".join(f"{y:.4f}" if isinstance(y, float) else str(y) for y in v) + "\n")
-    print(open(f"{out}/summary.tsv").read())
+        f.write("\n".join("\t".join(x) for x in [hdr] + lines) + "\n")
+    return hdr, lines
+
+
+def main(out):
+    allrows = []
+    for host, L in CELLS:
+        hdr, lines = cell(f"{out}/{host}_L{L}", host, L)
+        allrows += [[host, str(L)] + x for x in lines]
+    with open(f"{out}/summary_all.tsv", "w") as f:
+        f.write("\n".join("\t".join(x) for x in [["host", "read_len"] + hdr] + allrows) + "\n")
+    print(open(f"{out}/summary_all.tsv").read())
 
 
 if __name__ == "__main__":

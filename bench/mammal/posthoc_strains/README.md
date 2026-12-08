@@ -25,8 +25,8 @@ grows.
 
 The rule is fixed in `pick.py`, and its output is `extra_strains.tsv`.
 
-**Candidates:** the benchmark's own list (`../strain_candidates.tsv`, up to 20 complete RefSeq
-genomes per species) with their ANI to the indexed genome (`../strains_ani.tsv`).
+**Candidates:** the benchmark's own list (`../strain_candidates.tsv`, up to 20 RefSeq
+assemblies per species, Complete or Chromosome level, or any level when a species has none) with their ANI to the indexed genome (`../strains_ani.tsv`).
 
 **Kept:** candidates with 95 ≤ ANI < 99.9. The upper bound drops near-copies of the indexed
 genome, which add nothing.
@@ -52,7 +52,7 @@ rerun on the rebuilt sets, so every comparison uses the same reads.
 ## Metrics
 
 All metrics come from the benchmark's scorer (`../score_mammal.py`, `score()`), and are
-summarised in `results/summary.tsv`.
+summarised in `results/<host>_L<len>/summary.tsv`.
 
 **Primary:**
 - median share of real isolate pairs called bacterial
@@ -88,7 +88,7 @@ Lower congener LoD means more off-panel species named, so bycatch gets less caut
 **Data check:** all 10 rebuilt set files match `../SHA256SUMS.sets` (`sets_vs_benchmark.txt`).
 The `default` arm reproduces the benchmark's `bycatch_default` (macro F1 0.921402, same LoDs).
 
-From `results/summary.tsv` (human, 2×150, seed 2):
+From `results/human_L150/summary.tsv` (human, 2×150, seed 2):
 
 | Metric | `default` | `rescue` | `pan` | `panrescue` |
 |---|---|---|---|---|
@@ -135,3 +135,170 @@ From `results/summary.tsv` (human, 2×150, seed 2):
 **Conclusion:** strain pangenomes are worth documenting as the way to build a panel, at about 5 % index cost and no scan cost. `--rescue` is worth adding on top of a pangenome. It should be confirmed on fresh isolate runs before any default changes.
 
 Count tables: `counts/`. Extra genome checksums: `SHA256SUMS.extra`.
+
+## Extension: `--min-frac 0`, 2×50 and mouse (planned 2026-12-08, before its runs)
+
+Also post hoc, planned after the results above were known. It asks whether the pangenome gain
+holds on the mouse host and on 2×50 reads, and whether `--min-frac 0` adds to it.
+
+**Arms:** the four above plus `mf0` (base index, `--min-frac 0`) and `panmf0` (pan index,
+`--min-frac 0`).
+
+**Cells:** human and mouse, each at 2×150 and 2×50: 4 cells × 6 arms.
+- Mouse uses the benchmark's mouse index list (GRCm39 + the same panel) and its sets: `mouse__blank_s2` and the 3 real mouse blanks.
+- `contam_s2` is the same reads for both hosts.
+- 2×50 sets are the first 50 cycles of the 2×150 sets, as in `../finish_pools.sh`.
+- The rebuilt L150 and L50 sets are checked against `../SHA256SUMS.sets`.
+- The human 2×150 counts of the four first arms are kept, not rerun.
+
+**Metrics and success criterion:** as above, per cell, each arm against `default` of the same
+cell. Two further questions, stated in advance:
+- Does `pan` pass the criterion in all 4 cells?
+- Does `panmf0` pass the criterion against `pan` (more real-isolate recall, 0 calls on the
+  simulated blank, real-blank calls no more than `pan`, congener LoD not below 1e-4)?
+
+**Not tested:** `--window 11`, which needs its own pangenome builds.
+
+Results go to `results/<host>_L<len>/` and `results/summary_all.tsv`. The 2×150 human results
+above move to `results/human_L150/` and are rescored with the 2 extra arms.
+
+## Extension results (run 2026-12-08)
+
+**Data check:** all 36 rebuilt set files (L150 and L50) match `../SHA256SUMS.sets`. In every
+cell, `default`, `rescue` and `mf0` reproduce the benchmark's numbers for the same settings
+(macro F1, simulated-blank calls, real-blank calls).
+
+**Correction to the rule section, found here:** the candidate list is not all complete genomes.
+Of the 484 extras, 410 are Complete Genome, 56 Chromosome, 14 Contig and 4 Scaffold level. All 18
+*R. pneumotropicus* extras are drafts, because the species has no complete assembly.
+
+From `results/summary_all.tsv` (seed 2; real blanks: 3 runs × 2 M pairs per host):
+
+| Cell | Arm | Simulated blank calls (of 5 M) | Real blank calls | Real isolates, median bacterial | Congener LoD | Macro F1 at 1e-2 |
+|---|---|---|---|---|---|---|
+| human 2×150 | `default` | 0 | 0 | 0.843 | 3e-4 | 0.921 |
+| | `rescue` | 0 | 0 | 0.848 | 3e-4 | 0.926 |
+| | `mf0` | 0 | 0 | 0.862 | 1e-4 | 0.936 |
+| | `pan` | 0 | 0 | 0.930 | 3e-4 | 0.978 |
+| | `panrescue` | 0 | 0 | 0.933 | 1e-4 | 0.979 |
+| | `panmf0` | 0 | 0 | 0.950 | 1e-4 | 0.982 |
+| human 2×50 | `default` | 0 | 0 | 0.692 | 3e-4 | 0.813 |
+| | `rescue` | 0 | 0 | 0.786 | 3e-4 | 0.870 |
+| | `pan` | 0 | 1 | 0.904 | 3e-4 | 0.953 |
+| | `panrescue` | 0 | 1 | 0.916 | 3e-4 | 0.969 |
+| mouse 2×150 | `default` | 0 | 6 | 0.843 | 3e-4 | 0.921 |
+| | `rescue` | 0 | 6 | 0.848 | 3e-4 | 0.926 |
+| | `mf0` | 0 | 10 | 0.862 | 1e-4 | 0.936 |
+| | `pan` | 1 | 5 | 0.930 | 3e-4 | 0.978 |
+| | `panrescue` | 1 | 8 | 0.933 | 1e-4 | 0.979 |
+| | `panmf0` | 9 | 32 | 0.950 | 1e-4 | 0.982 |
+| mouse 2×50 | `default` | 0 | 5 | 0.692 | 3e-4 | 0.813 |
+| | `rescue` | 0 | 6 | 0.786 | 3e-4 | 0.870 |
+| | `pan` | 0 | 7 | 0.904 | 3e-4 | 0.953 |
+| | `panrescue` | 0 | 9 | 0.916 | 3e-4 | 0.969 |
+
+`contam_s2` is the same reads for both hosts, so the isolate and pool columns differ between
+hosts only where host k-mers take reads.
+
+**At 2×50, `mf0` and `panmf0` equal `default` and `pan` read for read.** A 2×50 pair has about
+12 minimizers, so 0.15 of them is under 2 hits, and the rule's "≥ 2 marker hits" already
+decides (`src/scan.rs`, `call`). They are left out of the table.
+
+**Against the success criterion (each arm against `default` of its cell):**
+- `pan`: passes on human 2×150 only.
+  - Human 2×50 fails by 1 real-blank call (1 vs 0).
+  - Mouse 2×150 fails by 1 simulated-blank call.
+  - Mouse 2×50 fails by 2 real-blank calls (7 vs 5).
+- `panrescue`: passes on human 2×150 only, failing the other cells the same way.
+- `rescue`: passes on human 2×150, human 2×50 and mouse 2×150. Mouse 2×50 fails by 1 real-blank call (6 vs 5).
+- `mf0`: passes on human 2×150. Mouse 2×150 fails (10 real-blank calls vs 6). No effect at 2×50.
+
+**`panmf0` against `pan`:** passes on human 2×150 (0.930 to 0.950, still 0 blank calls). Fails on
+mouse 2×150 (9 simulated-blank and 32 real-blank calls, against 1 and 5). No effect at 2×50.
+
+**Where the new blank calls come from:**
+- Every new call on the simulated blanks, and most new real-blank calls, is *R. pneumotropicus*. This is the only in-panel species whose extras are all drafts.
+- On the mouse simulated blank (`panmf0`), 9 pairs were called *R. pneumotropicus*.
+  - The per-read output keeps one mate, which gives traceable exact 27-mer matches for 4 of the 9.
+  - Every match falls on one 834-bp contig of the draft GCF_009910975.1 (`NZ_QXWN01000060.1`, GC 77 %).
+  - Local BLAST against the species' pangenome puts 4 of the 9 on that contig, at 89–97 % identity.
+- So the failures come from draft assemblies rather than from the pangenome idea. Re-running with Complete and Chromosome extras only would test that. It has not been run.
+
+**What the benchmark's other tools reached on the same reads** (`../results/<host>/L<len>`; one genome per species):
+
+| Cell | Median real recall | Macro F1 at 1e-2 |
+|---|---|---|
+| human or mouse 2×150 | 0.88–0.90 (BBSplit, Kraken2 c0, Kun-peng c0, FastQ Screen) | 0.90–0.94 |
+| human or mouse 2×50 | 0.82–0.90 | 0.90–0.94 |
+
+With `pan`, bycatch reaches 0.90–0.93 recall and F1 0.95–0.98 in every cell, including 2×50,
+where `default` was the weakest tool. The other tools ran with single genomes and would also gain.
+
+**Conclusion:**
+- The pangenome closes the recall gap at both read lengths and on both hosts.
+- It brings a few false calls from one species with draft-only assemblies.
+- Next step: restrict extras to Complete and Chromosome assemblies, then rerun.
+- `--min-frac 0` adds recall at 2×150 but costs false calls on mouse, and does nothing at 2×50. It should not become the default.
+
+## Second extension: Complete and Chromosome extras only (planned 2026-12-08, before its runs)
+
+Also post hoc, planned after the extension's results were known. It asks whether the
+pangenome's new blank calls go away when draft assemblies are left out.
+
+**Rule:** the extras of `extra_strains.tsv` (use = 1) whose level in `../strain_candidates.tsv`
+is Complete Genome or Chromosome. This drops the 18 *R. pneumotropicus* extras, all Contig or
+Scaffold, and no other species loses any: 466 extras for 36 species.
+
+**Arms:** `panc` (default scan) and `pancrescue` (`--rescue`), in all 4 cells. `--min-frac 0` is
+not tested again, as it does nothing at 2×50 and failed on mouse at 2×150.
+
+**Criterion:** as above, each arm against `default` of its cell. Expected if drafts caused the
+calls: the simulated-blank and real-blank excess over `default` goes away, while recall stays
+near `pan` (*R. pneumotropicus* has no real isolate run, so its strain pool is the only scored
+pool that can lose recall).
+
+## Second extension results (run 2026-12-08)
+
+From `results/summary_all.tsv`. Simulated-blank calls are of 5 M pairs; real-blank calls are of 6 M pairs (3 runs).
+
+| Cell | Arm | Simulated blank | Real blanks | Real isolates, median bacterial | Congener LoD | Macro F1 at 1e-2 |
+|---|---|---|---|---|---|---|
+| human 2×150 | `default` | 0 | 0 | 0.843 | 3e-4 | 0.921 |
+| | `pan` | 0 | 0 | 0.930 | 3e-4 | 0.978 |
+| | `panc` | 0 | 0 | 0.930 | 3e-4 | 0.977 |
+| | `pancrescue` | 0 | 0 | 0.933 | 1e-4 | 0.978 |
+| human 2×50 | `default` | 0 | 0 | 0.692 | 3e-4 | 0.813 |
+| | `pan` | 0 | 1 | 0.904 | 3e-4 | 0.953 |
+| | `panc` | 0 | 0 | 0.904 | 3e-4 | 0.950 |
+| | `pancrescue` | 0 | 0 | 0.916 | 3e-4 | 0.966 |
+| mouse 2×150 | `default` | 0 | 6 | 0.843 | 3e-4 | 0.921 |
+| | `pan` | 1 | 5 | 0.930 | 3e-4 | 0.978 |
+| | `panc` | 0 | 5 | 0.930 | 3e-4 | 0.977 |
+| | `pancrescue` | 0 | 7 | 0.933 | 3e-4 | 0.978 |
+| mouse 2×50 | `default` | 0 | 5 | 0.692 | 3e-4 | 0.813 |
+| | `pan` | 0 | 7 | 0.904 | 3e-4 | 0.953 |
+| | `panc` | 0 | 4 | 0.904 | 3e-4 | 0.950 |
+| | `pancrescue` | 0 | 5 | 0.916 | 3e-4 | 0.966 |
+
+**Against the criterion:**
+- `panc` passes in all 4 cells.
+- `pancrescue` passes in 3 cells. It fails on mouse 2×150 by 1 real-blank call (7 vs 6).
+
+**No *R. pneumotropicus* call is left on any blank.**
+- All the mouse real-blank calls of `panc` and `pancrescue` come from one run (PRJNA577183).
+- That run is the one where `default` also calls *C. vibrioides*, *E. coli* and others.
+- The extra calls of `pancrescue` there are *S. epidermidis* (3, against 0 for `default`).
+
+**The cost is the *R. pneumotropicus* strain pool.** With no extras, its own-species share falls back from the `pan` level:
+- 0.998 to 0.898 at 2×150 (mouse cell)
+- 0.981 to 0.737 at 2×50 (human cell)
+
+Every other recall measure is within 0.004 of `pan`.
+
+**Index:** `panc` is 2.49 GB (human) and 2.34 GB (mouse), the same as `pan` to within 2 MB.
+
+**Conclusion:**
+- A pangenome of Complete and Chromosome assemblies (95 ≤ ANI < 99.9) is the change worth documenting. It raises real-isolate recall from 0.84 to 0.93 at 2×150 and from 0.69 to 0.90 at 2×50, on both hosts, with no new blank calls.
+- Draft assemblies should be left out, or screened for host sequence, before they are indexed.
+- `--rescue` on top adds about 0.01 recall and 0.015 F1 at 2×50, at the cost of 1 extra real-blank call on mouse 2×150.
+- All of this is post hoc on the benchmark's isolate runs. Confirm on fresh runs before changing any default.
