@@ -1,0 +1,3 @@
+Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lambda_5-95_percentile	Median_cov	Mean_cov_geq1	Containment_ind	Naive_ANI	kmers_reassigned	Contig_name
+sets/L150/mix_mouse_r1_0.001_R1.fq.gz	genomes/index/mouse.fa	61.6156	99.8898	99.81	0.073	99.78-99.84	0.073	0.07-0.07	1	1.038	621034/9305940	91.64	0	NC_000067.7 Mus musculus strain C57BL/6J chromosome 1, GRCm39
+sets/L150/mix_mouse_r1_0.001_R1.fq.gz	genomes/index/rpickettii.fa	38.3844	0.1102	98.00	0.046	96.38-100.06	0.046	0.02-0.08	1	1.022	492/20611	88.65	0	NZ_CP066771.1 Ralstonia pickettii strain K-288 chromosome 1, complete sequence

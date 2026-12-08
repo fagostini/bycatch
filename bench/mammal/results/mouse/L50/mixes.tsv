@@ -1,0 +1,169 @@
+tool_setting	mix	replicate	level	species	detected	any	species_ok	own_estimate	frac_err
+bbsplit_m0.76	mix_mouse_r1_0	1	0	-	-	0	0		
+bycatch_default	mix_mouse_r1_0	1	0	-	-	0	0	0	
+bycatch_rescue	mix_mouse_r1_0	1	0	-	-	0	0	0	
+deacon_a1	mix_mouse_r1_0	1	0	-	-	0	0		
+deacon_a2	mix_mouse_r1_0	1	0	-	-	0	0		
+fqscreen_default	mix_mouse_r1_0	1	0	-	btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+fqscreen_sens	mix_mouse_r1_0	1	0	-	amuciniphila,btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+kraken2_c0.5	mix_mouse_r1_0	1	0	-	-	0	0	0	
+kraken2_c0	mix_mouse_r1_0	1	0	-	efaecalis	1	0	1e-05	
+kunpeng_c0.5	mix_mouse_r1_0	1	0	-	-	0	0	0	
+kunpeng_c0	mix_mouse_r1_0	1	0	-	efaecalis	1	0	2e-05	
+sourmash_th2000	mix_mouse_r1_0	1	0	-	-	0	0	0	
+sourmash_th50000	mix_mouse_r1_0	1	0	-	-	0	0	0	
+sylph_m95	mix_mouse_r1_0	1	0	-	-	0	0	0	
+bbsplit_m0.76	mix_mouse_r1_0.0001	1	0.0001	rpickettii	rpickettii	1	1		
+bycatch_default	mix_mouse_r1_0.0001	1	0.0001	rpickettii	Bacteria,axylosoxidans,cmetallidurans,rpickettii	1	1	6.4e-05	0.36
+bycatch_rescue	mix_mouse_r1_0.0001	1	0.0001	rpickettii	Bacteria,axylosoxidans,cmetallidurans,rpickettii	1	1	7.3e-05	0.27
+deacon_a1	mix_mouse_r1_0.0001	1	0.0001	rpickettii	contaminant	1	0		
+deacon_a2	mix_mouse_r1_0.0001	1	0.0001	rpickettii	contaminant	1	0		
+fqscreen_default	mix_mouse_r1_0.0001	1	0.0001	rpickettii	btheta,hinfluenzae,rpickettii,rpneumotropicus,spyogenes	1	1		
+fqscreen_sens	mix_mouse_r1_0.0001	1	0.0001	rpickettii	amuciniphila,btheta,hinfluenzae,rpickettii,rpneumotropicus,spyogenes	1	1		
+kraken2_c0.5	mix_mouse_r1_0.0001	1	0.0001	rpickettii	rpickettii	1	1	7e-05	0.3
+kraken2_c0	mix_mouse_r1_0.0001	1	0.0001	rpickettii	efaecalis,rpickettii	1	1	8e-05	0.2
+kunpeng_c0.5	mix_mouse_r1_0.0001	1	0.0001	rpickettii	rpickettii	1	1	7e-05	0.3
+kunpeng_c0	mix_mouse_r1_0.0001	1	0.0001	rpickettii	efaecalis,rpickettii	1	1	9e-05	0.1
+sourmash_th2000	mix_mouse_r1_0.0001	1	0.0001	rpickettii	rpickettii	1	1	0.000100495	0.00494938
+sourmash_th50000	mix_mouse_r1_0.0001	1	0.0001	rpickettii	-	0	0	0	1
+sylph_m95	mix_mouse_r1_0.0001	1	0.0001	rpickettii	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r1_0.001	1	0.001	rpickettii	cmetallidurans,rpickettii	1	1		
+bycatch_default	mix_mouse_r1_0.001	1	0.001	rpickettii	Bacteria,axylosoxidans,cmetallidurans,rpickettii	1	1	0.000651	0.349
+bycatch_rescue	mix_mouse_r1_0.001	1	0.001	rpickettii	Bacteria,axylosoxidans,cmetallidurans,rpickettii	1	1	0.000753	0.247
+deacon_a1	mix_mouse_r1_0.001	1	0.001	rpickettii	contaminant	1	0		
+deacon_a2	mix_mouse_r1_0.001	1	0.001	rpickettii	contaminant	1	0		
+fqscreen_default	mix_mouse_r1_0.001	1	0.001	rpickettii	btheta,hinfluenzae,rpickettii,rpneumotropicus,spyogenes	1	1		
+fqscreen_sens	mix_mouse_r1_0.001	1	0.001	rpickettii	amuciniphila,btheta,hinfluenzae,rpickettii,rpneumotropicus,spyogenes	1	1		
+kraken2_c0.5	mix_mouse_r1_0.001	1	0.001	rpickettii	rpickettii	1	1	0.00074	0.26
+kraken2_c0	mix_mouse_r1_0.001	1	0.001	rpickettii	efaecalis,rpickettii	1	1	0.00083	0.17
+kunpeng_c0.5	mix_mouse_r1_0.001	1	0.001	rpickettii	rpickettii	1	1	0.00073	0.27
+kunpeng_c0	mix_mouse_r1_0.001	1	0.001	rpickettii	cmetallidurans,efaecalis,rpickettii	1	1	0.00087	0.13
+sourmash_th2000	mix_mouse_r1_0.001	1	0.001	rpickettii	rpickettii	1	1	0.000703094	0.296906
+sourmash_th50000	mix_mouse_r1_0.001	1	0.001	rpickettii	-	0	0	0	1
+sylph_m95	mix_mouse_r1_0.001	1	0.001	rpickettii	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r1_1e-05	1	1e-05	rpickettii	rpickettii	1	1		
+bycatch_default	mix_mouse_r1_1e-05	1	1e-05	rpickettii	Bacteria,rpickettii	1	1	6e-06	0.4
+bycatch_rescue	mix_mouse_r1_1e-05	1	1e-05	rpickettii	Bacteria,rpickettii	1	1	7e-06	0.3
+deacon_a1	mix_mouse_r1_1e-05	1	1e-05	rpickettii	contaminant	1	0		
+deacon_a2	mix_mouse_r1_1e-05	1	1e-05	rpickettii	contaminant	1	0		
+fqscreen_default	mix_mouse_r1_1e-05	1	1e-05	rpickettii	btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+fqscreen_sens	mix_mouse_r1_1e-05	1	1e-05	rpickettii	amuciniphila,btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+kraken2_c0.5	mix_mouse_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+kraken2_c0	mix_mouse_r1_1e-05	1	1e-05	rpickettii	efaecalis	1	0	1e-05	0
+kunpeng_c0.5	mix_mouse_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+kunpeng_c0	mix_mouse_r1_1e-05	1	1e-05	rpickettii	efaecalis	1	0	2e-05	1
+sourmash_th2000	mix_mouse_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+sourmash_th50000	mix_mouse_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+sylph_m95	mix_mouse_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r2_0	2	0	-	-	0	0		
+bycatch_default	mix_mouse_r2_0	2	0	-	-	0	0	0	
+bycatch_rescue	mix_mouse_r2_0	2	0	-	-	0	0	0	
+deacon_a1	mix_mouse_r2_0	2	0	-	-	0	0		
+deacon_a2	mix_mouse_r2_0	2	0	-	-	0	0		
+fqscreen_default	mix_mouse_r2_0	2	0	-	btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+fqscreen_sens	mix_mouse_r2_0	2	0	-	amuciniphila,btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+kraken2_c0.5	mix_mouse_r2_0	2	0	-	-	0	0	0	
+kraken2_c0	mix_mouse_r2_0	2	0	-	-	0	0	0	
+kunpeng_c0.5	mix_mouse_r2_0	2	0	-	-	0	0	0	
+kunpeng_c0	mix_mouse_r2_0	2	0	-	efaecalis	1	0	1e-05	
+sourmash_th2000	mix_mouse_r2_0	2	0	-	-	0	0	0	
+sourmash_th50000	mix_mouse_r2_0	2	0	-	-	0	0	0	
+sylph_m95	mix_mouse_r2_0	2	0	-	-	0	0	0	
+bbsplit_m0.76	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes	1	1		
+bycatch_default	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	9.5e-05	0.05
+bycatch_rescue	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	9.7e-05	0.03
+deacon_a1	mix_mouse_r2_0.0001	2	0.0001	cacnes	contaminant	1	0		
+deacon_a2	mix_mouse_r2_0.0001	2	0.0001	cacnes	contaminant	1	0		
+fqscreen_default	mix_mouse_r2_0.0001	2	0.0001	cacnes	btheta,cacnes,hinfluenzae,rpneumotropicus,spyogenes	1	1		
+fqscreen_sens	mix_mouse_r2_0.0001	2	0.0001	cacnes	amuciniphila,btheta,cacnes,hinfluenzae,rpneumotropicus,spyogenes	1	1		
+kraken2_c0.5	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	0.0001	0
+kraken2_c0	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	0.0001	0
+kunpeng_c0.5	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	0.00011	0.1
+kunpeng_c0	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes,efaecalis	1	1	0.00011	0.1
+sourmash_th2000	mix_mouse_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	7.55078e-05	0.244922
+sourmash_th50000	mix_mouse_r2_0.0001	2	0.0001	cacnes	-	0	0	0	1
+sylph_m95	mix_mouse_r2_0.0001	2	0.0001	cacnes	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r2_0.001	2	0.001	cacnes	cacnes	1	1		
+bycatch_default	mix_mouse_r2_0.001	2	0.001	cacnes	Bacteria,cacnes	1	1	0.000924	0.076
+bycatch_rescue	mix_mouse_r2_0.001	2	0.001	cacnes	Bacteria,cacnes,mluteus	1	1	0.000962	0.038
+deacon_a1	mix_mouse_r2_0.001	2	0.001	cacnes	contaminant	1	0		
+deacon_a2	mix_mouse_r2_0.001	2	0.001	cacnes	contaminant	1	0		
+fqscreen_default	mix_mouse_r2_0.001	2	0.001	cacnes	btheta,cacnes,hinfluenzae,rpneumotropicus,spyogenes	1	1		
+fqscreen_sens	mix_mouse_r2_0.001	2	0.001	cacnes	amuciniphila,btheta,cacnes,hinfluenzae,rpneumotropicus,spyogenes	1	1		
+kraken2_c0.5	mix_mouse_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.001	0
+kraken2_c0	mix_mouse_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.001	0
+kunpeng_c0.5	mix_mouse_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.00103	0.03
+kunpeng_c0	mix_mouse_r2_0.001	2	0.001	cacnes	cacnes,efaecalis	1	1	0.00101	0.01
+sourmash_th2000	mix_mouse_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.000880969	0.119031
+sourmash_th50000	mix_mouse_r2_0.001	2	0.001	cacnes	-	0	0	0	1
+sylph_m95	mix_mouse_r2_0.001	2	0.001	cacnes	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r2_1e-05	2	1e-05	cacnes	cacnes	1	1		
+bycatch_default	mix_mouse_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+bycatch_rescue	mix_mouse_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+deacon_a1	mix_mouse_r2_1e-05	2	1e-05	cacnes	contaminant	1	0		
+deacon_a2	mix_mouse_r2_1e-05	2	1e-05	cacnes	contaminant	1	0		
+fqscreen_default	mix_mouse_r2_1e-05	2	1e-05	cacnes	btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+fqscreen_sens	mix_mouse_r2_1e-05	2	1e-05	cacnes	amuciniphila,btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+kraken2_c0.5	mix_mouse_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+kraken2_c0	mix_mouse_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+kunpeng_c0.5	mix_mouse_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+kunpeng_c0	mix_mouse_r2_1e-05	2	1e-05	cacnes	cacnes,efaecalis	1	1	2e-05	1
+sourmash_th2000	mix_mouse_r2_1e-05	2	1e-05	cacnes	-	0	0	0	1
+sourmash_th50000	mix_mouse_r2_1e-05	2	1e-05	cacnes	-	0	0	0	1
+sylph_m95	mix_mouse_r2_1e-05	2	1e-05	cacnes	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r3_0	3	0	-	-	0	0		
+bycatch_default	mix_mouse_r3_0	3	0	-	-	0	0	0	
+bycatch_rescue	mix_mouse_r3_0	3	0	-	-	0	0	0	
+deacon_a1	mix_mouse_r3_0	3	0	-	-	0	0		
+deacon_a2	mix_mouse_r3_0	3	0	-	-	0	0		
+fqscreen_default	mix_mouse_r3_0	3	0	-	btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+fqscreen_sens	mix_mouse_r3_0	3	0	-	amuciniphila,btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+kraken2_c0.5	mix_mouse_r3_0	3	0	-	-	0	0	0	
+kraken2_c0	mix_mouse_r3_0	3	0	-	efaecalis	1	0	2e-05	
+kunpeng_c0.5	mix_mouse_r3_0	3	0	-	-	0	0	0	
+kunpeng_c0	mix_mouse_r3_0	3	0	-	efaecalis	1	0	2e-05	
+sourmash_th2000	mix_mouse_r3_0	3	0	-	-	0	0	0	
+sourmash_th50000	mix_mouse_r3_0	3	0	-	-	0	0	0	
+sylph_m95	mix_mouse_r3_0	3	0	-	-	0	0	0	
+bbsplit_m0.76	mix_mouse_r3_0.0001	3	0.0001	lmurinus	lmurinus	1	1		
+bycatch_default	mix_mouse_r3_0.0001	3	0.0001	lmurinus	lmurinus	1	1	8e-06	0.92
+bycatch_rescue	mix_mouse_r3_0.0001	3	0.0001	lmurinus	lmurinus	1	1	1.1e-05	0.89
+deacon_a1	mix_mouse_r3_0.0001	3	0.0001	lmurinus	contaminant	1	0		
+deacon_a2	mix_mouse_r3_0.0001	3	0.0001	lmurinus	contaminant	1	0		
+fqscreen_default	mix_mouse_r3_0.0001	3	0.0001	lmurinus	btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+fqscreen_sens	mix_mouse_r3_0.0001	3	0.0001	lmurinus	amuciniphila,btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+kraken2_c0.5	mix_mouse_r3_0.0001	3	0.0001	lmurinus	-	0	0	0	1
+kraken2_c0	mix_mouse_r3_0.0001	3	0.0001	lmurinus	efaecalis,lmurinus	1	1	5e-05	0.5
+kunpeng_c0.5	mix_mouse_r3_0.0001	3	0.0001	lmurinus	-	0	0	0	1
+kunpeng_c0	mix_mouse_r3_0.0001	3	0.0001	lmurinus	efaecalis,lmurinus	1	1	6e-05	0.4
+sourmash_th2000	mix_mouse_r3_0.0001	3	0.0001	lmurinus	-	0	0	0	1
+sourmash_th50000	mix_mouse_r3_0.0001	3	0.0001	lmurinus	-	0	0	0	1
+sylph_m95	mix_mouse_r3_0.0001	3	0.0001	lmurinus	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r3_0.001	3	0.001	lmurinus	lmurinus	1	1		
+bycatch_default	mix_mouse_r3_0.001	3	0.001	lmurinus	Bacteria,lmurinus	1	1	0.00015	0.85
+bycatch_rescue	mix_mouse_r3_0.001	3	0.001	lmurinus	Bacteria,lmurinus	1	1	0.000231	0.769
+deacon_a1	mix_mouse_r3_0.001	3	0.001	lmurinus	contaminant	1	0		
+deacon_a2	mix_mouse_r3_0.001	3	0.001	lmurinus	contaminant	1	0		
+fqscreen_default	mix_mouse_r3_0.001	3	0.001	lmurinus	amuciniphila,btheta,hinfluenzae,lmurinus,rpneumotropicus,spyogenes	1	1		
+fqscreen_sens	mix_mouse_r3_0.001	3	0.001	lmurinus	amuciniphila,btheta,hinfluenzae,lmurinus,rpneumotropicus,spyogenes	1	1		
+kraken2_c0.5	mix_mouse_r3_0.001	3	0.001	lmurinus	lmurinus	1	1	0.00016	0.84
+kraken2_c0	mix_mouse_r3_0.001	3	0.001	lmurinus	efaecalis,lmurinus	1	1	0.00037	0.63
+kunpeng_c0.5	mix_mouse_r3_0.001	3	0.001	lmurinus	lmurinus	1	1	0.00015	0.85
+kunpeng_c0	mix_mouse_r3_0.001	3	0.001	lmurinus	efaecalis,lmurinus	1	1	0.00047	0.53
+sourmash_th2000	mix_mouse_r3_0.001	3	0.001	lmurinus	lmurinus	1	1	0.000152026	0.847974
+sourmash_th50000	mix_mouse_r3_0.001	3	0.001	lmurinus	-	0	0	0	1
+sylph_m95	mix_mouse_r3_0.001	3	0.001	lmurinus	-	0	0	0	1
+bbsplit_m0.76	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0		
+bycatch_default	mix_mouse_r3_1e-05	3	1e-05	lmurinus	Bacteria	1	0	1e-06	0.9
+bycatch_rescue	mix_mouse_r3_1e-05	3	1e-05	lmurinus	Bacteria,lmurinus	1	1	2e-06	0.8
+deacon_a1	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0		
+deacon_a2	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0		
+fqscreen_default	mix_mouse_r3_1e-05	3	1e-05	lmurinus	btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+fqscreen_sens	mix_mouse_r3_1e-05	3	1e-05	lmurinus	amuciniphila,btheta,hinfluenzae,rpneumotropicus,spyogenes	1	0		
+kraken2_c0.5	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0	0	1
+kraken2_c0	mix_mouse_r3_1e-05	3	1e-05	lmurinus	efaecalis	1	0	2e-05	1
+kunpeng_c0.5	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0	0	1
+kunpeng_c0	mix_mouse_r3_1e-05	3	1e-05	lmurinus	efaecalis	1	0	2e-05	1
+sourmash_th2000	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0	0	1
+sourmash_th50000	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0	0	1
+sylph_m95	mix_mouse_r3_1e-05	3	1e-05	lmurinus	-	0	0	0	1

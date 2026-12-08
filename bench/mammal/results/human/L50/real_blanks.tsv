@@ -1,0 +1,37 @@
+tool_setting	blank	pairs	bacterial_calls	per_million	ci95_low	ci95_high	sample_tool_detected	sample_tool_fraction
+bbsplit_m0.76	HG002	2000000	1	0.5	0.08826	2.83253		
+bycatch_default	HG002	2000000	0	0	0	1.9208		
+bycatch_rescue	HG002	2000000	0	0	0	1.9208		
+deacon_a1	HG002	2000000	1771	885.5	845.224	927.693		
+deacon_a2	HG002	2000000	1686	843	803.725	884.193		
+fqscreen_default	HG002	2000000	1	0.5	0.08826	2.83253		
+fqscreen_sens	HG002	2000000	2	1	0.27423	3.64656		
+kraken2_c0	HG002	2000000	1	0.5	0.08826	2.83253		
+kunpeng_c0	HG002	2000000	3	1.5	0.510126	4.41066		
+sourmash_th2000	HG002						-	0
+sourmash_th50000	HG002						-	0
+sylph_m95	HG002						-	0
+bbsplit_m0.76	HG005	2000000	8	4	2.02688	7.8939		
+bycatch_default	HG005	2000000	0	0	0	1.9208		
+bycatch_rescue	HG005	2000000	0	0	0	1.9208		
+deacon_a1	HG005	2000000	3359	1679.5	1623.7	1737.22		
+deacon_a2	HG005	2000000	3223	1611.5	1556.86	1668.06		
+fqscreen_default	HG005	2000000	0	0	0	1.9208		
+fqscreen_sens	HG005	2000000	1	0.5	0.08826	2.83253		
+kraken2_c0	HG005	2000000	1	0.5	0.08826	2.83253		
+kunpeng_c0	HG005	2000000	4	2	0.777749	5.14304		
+sourmash_th2000	HG005						-	0
+sourmash_th50000	HG005						-	0
+sylph_m95	HG005						-	0
+bbsplit_m0.76	HG001	2000000	1	0.5	0.08826	2.83253		
+bycatch_default	HG001	2000000	0	0	0	1.9208		
+bycatch_rescue	HG001	2000000	0	0	0	1.9208		
+deacon_a1	HG001	2000000	5085	2542.5	2473.65	2613.26		
+deacon_a2	HG001	2000000	4845	2422.5	2355.32	2491.59		
+fqscreen_default	HG001	2000000	2	1	0.27423	3.64656		
+fqscreen_sens	HG001	2000000	1	0.5	0.08826	2.83253		
+kraken2_c0	HG001	2000000	0	0	0	1.9208		
+kunpeng_c0	HG001	2000000	6	3	1.37491	6.54588		
+sourmash_th2000	HG001						-	0
+sourmash_th50000	HG001						-	0
+sylph_m95	HG001						-	0

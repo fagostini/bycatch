@@ -1,0 +1,7 @@
+tool	pairs	bacterial_calls	per_million	checked	blast_bacterium	adjusted_per_million
+bycatch_default	6000000	0	0	0	0	0
+kraken2_c0	6000000	17	2.833	17	1	0.1667
+kunpeng_c0	5968700	40	6.702	40	0	0
+deacon_a2	5957014	10264	1723	50	0	0
+bbsplit_m0.76	6000000	0	0	0	0	0
+fqscreen_default	6000000	15	2.5	15	0	0

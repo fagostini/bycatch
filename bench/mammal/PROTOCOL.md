@@ -274,6 +274,12 @@ Seed-1 pools only, and the pick is committed before any seed-2 run.
 - **Post hoc, mostly-unassigned pools.** Some real isolate pools are mostly unassigned by every tool (human: *M. hyorhinis*, about 91 %; *H. seropedicae* and *M. osloensis*, above 50 %). This casts doubt on their provenance labels. So 10 pairs from each pool where more than half the pairs are unassigned by every tool went to BLAST too (`posthoc_unassigned`). This category is trimmed first when a host reaches its cap of 300 pairs. Added after the human scores were seen, and reported apart from the pre-registered categories.
 - Batches are 100 reads per request. One request took about 3.5 h in NCBI's queue.
 
+**Stage 7b notes, consistency check (2026-12-08):** `results/<host>/L<len>/consistency.tsv`. Every miss falls on mixes at level 0 to 1e-4, where the calls on real blank 1 dominate the count:
+- **Human, 2×150:** Kraken2 `c0` and FastQ Screen `sens` each miss on 3 of 12 mixes: r1 at levels 0, 1e-5 and 1e-4, all above the interval.
+- **Mouse, 2×150:** Kraken2 `c0` misses 4 of 12 and Kun-peng `c0` 3 of 12, all on r2 and below the interval. BBSplit, bycatch `mf0` and deacon each miss once, on r1 at level 0: 1 call where the interval is 0 to 0.
+- **2×50:** no misses.
+- Each replicate uses a different slice of real blank 1. The misses show that a tool's calls on a real blank vary between slices more than binomial sampling predicts, since contamination in a real run is not spread evenly. Arm (a) samples pairs independently from the pooled count table, so it understates that variation. Per protocol, the arm (a) results of these tool settings are flagged (`README.md`).
+
 **Blinding.** `score_mammal.py` writes nothing to `results/` until every tool and setting of that host has a `.done` marker. Tuning reads only seed-1 count tables.
 
 ## BLAST check (real pools only)

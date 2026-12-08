@@ -1,0 +1,2 @@
+Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lambda_5-95_percentile	Median_cov	Mean_cov_geq1	Containment_ind	Naive_ANI	kmers_reassigned	Contig_name
+sets/L150/mouse__blank_PRJNA577183_R1.fq.gz	genomes/index/mouse.fa	100.0000	100.0000	99.90	0.140	99.88-99.91	0.140	0.14-0.14	1	1.073	1178876/9305940	93.55	0	NC_000067.7 Mus musculus strain C57BL/6J chromosome 1, GRCm39

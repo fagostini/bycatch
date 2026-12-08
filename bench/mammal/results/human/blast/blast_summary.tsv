@@ -1,0 +1,8 @@
+category	tool	checked	host	bacterium	other	no_hit_host	no_hit
+blank_calls	deacon_a2	50	0	0	48	0	2
+blank_calls	fqscreen_default	15	2	0	4	0	9
+blank_calls	kraken2_c0	17	0	1	0	4	12
+blank_calls	kunpeng_c0	40	0	0	1	11	28
+disputed_blank	all	50	0	0	50	0	0
+disputed_isolate	all	50	1	36	8	0	5
+posthoc_unassigned	all	30	0	11	4	0	15

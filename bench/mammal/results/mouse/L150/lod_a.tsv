@@ -1,0 +1,1081 @@
+tool_setting	pool	T	lod_any	lod_species	frac_err_1e-05	frac_err_3e-05	frac_err_0.0001	frac_err_0.0003	frac_err_0.001	frac_err_0.01
+bbsplit_m0.76	abaumannii__real	3	1e-05	1e-05	0.1	0.166667	0.16	0.166667	0.166	0.1671
+bbsplit_m0.76	abaumannii__strain	3	1e-05	1e-05	0.15	0.133333	0.15	0.146667	0.1505	0.15145
+bbsplit_m0.76	alaidlawii__strain	3	1e-05	1e-05	0.2	0.2	0.23	0.226667	0.2235	0.2248
+bbsplit_m0.76	amuciniphila__real	3	1e-05	1e-05	0	0.0333333	0.05	0.0533333	0.0515	0.05165
+bbsplit_m0.76	amuciniphila__strain	3	1e-05	1e-05	0	0.0666667	0.07	0.0766667	0.074	0.0746
+bbsplit_m0.76	apittii__congener	3	1e-05		0.2	0.2	0.23	0.226667	0.224	0.22485
+bbsplit_m0.76	axylosoxidans__real	3	1e-05	1e-05	0.2	0.2	0.19	0.185	0.189	0.1878
+bbsplit_m0.76	axylosoxidans__strain	3	1e-05	1e-05	0.1	0.1	0.09	0.1	0.097	0.09585
+bbsplit_m0.76	bcenocepacia__congener	3	1e-05		0.2	0.2	0.19	0.186667	0.191	0.18915
+bbsplit_m0.76	bcepacia__real	3	1e-05	1e-05	0.1	0.1	0.11	0.108333	0.1135	0.1115
+bbsplit_m0.76	bcepacia__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.116667	0.1175	0.11535
+bbsplit_m0.76	bdiazoefficiens__real	3	1e-05	1e-05	0	0	0	0	0.001	0.0015
+bbsplit_m0.76	bdiazoefficiens__strain	3	1e-05	1e-05	0	0.0666667	0.07	0.07	0.0685	0.0693
+bbsplit_m0.76	bdiminuta__real	3	1e-05	1e-05	0	0.0333333	0.04	0.0466667	0.046	0.0454
+bbsplit_m0.76	bdiminuta__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.11	0.109	0.10745
+bbsplit_m0.76	belkanii__congener	3	3e-05		0.6	0.6	0.61	0.6	0.605	0.60645
+bbsplit_m0.76	bfragilis__congener	3	0.0001		0.9	0.9	0.9	0.896667	0.896	0.8991
+bbsplit_m0.76	bsubtilis__real	3	1e-05	1e-05	0	0	0	0.00333333	0.003	0.0033
+bbsplit_m0.76	bsubtilis__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.106667	0.1035	0.1053
+bbsplit_m0.76	btheta__real	3	1e-05	1e-05	0	0	0	0	0.001	0.0012
+bbsplit_m0.76	btheta__strain	3	1e-05	1e-05	0.2	0.233333	0.24	0.246667	0.244	0.2438
+bbsplit_m0.76	bvelezensis__congener	3	3e-05		0.8	0.733333	0.75	0.74	0.737	0.7392
+bbsplit_m0.76	cacnes__real	3	1e-05	1e-05	0	0	0.01	0.0133333	0.013	0.0133
+bbsplit_m0.76	cacnes__strain	3	1e-05	1e-05	0	0	0.02	0.0166667	0.017	0.0171
+bbsplit_m0.76	camycolatum__real	3	1e-05	1e-05	0.1	0.1	0.09	0.0933333	0.0915	0.09205
+bbsplit_m0.76	camycolatum__strain	3	1e-05	1e-05	0.2	0.166667	0.16	0.16	0.163	0.16135
+bbsplit_m0.76	cbovis__real	3	1e-05	1e-05	0	0.0333333	0.05	0.0466667	0.0475	0.0462
+bbsplit_m0.76	cgranulosum__congener	3	0.0001		0.9	0.866667	0.88	0.883333	0.882	0.88185
+bbsplit_m0.76	cindologenes__genus	3	0.01		1	1	1	0.996667	0.996	0.9958
+bbsplit_m0.76	cmetallidurans__real	3	1e-05	1e-05	0.1	0.133333	0.13	0.123333	0.1265	0.12605
+bbsplit_m0.76	cmetallidurans__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.106667	0.106	0.1055
+bbsplit_m0.76	cperfringens__real	3	1e-05	1e-05	0.1	0.1	0.1	0.101667	0.1	0.10175
+bbsplit_m0.76	cperfringens__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.1	0.095	0.09625
+bbsplit_m0.76	cstriatum__congener	3	0.0001		0.9	0.933333	0.94	0.936667	0.936	0.93605
+bbsplit_m0.76	ctestosteroni__genus	3	3e-05		0.6	0.633333	0.62	0.626667	0.625	0.6269
+bbsplit_m0.76	cvibrioides__strain	3	1e-05	1e-05	0	0.0666667	0.065	0.0733333	0.0735	0.07355
+bbsplit_m0.76	dacidovorans__real	3	1e-05	1e-05	0.1	0.1	0.13	0.125	0.122	0.1213
+bbsplit_m0.76	dacidovorans__strain	3	1e-05	1e-05	0.1	0.1	0.09	0.09	0.093	0.092
+bbsplit_m0.76	dtsuruhatensis__congener	3	1e-05		0.1	0.166667	0.17	0.163333	0.165	0.16365
+bbsplit_m0.76	ecloacae__genus	3	3e-05		0.6	0.6	0.59	0.601667	0.596	0.59765
+bbsplit_m0.76	ecoli__real	3	1e-05	1e-05	0.2	0.233333	0.22	0.22	0.222	0.2231
+bbsplit_m0.76	ecoli__strain	3	1e-05	1e-05	0.2	0.233333	0.23	0.233333	0.233	0.2341
+bbsplit_m0.76	efaecalis__strain	3	1e-05	1e-05	0.1	0.133333	0.14	0.133333	0.136	0.1355
+bbsplit_m0.76	efaecium__congener	3	0.0001		0.9	0.9	0.91	0.911667	0.912	0.91175
+bbsplit_m0.76	efergusonii__congener	3	1e-05		0.3	0.366667	0.35	0.35	0.354	0.3534
+bbsplit_m0.76	hinfluenzae__real	3	1e-05	1e-05	0.2	0.166667	0.17	0.176667	0.177	0.1754
+bbsplit_m0.76	hinfluenzae__strain	3	1e-05	1e-05	0	0.0333333	0.05	0.05	0.05	0.0497
+bbsplit_m0.76	hparainfluenzae__congener	3	3e-05		0.7	0.633333	0.67	0.66	0.656	0.65575
+bbsplit_m0.76	hseropedicae__real	3	3e-05	3e-05	0.7	0.666667	0.665	0.665	0.665	0.66615
+bbsplit_m0.76	hseropedicae__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.09	0.091	0.0915
+bbsplit_m0.76	htyphlonius__congener	3	3e-05		0.7	0.7	0.69	0.69	0.6935	0.6931
+bbsplit_m0.76	kpneumoniae__real	3	1e-05	1e-05	0.1	0.133333	0.12	0.12	0.1185	0.1203
+bbsplit_m0.76	kpneumoniae__strain	3	1e-05	1e-05	0.1	0.0333333	0.06	0.0533333	0.056	0.05615
+bbsplit_m0.76	krhizophila__genus	3	0.0001		0.9	0.866667	0.87	0.878333	0.8735	0.87585
+bbsplit_m0.76	kvariicola__congener	3	1e-05		0.1	0.133333	0.14	0.14	0.141	0.1395
+bbsplit_m0.76	lfermentum__congener	3	0.0003		1	0.966667	0.94	0.946667	0.943	0.9426
+bbsplit_m0.76	ljohnsonii__real	3	1e-05	1e-05	0	0.0166667	0.03	0.03	0.028	0.0288
+bbsplit_m0.76	ljohnsonii__strain	3	1e-05	1e-05	0.2	0.15	0.14	0.15	0.15	0.14915
+bbsplit_m0.76	llactis__genus	3	0.0003		1	0.966667	0.97	0.963333	0.966	0.9649
+bbsplit_m0.76	lmurinus__real	3	1e-05	1e-05	0.3	0.333333	0.33	0.323333	0.3215	0.32605
+bbsplit_m0.76	lmurinus__strain	3	1e-05	1e-05	0.1	0.0666667	0.08	0.08	0.082	0.0814
+bbsplit_m0.76	lreuteri__real	3	1e-05	1e-05	0.3	0.3	0.3	0.295	0.295	0.29815
+bbsplit_m0.76	lreuteri__strain	3	1e-05	1e-05	0.1	0.133333	0.15	0.15	0.1535	0.1535
+bbsplit_m0.76	marginini__strain	3	1e-05	1e-05	0	0.0333333	0.05	0.0533333	0.056	0.05485
+bbsplit_m0.76	mextorquens__real	3	1e-05	1e-05	0.3	0.333333	0.35	0.35	0.352	0.3487
+bbsplit_m0.76	mextorquens__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.123333	0.123	0.12035
+bbsplit_m0.76	mfermentans__strain	3	1e-05	1e-05	0	0.0333333	0.04	0.0433333	0.0405	0.0405
+bbsplit_m0.76	mhominis__strain	3	1e-05	1e-05	0	0.0666667	0.07	0.0666667	0.072	0.07135
+bbsplit_m0.76	mhyorhinis__real	3	0.0001	0.0001	0.9	0.9	0.91	0.91	0.9095	0.91085
+bbsplit_m0.76	mhyorhinis__strain	3	1e-05	1e-05	0	0	0.01	0.00666667	0.008	0.00895
+bbsplit_m0.76	mintestinale__real	3	1e-05	1e-05	0	0	0	0	0	0
+bbsplit_m0.76	mluteus__real	3	1e-05	1e-05	0.1	0.166667	0.15	0.15	0.151	0.15225
+bbsplit_m0.76	mluteus__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.11	0.116	0.11435
+bbsplit_m0.76	mosloensis__real	3	0.0001	0.0001	0.8	0.833333	0.82	0.82	0.821	0.82075
+bbsplit_m0.76	mosloensis__strain	3	1e-05	1e-05	0.15	0.166667	0.17	0.166667	0.1665	0.1653
+bbsplit_m0.76	mpneumoniae__genus	3	0.01		1	1	1	0.996667	0.997	0.9966
+bbsplit_m0.76	msalivarium__congener	3	0.0001		0.9	0.866667	0.84	0.85	0.8485	0.8484
+bbsplit_m0.76	mtuberculosis__real	3	1e-05	1e-05	0.3	0.3	0.295	0.298333	0.299	0.29745
+bbsplit_m0.76	mtuberculosis__strain	3	1e-05	1e-05	0	0	0.01	0.00666667	0.007	0.00715
+bbsplit_m0.76	nmeningitidis__genus	3	0.0003		1	0.966667	0.97	0.963333	0.965	0.96415
+bbsplit_m0.76	paeruginosa__real	3	1e-05	1e-05	0.1	0.0666667	0.08	0.0833333	0.0835	0.0832
+bbsplit_m0.76	paeruginosa__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.0733333	0.0725	0.0739
+bbsplit_m0.76	pmirabilis__genus	3	0.0003		1	0.966667	0.965	0.966667	0.966	0.96585
+bbsplit_m0.76	ppolymyxa__genus	3	0.001		1	1	0.99	0.986667	0.985	0.9855
+bbsplit_m0.76	pputida__congener	3	3e-05		0.7	0.733333	0.76	0.746667	0.746	0.7472
+bbsplit_m0.76	rerythropolis__genus	3	0.0003		1	0.966667	0.97	0.966667	0.97	0.9695
+bbsplit_m0.76	rinsidiosa__congener	3	1e-05		0.4	0.4	0.395	0.393333	0.387	0.3892
+bbsplit_m0.76	rpickettii__real	3	1e-05	1e-05	0.1	0.133333	0.12	0.123333	0.124	0.1235
+bbsplit_m0.76	rpickettii__strain	3	1e-05	1e-05	0.2	0.2	0.19	0.19	0.193	0.1934
+bbsplit_m0.76	rpneumotropicus__strain	3	1e-05	1e-05	0.05	0.0666667	0.08	0.0833333	0.081	0.0814
+bbsplit_m0.76	saureus__real	3	1e-05	1e-05	0	0.0333333	0.05	0.0466667	0.049	0.04955
+bbsplit_m0.76	saureus__strain	3	1e-05	1e-05	0	0.0666667	0.06	0.0566667	0.058	0.0579
+bbsplit_m0.76	scopri__genus	3	0.001		1	1	0.99	0.986667	0.9875	0.9876
+bbsplit_m0.76	senterica__genus	3	3e-05		0.6	0.6	0.575	0.58	0.5805	0.58125
+bbsplit_m0.76	sepidermidis__real	3	1e-05	1e-05	0.2	0.233333	0.23	0.236667	0.2365	0.2367
+bbsplit_m0.76	sepidermidis__strain	3	1e-05	1e-05	0	0.0666667	0.06	0.06	0.0635	0.06215
+bbsplit_m0.76	shominis__congener	3	3e-05		0.7	0.7	0.7	0.698333	0.699	0.6981
+bbsplit_m0.76	smaltophilia__real	3	1e-05	1e-05	0.2	0.2	0.19	0.181667	0.185	0.18445
+bbsplit_m0.76	smaltophilia__strain	3	1e-05	1e-05	0.1	0.133333	0.12	0.123333	0.124	0.12235
+bbsplit_m0.76	smarcescens__genus	3	3e-05		0.8	0.766667	0.77	0.773333	0.773	0.7707
+bbsplit_m0.76	smitis__real	3	1e-05	1e-05	0.2	0.233333	0.21	0.215	0.213	0.2134
+bbsplit_m0.76	soralis__congener	3	1e-05		0.3	0.333333	0.345	0.343333	0.344	0.3431
+bbsplit_m0.76	spaucimobilis__real	3	1e-05	1e-05	0.2	0.166667	0.17	0.163333	0.1645	0.16375
+bbsplit_m0.76	spaucimobilis__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.07	0.071	0.0704
+bbsplit_m0.76	spyogenes__real	3	1e-05	1e-05	0.1	0.0666667	0.08	0.08	0.081	0.07755
+bbsplit_m0.76	spyogenes__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.123333	0.121	0.12115
+bbsplit_m0.76	uurealyticum__genus	3	0.001		1	1	0.99	0.99	0.988	0.98805
+bbsplit_m0.76	vparadoxus__genus	3	3e-05		0.8	0.75	0.75	0.76	0.762	0.7612
+bycatch_default	abaumannii__real	3	1e-05	1e-05	0.2	0.2	0.19	0.205	0.201	0.202
+bycatch_default	abaumannii__strain	3	1e-05	1e-05	0.2	0.2	0.18	0.185	0.181	0.18085
+bycatch_default	alaidlawii__strain	3	1e-05	1e-05	0.3	0.266667	0.25	0.26	0.261	0.2596
+bycatch_default	amuciniphila__real	3	1e-05	1e-05	0	0.0666667	0.06	0.0633333	0.061	0.0606
+bycatch_default	amuciniphila__strain	3	1e-05	1e-05	0.1	0.133333	0.13	0.136667	0.1385	0.13825
+bycatch_default	apittii__congener	3	3e-05		0.8	0.766667	0.77	0.766667	0.765	0.7648
+bycatch_default	axylosoxidans__real	3	3e-05	3e-05	0.5	0.533333	0.53	0.521667	0.526	0.5223
+bycatch_default	axylosoxidans__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.123333	0.119	0.1199
+bycatch_default	bcenocepacia__congener	3	3e-05		0.6	0.6	0.625	0.618333	0.619	0.6187
+bycatch_default	bcepacia__real	3	1e-05	1e-05	0.1	0.133333	0.135	0.143333	0.145	0.14365
+bycatch_default	bcepacia__strain	3	1e-05	1e-05	0.1	0.166667	0.14	0.146667	0.1485	0.1475
+bycatch_default	bdiazoefficiens__real	3	1e-05	1e-05	0	0	0	0.00333333	0.002	0.0029
+bycatch_default	bdiazoefficiens__strain	3	1e-05	1e-05	0.1	0.0666667	0.075	0.08	0.08	0.08
+bycatch_default	bdiminuta__real	3	1e-05	1e-05	0.1	0.1	0.095	0.1	0.1	0.0993
+bycatch_default	bdiminuta__strain	3	1e-05	1e-05	0.1	0.166667	0.15	0.156667	0.158	0.1577
+bycatch_default	belkanii__congener	3	0.0003		1	0.966667	0.96	0.956667	0.957	0.9565
+bycatch_default	bfragilis__congener	3	0.001		1	1	0.99	0.99	0.988	0.9881
+bycatch_default	bsubtilis__real	3	1e-05	1e-05	0	0.0333333	0.02	0.0233333	0.024	0.023
+bycatch_default	bsubtilis__strain	3	1e-05	1e-05	0.1	0.133333	0.11	0.12	0.119	0.11895
+bycatch_default	btheta__real	3	1e-05	1e-05	0	0	0	0.00333333	0.003	0.004
+bycatch_default	btheta__strain	3	1e-05	1e-05	0.2	0.266667	0.275	0.263333	0.2685	0.26975
+bycatch_default	bvelezensis__congener	3	0.0003		1	0.966667	0.97	0.96	0.962	0.9617
+bycatch_default	cacnes__real	3	1e-05	1e-05	0	0.0333333	0.02	0.0233333	0.023	0.024
+bycatch_default	cacnes__strain	3	1e-05	1e-05	0	0.0166667	0.02	0.0233333	0.022	0.02215
+bycatch_default	camycolatum__real	3	1e-05	1e-05	0.3	0.3	0.33	0.326667	0.323	0.32145
+bycatch_default	camycolatum__strain	3	1e-05	1e-05	0.3	0.266667	0.29	0.276667	0.277	0.278
+bycatch_default	cbovis__real	3	1e-05	1e-05	0.1	0.0666667	0.07	0.07	0.0695	0.06985
+bycatch_default	cgranulosum__congener	3	0.01		1	1	1	0.993333	0.9935	0.9936
+bycatch_default	cindologenes__genus	3	-		1	1	1	1	1	0.9999
+bycatch_default	cmetallidurans__real	3	1e-05	1e-05	0.1	0.166667	0.16	0.153333	0.158	0.15665
+bycatch_default	cmetallidurans__strain	3	1e-05	1e-05	0.1	0.133333	0.14	0.141667	0.1425	0.1435
+bycatch_default	cperfringens__real	3	1e-05	1e-05	0.1	0.133333	0.11	0.113333	0.1135	0.1149
+bycatch_default	cperfringens__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.115	0.11	0.1118
+bycatch_default	cstriatum__congener	3	0.01		1	1	1	1	0.998	0.998
+bycatch_default	ctestosteroni__genus	3	0.001		1	1	0.99	0.983333	0.982	0.9821
+bycatch_default	cvibrioides__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.1	0.098	0.1002
+bycatch_default	dacidovorans__real	3	1e-05	1e-05	0.1	0.133333	0.14	0.14	0.138	0.13985
+bycatch_default	dacidovorans__strain	3	1e-05	1e-05	0.1	0.116667	0.11	0.113333	0.118	0.11565
+bycatch_default	dtsuruhatensis__congener	3	1e-05		0.3	0.3	0.33	0.336667	0.332	0.3322
+bycatch_default	ecloacae__genus	3	0.001		1	1	0.99	0.986667	0.986	0.98665
+bycatch_default	ecoli__real	3	1e-05	1e-05	0.25	0.233333	0.25	0.243333	0.242	0.24285
+bycatch_default	ecoli__strain	3	1e-05	1e-05	0.2	0.266667	0.27	0.265	0.271	0.2713
+bycatch_default	efaecalis__strain	3	1e-05	1e-05	0.1	0.166667	0.14	0.146667	0.1465	0.1486
+bycatch_default	efaecium__congener	3	0.0003		1	0.966667	0.97	0.973333	0.974	0.97305
+bycatch_default	efergusonii__congener	3	3e-05		0.6	0.616667	0.62	0.623333	0.6225	0.6231
+bycatch_default	hinfluenzae__real	3	1e-05	1e-05	0.2	0.233333	0.25	0.25	0.245	0.24885
+bycatch_default	hinfluenzae__strain	3	1e-05	1e-05	0.1	0.133333	0.12	0.123333	0.12	0.1229
+bycatch_default	hparainfluenzae__congener	3	0.001		1	1	0.98	0.981667	0.979	0.9796
+bycatch_default	hseropedicae__real	3	0.001	0.001	1	1	0.98	0.983333	0.984	0.9831
+bycatch_default	hseropedicae__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.103333	0.1085	0.1058
+bycatch_default	htyphlonius__congener	3	0.0001		0.9	0.866667	0.87	0.86	0.857	0.85885
+bycatch_default	kpneumoniae__real	3	1e-05	1e-05	0.1	0.1	0.11	0.118333	0.1185	0.11865
+bycatch_default	kpneumoniae__strain	3	1e-05	1e-05	0	0.0666667	0.06	0.06	0.063	0.0622
+bycatch_default	krhizophila__genus	3	0.01		1	1	1	0.996667	0.9975	0.9971
+bycatch_default	kvariicola__congener	3	1e-05		0.3	0.4	0.4	0.406667	0.395	0.3972
+bycatch_default	lfermentum__congener	3	0.001		1	1	0.98	0.983333	0.9815	0.9814
+bycatch_default	ljohnsonii__real	3	1e-05	1e-05	0	0.0333333	0.02	0.0166667	0.02	0.019
+bycatch_default	ljohnsonii__strain	3	1e-05	1e-05	0.2	0.2	0.21	0.206667	0.208	0.2105
+bycatch_default	llactis__genus	3	-		1	1	1	1	1	0.9997
+bycatch_default	lmurinus__real	3	3e-05	3e-05	0.7	0.733333	0.73	0.738333	0.735	0.73625
+bycatch_default	lmurinus__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.11	0.112	0.11125
+bycatch_default	lreuteri__real	3	1e-05	1e-05	0.4	0.4	0.41	0.406667	0.406	0.4076
+bycatch_default	lreuteri__strain	3	1e-05	1e-05	0.2	0.266667	0.25	0.243333	0.249	0.24935
+bycatch_default	marginini__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.07	0.073	0.0716
+bycatch_default	mextorquens__real	3	3e-05	3e-05	0.7	0.733333	0.74	0.736667	0.738	0.73845
+bycatch_default	mextorquens__strain	3	1e-05	1e-05	0.1	0.166667	0.18	0.175	0.1745	0.17545
+bycatch_default	mfermentans__strain	3	1e-05	1e-05	0	0.0333333	0.05	0.05	0.0475	0.0483
+bycatch_default	mhominis__strain	3	1e-05	1e-05	0.1	0.0666667	0.1	0.1	0.099	0.1003
+bycatch_default	mhyorhinis__real	3	0.0001	0.0001	0.9	0.9	0.91	0.911667	0.909	0.91105
+bycatch_default	mhyorhinis__strain	3	1e-05	1e-05	0	0	0.02	0.0166667	0.016	0.0171
+bycatch_default	mintestinale__real	3	1e-05	1e-05	0	0	0	0	0	0
+bycatch_default	mluteus__real	3	1e-05	1e-05	0.2	0.216667	0.22	0.223333	0.224	0.2248
+bycatch_default	mluteus__strain	3	1e-05	1e-05	0.15	0.166667	0.17	0.173333	0.173	0.1732
+bycatch_default	mosloensis__real	3	0.0001	0.0001	0.9	0.933333	0.91	0.91	0.91	0.9087
+bycatch_default	mosloensis__strain	3	1e-05	1e-05	0.3	0.333333	0.305	0.313333	0.3135	0.3138
+bycatch_default	mpneumoniae__genus	3	-		1	1	1	1	1	1
+bycatch_default	msalivarium__congener	3	0.01		1	1	1	1	0.998	0.9983
+bycatch_default	mtuberculosis__real	3	1e-05	1e-05	0.1	0.166667	0.165	0.156667	0.1585	0.1575
+bycatch_default	mtuberculosis__strain	3	1e-05	1e-05	0	0	0	0.00333333	0.004	0.0049
+bycatch_default	nmeningitidis__genus	3	0.01		1	1	1	0.998333	0.998	0.9978
+bycatch_default	paeruginosa__real	3	1e-05	1e-05	0.1	0.133333	0.115	0.116667	0.117	0.1157
+bycatch_default	paeruginosa__strain	3	1e-05	1e-05	0	0.0666667	0.07	0.0766667	0.077	0.0768
+bycatch_default	pmirabilis__genus	3	0.01		1	1	1	1	0.999	0.9989
+bycatch_default	ppolymyxa__genus	3	-		1	1	1	1	1	0.9999
+bycatch_default	pputida__congener	3	0.01		1	1	1	0.993333	0.994	0.9944
+bycatch_default	rerythropolis__genus	3	-		1	1	1	1	1	0.9996
+bycatch_default	rinsidiosa__congener	3	0.0001		0.9	0.933333	0.925	0.923333	0.922	0.9216
+bycatch_default	rpickettii__real	3	1e-05	1e-05	0.2	0.2	0.215	0.215	0.218	0.21745
+bycatch_default	rpickettii__strain	3	1e-05	1e-05	0.4	0.366667	0.38	0.375	0.374	0.3767
+bycatch_default	rpneumotropicus__strain	3	1e-05	1e-05	0.1	0.1	0.09	0.0966667	0.101	0.0996
+bycatch_default	saureus__real	3	1e-05	1e-05	0.1	0.0666667	0.06	0.0666667	0.065	0.0659
+bycatch_default	saureus__strain	3	1e-05	1e-05	0.05	0.0666667	0.07	0.07	0.0725	0.0719
+bycatch_default	scopri__genus	3	0.01		1	1	1	1	1	0.9993
+bycatch_default	senterica__genus	3	0.001		1	0.983333	0.98	0.98	0.979	0.9787
+bycatch_default	sepidermidis__real	3	1e-05	1e-05	0.2	0.233333	0.25	0.25	0.249	0.2474
+bycatch_default	sepidermidis__strain	3	1e-05	1e-05	0.05	0.0666667	0.08	0.0733333	0.077	0.0767
+bycatch_default	shominis__congener	3	0.001		1	0.966667	0.98	0.978333	0.979	0.9785
+bycatch_default	smaltophilia__real	3	3e-05	3e-05	0.6	0.6	0.59	0.585	0.5905	0.5885
+bycatch_default	smaltophilia__strain	3	1e-05	1e-05	0.1	0.133333	0.15	0.155	0.1555	0.154
+bycatch_default	smarcescens__genus	3	0.01		1	1	1	0.996667	0.998	0.99735
+bycatch_default	smitis__real	3	3e-05	3e-05	0.5	0.466667	0.49	0.483333	0.488	0.4853
+bycatch_default	soralis__congener	3	0.0001		0.9	0.866667	0.88	0.863333	0.8685	0.868
+bycatch_default	spaucimobilis__real	3	1e-05	1e-05	0.2	0.166667	0.195	0.186667	0.1935	0.1912
+bycatch_default	spaucimobilis__strain	3	1e-05	1e-05	0	0.0666667	0.08	0.0766667	0.08	0.07935
+bycatch_default	spyogenes__real	3	1e-05	1e-05	0.1	0.1	0.09	0.0883333	0.093	0.09105
+bycatch_default	spyogenes__strain	3	1e-05	1e-05	0.1	0.133333	0.14	0.136667	0.133	0.13415
+bycatch_default	uurealyticum__genus	3	-		1	1	1	1	1	1
+bycatch_default	vparadoxus__genus	3	0.01		1	1	1	0.996667	0.998	0.9975
+bycatch_mf0	abaumannii__real	3	1e-05	1e-05	0.15	0.166667	0.16	0.176667	0.173	0.1739
+bycatch_mf0	abaumannii__strain	3	1e-05	1e-05	0.2	0.133333	0.16	0.156667	0.1595	0.15985
+bycatch_mf0	alaidlawii__strain	3	1e-05	1e-05	0.2	0.233333	0.225	0.236667	0.238	0.2361
+bycatch_mf0	amuciniphila__real	3	1e-05	1e-05	0	0.0333333	0.05	0.0566667	0.053	0.0532
+bycatch_mf0	amuciniphila__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.0933333	0.094	0.09355
+bycatch_mf0	apittii__congener	3	3e-05		0.6	0.583333	0.585	0.58	0.577	0.57775
+bycatch_mf0	axylosoxidans__real	3	1e-05	1e-05	0.4	0.4	0.4	0.383333	0.39	0.39305
+bycatch_mf0	axylosoxidans__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.113333	0.1105	0.11265
+bycatch_mf0	bcenocepacia__congener	3	1e-05		0.4	0.4	0.42	0.408333	0.416	0.41115
+bycatch_mf0	bcepacia__real	3	1e-05	1e-05	0.1	0.133333	0.125	0.12	0.127	0.1242
+bycatch_mf0	bcepacia__strain	3	1e-05	1e-05	0.1	0.133333	0.13	0.133333	0.1305	0.12955
+bycatch_mf0	bdiazoefficiens__real	3	1e-05	1e-05	0	0	0	0	0.001	0.0013
+bycatch_mf0	bdiazoefficiens__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.07	0.072	0.072
+bycatch_mf0	bdiminuta__real	3	1e-05	1e-05	0	0.0666667	0.07	0.0666667	0.069	0.0674
+bycatch_mf0	bdiminuta__strain	3	1e-05	1e-05	0.1	0.133333	0.135	0.13	0.13	0.1295
+bycatch_mf0	belkanii__congener	3	0.0001		0.9	0.866667	0.89	0.883333	0.881	0.8809
+bycatch_mf0	bfragilis__congener	3	0.0003		1	0.966667	0.97	0.973333	0.973	0.97425
+bycatch_mf0	bsubtilis__real	3	1e-05	1e-05	0	0	0.01	0.0133333	0.014	0.0139
+bycatch_mf0	bsubtilis__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.106667	0.109	0.10655
+bycatch_mf0	btheta__real	3	1e-05	1e-05	0	0	0	0	0.0015	0.0018
+bycatch_mf0	btheta__strain	3	1e-05	1e-05	0.2	0.266667	0.26	0.256667	0.255	0.25715
+bycatch_mf0	bvelezensis__congener	3	0.0001		0.9	0.933333	0.92	0.916667	0.919	0.91845
+bycatch_mf0	cacnes__real	3	1e-05	1e-05	0	0	0.02	0.02	0.018	0.01905
+bycatch_mf0	cacnes__strain	3	1e-05	1e-05	0	0	0.02	0.0166667	0.018	0.0177
+bycatch_mf0	camycolatum__real	3	1e-05	1e-05	0.15	0.166667	0.19	0.173333	0.181	0.1799
+bycatch_mf0	camycolatum__strain	3	1e-05	1e-05	0.2	0.2	0.2	0.2	0.2	0.2019
+bycatch_mf0	cbovis__real	3	1e-05	1e-05	0	0.0333333	0.04	0.0433333	0.044	0.04305
+bycatch_mf0	cgranulosum__congener	3	0.0003		1	1	0.98	0.98	0.979	0.9785
+bycatch_mf0	cindologenes__genus	3	0.01		1	1	1	1	0.998	0.99815
+bycatch_mf0	cmetallidurans__real	3	1e-05	1e-05	0.1	0.133333	0.14	0.136667	0.138	0.1385
+bycatch_mf0	cmetallidurans__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.12	0.1225	0.12195
+bycatch_mf0	cperfringens__real	3	1e-05	1e-05	0.1	0.0666667	0.09	0.0933333	0.0935	0.0937
+bycatch_mf0	cperfringens__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.0983333	0.096	0.09775
+bycatch_mf0	cstriatum__congener	3	0.001		1	1	0.99	0.99	0.988	0.9887
+bycatch_mf0	ctestosteroni__genus	3	0.0001		0.9	0.933333	0.92	0.92	0.922	0.9219
+bycatch_mf0	cvibrioides__strain	3	1e-05	1e-05	0.1	0.0666667	0.08	0.0833333	0.083	0.0837
+bycatch_mf0	dacidovorans__real	3	1e-05	1e-05	0.1	0.1	0.11	0.113333	0.1145	0.1149
+bycatch_mf0	dacidovorans__strain	3	1e-05	1e-05	0.1	0.0666667	0.1	0.1	0.1005	0.10135
+bycatch_mf0	dtsuruhatensis__congener	3	1e-05		0.2	0.233333	0.235	0.246667	0.2445	0.244
+bycatch_mf0	ecloacae__genus	3	0.0001		0.9	0.933333	0.93	0.931667	0.9375	0.9354
+bycatch_mf0	ecoli__real	3	1e-05	1e-05	0.2	0.233333	0.23	0.23	0.235	0.23215
+bycatch_mf0	ecoli__strain	3	1e-05	1e-05	0.2	0.25	0.25	0.256667	0.251	0.25205
+bycatch_mf0	efaecalis__strain	3	1e-05	1e-05	0.1	0.133333	0.14	0.14	0.138	0.1384
+bycatch_mf0	efaecium__congener	3	0.0003		1	0.966667	0.96	0.96	0.96	0.95955
+bycatch_mf0	efergusonii__congener	3	3e-05		0.5	0.5	0.52	0.516667	0.517	0.51995
+bycatch_mf0	hinfluenzae__real	3	1e-05	1e-05	0.2	0.166667	0.17	0.173333	0.175	0.17355
+bycatch_mf0	hinfluenzae__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.0733333	0.071	0.07215
+bycatch_mf0	hparainfluenzae__congener	3	0.0001		0.9	0.933333	0.94	0.936667	0.937	0.9351
+bycatch_mf0	hseropedicae__real	3	0.0001	0.0003	1	0.933333	0.94	0.946667	0.946	0.94575
+bycatch_mf0	hseropedicae__strain	3	1e-05	1e-05	0.1	0.0833333	0.1	0.0966667	0.096	0.0978
+bycatch_mf0	htyphlonius__congener	3	0.0001		0.8	0.833333	0.83	0.825	0.8205	0.8225
+bycatch_mf0	kpneumoniae__real	3	1e-05	1e-05	0.1	0.1	0.11	0.11	0.11	0.1093
+bycatch_mf0	kpneumoniae__strain	3	1e-05	1e-05	0	0.0666667	0.06	0.0566667	0.061	0.0585
+bycatch_mf0	krhizophila__genus	3	0.0003		1	1	0.98	0.976667	0.978	0.97835
+bycatch_mf0	kvariicola__congener	3	1e-05		0.2	0.266667	0.245	0.253333	0.2445	0.24785
+bycatch_mf0	lfermentum__congener	3	0.0003		1	0.966667	0.97	0.97	0.969	0.96845
+bycatch_mf0	ljohnsonii__real	3	1e-05	1e-05	0	0	0.01	0.01	0.008	0.0084
+bycatch_mf0	ljohnsonii__strain	3	1e-05	1e-05	0.2	0.166667	0.17	0.17	0.173	0.17075
+bycatch_mf0	llactis__genus	3	0.01		1	1	1	0.996667	0.995	0.9952
+bycatch_mf0	lmurinus__real	3	3e-05	3e-05	0.6	0.566667	0.56	0.56	0.56	0.5623
+bycatch_mf0	lmurinus__strain	3	1e-05	1e-05	0.1	0.1	0.09	0.0916667	0.089	0.0901
+bycatch_mf0	lreuteri__real	3	1e-05	1e-05	0.3	0.333333	0.34	0.333333	0.3355	0.3381
+bycatch_mf0	lreuteri__strain	3	1e-05	1e-05	0.2	0.166667	0.18	0.175	0.178	0.17805
+bycatch_mf0	marginini__strain	3	1e-05	1e-05	0	0.0666667	0.06	0.0616667	0.061	0.0609
+bycatch_mf0	mextorquens__real	3	3e-05	3e-05	0.7	0.633333	0.62	0.616667	0.6165	0.6181
+bycatch_mf0	mextorquens__strain	3	1e-05	1e-05	0.1	0.133333	0.13	0.138333	0.1365	0.1367
+bycatch_mf0	mfermentans__strain	3	1e-05	1e-05	0	0.0333333	0.04	0.0433333	0.043	0.0424
+bycatch_mf0	mhominis__strain	3	1e-05	1e-05	0	0.0666667	0.07	0.0766667	0.077	0.0764
+bycatch_mf0	mhyorhinis__real	3	0.0001	0.0001	0.9	0.9	0.91	0.91	0.91	0.90995
+bycatch_mf0	mhyorhinis__strain	3	1e-05	1e-05	0	0	0.01	0.015	0.015	0.01435
+bycatch_mf0	mintestinale__real	3	1e-05	1e-05	0	0	0	0	0	0
+bycatch_mf0	mluteus__real	3	1e-05	1e-05	0.2	0.166667	0.2	0.191667	0.1925	0.1933
+bycatch_mf0	mluteus__strain	3	1e-05	1e-05	0.1	0.133333	0.13	0.138333	0.1345	0.1357
+bycatch_mf0	mosloensis__real	3	0.0001	0.0001	0.9	0.866667	0.88	0.883333	0.884	0.88415
+bycatch_mf0	mosloensis__strain	3	1e-05	1e-05	0.2	0.2	0.19	0.2	0.2	0.2
+bycatch_mf0	mpneumoniae__genus	3	0.01		1	1	1	1	0.999	0.9991
+bycatch_mf0	msalivarium__congener	3	0.001		1	1	0.98	0.983333	0.983	0.9822
+bycatch_mf0	mtuberculosis__real	3	1e-05	1e-05	0	0.0333333	0.04	0.0383333	0.041	0.04085
+bycatch_mf0	mtuberculosis__strain	3	1e-05	1e-05	0	0	0	0.00333333	0.004	0.0046
+bycatch_mf0	nmeningitidis__genus	3	0.001		1	1	0.995	0.993333	0.992	0.9921
+bycatch_mf0	paeruginosa__real	3	1e-05	1e-05	0.1	0.1	0.11	0.116667	0.11	0.1113
+bycatch_mf0	paeruginosa__strain	3	1e-05	1e-05	0.05	0.0666667	0.08	0.0733333	0.0735	0.0739
+bycatch_mf0	pmirabilis__genus	3	0.01		1	1	1	0.996667	0.995	0.995
+bycatch_mf0	ppolymyxa__genus	3	0.01		1	1	1	1	0.998	0.9981
+bycatch_mf0	pputida__congener	3	0.0003		1	0.966667	0.97	0.96	0.962	0.96205
+bycatch_mf0	rerythropolis__genus	3	0.01		1	1	1	0.996667	0.996	0.9959
+bycatch_mf0	rinsidiosa__congener	3	0.0001		0.8	0.8	0.8	0.793333	0.7935	0.79525
+bycatch_mf0	rpickettii__real	3	1e-05	1e-05	0.2	0.166667	0.17	0.17	0.1725	0.17265
+bycatch_mf0	rpickettii__strain	3	1e-05	1e-05	0.3	0.266667	0.29	0.293333	0.296	0.29365
+bycatch_mf0	rpneumotropicus__strain	3	1e-05	1e-05	0.1	0.1	0.08	0.0866667	0.087	0.0867
+bycatch_mf0	saureus__real	3	1e-05	1e-05	0	0.0666667	0.06	0.0566667	0.057	0.05865
+bycatch_mf0	saureus__strain	3	1e-05	1e-05	0	0.0666667	0.06	0.06	0.062	0.0618
+bycatch_mf0	scopri__genus	3	0.01		1	1	1	0.996667	0.997	0.9967
+bycatch_mf0	senterica__genus	3	0.0001		0.9	0.933333	0.92	0.926667	0.924	0.9248
+bycatch_mf0	sepidermidis__real	3	1e-05	1e-05	0.2	0.233333	0.24	0.24	0.239	0.23705
+bycatch_mf0	sepidermidis__strain	3	1e-05	1e-05	0.05	0.0666667	0.065	0.0666667	0.066	0.06745
+bycatch_mf0	shominis__congener	3	0.0003		1	0.966667	0.95	0.95	0.95	0.94985
+bycatch_mf0	smaltophilia__real	3	1e-05	1e-05	0.4	0.4	0.395	0.403333	0.406	0.4034
+bycatch_mf0	smaltophilia__strain	3	1e-05	1e-05	0.1	0.133333	0.13	0.133333	0.1335	0.1357
+bycatch_mf0	smarcescens__genus	3	0.001		1	0.966667	0.98	0.973333	0.973	0.974
+bycatch_mf0	smitis__real	3	1e-05	1e-05	0.3	0.316667	0.34	0.338333	0.339	0.3363
+bycatch_mf0	soralis__congener	3	3e-05		0.7	0.733333	0.7	0.706667	0.7115	0.7092
+bycatch_mf0	spaucimobilis__real	3	1e-05	1e-05	0.2	0.2	0.18	0.18	0.179	0.18095
+bycatch_mf0	spaucimobilis__strain	3	1e-05	1e-05	0	0.0666667	0.08	0.0733333	0.078	0.0767
+bycatch_mf0	spyogenes__real	3	1e-05	1e-05	0	0.0666667	0.07	0.0666667	0.067	0.06935
+bycatch_mf0	spyogenes__strain	3	1e-05	1e-05	0.1	0.1	0.13	0.125	0.125	0.124
+bycatch_mf0	uurealyticum__genus	3	0.01		1	1	1	1	0.999	0.9988
+bycatch_mf0	vparadoxus__genus	3	0.0003		1	0.966667	0.97	0.966667	0.969	0.96785
+deacon_a2	abaumannii__real	3	1e-05		0.2	0.2	0.18	0.186667	0.188	0.1864
+deacon_a2	abaumannii__strain	3	1e-05		0.2	0.166667	0.16	0.166667	0.168	0.16775
+deacon_a2	alaidlawii__strain	3	1e-05		0.2	0.233333	0.24	0.246667	0.2435	0.2455
+deacon_a2	amuciniphila__real	3	1e-05		0	0.0333333	0.055	0.0566667	0.056	0.0556
+deacon_a2	amuciniphila__strain	3	1e-05		0.1	0.1	0.11	0.116667	0.11	0.11115
+deacon_a2	apittii__congener	3	3e-05		0.7	0.633333	0.64	0.65	0.647	0.6453
+deacon_a2	axylosoxidans__real	3	1e-05		0.4	0.416667	0.41	0.41	0.413	0.4147
+deacon_a2	axylosoxidans__strain	3	1e-05		0.1	0.1	0.11	0.116667	0.11	0.11215
+deacon_a2	bcenocepacia__congener	3	3e-05		0.5	0.466667	0.46	0.45	0.459	0.45905
+deacon_a2	bcepacia__real	3	1e-05		0.1	0.133333	0.13	0.13	0.128	0.1284
+deacon_a2	bcepacia__strain	3	1e-05		0.1	0.133333	0.13	0.14	0.137	0.13605
+deacon_a2	bdiazoefficiens__real	3	1e-05		0	0	0	0.00333333	0.001	0.0021
+deacon_a2	bdiazoefficiens__strain	3	1e-05		0.1	0.0666667	0.07	0.08	0.0785	0.0777
+deacon_a2	bdiminuta__real	3	1e-05		0	0.0666667	0.07	0.0766667	0.073	0.0732
+deacon_a2	bdiminuta__strain	3	1e-05		0.1	0.133333	0.12	0.141667	0.136	0.1356
+deacon_a2	belkanii__congener	3	0.0001		0.9	0.9	0.9	0.901667	0.901	0.90235
+deacon_a2	bfragilis__congener	3	0.0003		1	1	0.98	0.98	0.977	0.97805
+deacon_a2	bsubtilis__real	3	1e-05		0	0	0.02	0.0166667	0.017	0.0174
+deacon_a2	bsubtilis__strain	3	1e-05		0.1	0.1	0.11	0.113333	0.11	0.11155
+deacon_a2	btheta__real	3	1e-05		0	0	0	0.00333333	0.002	0.0029
+deacon_a2	btheta__strain	3	1e-05		0.2	0.233333	0.26	0.266667	0.259	0.2619
+deacon_a2	bvelezensis__congener	3	0.0001		1	0.933333	0.93	0.936667	0.934	0.93365
+deacon_a2	cacnes__real	3	1e-05		0	0	0.02	0.02	0.021	0.0203
+deacon_a2	cacnes__strain	3	1e-05		0	0	0.02	0.0233333	0.024	0.0231
+deacon_a2	camycolatum__real	3	1e-05		0.2	0.2	0.22	0.226667	0.222	0.22285
+deacon_a2	camycolatum__strain	3	1e-05		0.2	0.2	0.225	0.223333	0.223	0.2244
+deacon_a2	cbovis__real	3	1e-05		0	0.0333333	0.05	0.05	0.051	0.0508
+deacon_a2	cgranulosum__congener	3	0.0003		1	1	0.98	0.98	0.979	0.9798
+deacon_a2	cindologenes__genus	3	0.01		1	1	1	0.996667	0.997	0.9972
+deacon_a2	cmetallidurans__real	3	1e-05		0.1	0.133333	0.13	0.14	0.135	0.135
+deacon_a2	cmetallidurans__strain	3	1e-05		0.1	0.133333	0.12	0.123333	0.125	0.12475
+deacon_a2	cperfringens__real	3	1e-05		0.1	0.1	0.1	0.103333	0.104	0.1037
+deacon_a2	cperfringens__strain	3	1e-05		0.1	0.1	0.1	0.106667	0.102	0.1036
+deacon_a2	cstriatum__congener	3	0.001		1	1	0.99	0.986667	0.986	0.9861
+deacon_a2	ctestosteroni__genus	3	0.0001		0.9	0.933333	0.93	0.93	0.928	0.92755
+deacon_a2	cvibrioides__strain	3	1e-05		0.1	0.1	0.08	0.09	0.086	0.0859
+deacon_a2	dacidovorans__real	3	1e-05		0.1	0.133333	0.11	0.12	0.118	0.1185
+deacon_a2	dacidovorans__strain	3	1e-05		0.1	0.1	0.1	0.106667	0.103	0.10585
+deacon_a2	dtsuruhatensis__congener	3	1e-05		0.2	0.233333	0.25	0.253333	0.251	0.25415
+deacon_a2	ecloacae__genus	3	0.0001		0.9	0.933333	0.92	0.92	0.918	0.9189
+deacon_a2	ecoli__real	3	1e-05		0.2	0.233333	0.235	0.233333	0.2345	0.2352
+deacon_a2	ecoli__strain	3	1e-05		0.2	0.266667	0.24	0.253333	0.252	0.255
+deacon_a2	efaecalis__strain	3	1e-05		0.1	0.133333	0.14	0.14	0.141	0.14115
+deacon_a2	efaecium__congener	3	0.0003		1	0.966667	0.96	0.956667	0.955	0.95525
+deacon_a2	efergusonii__congener	3	3e-05		0.6	0.533333	0.535	0.53	0.537	0.53515
+deacon_a2	hinfluenzae__real	3	1e-05		0.2	0.2	0.19	0.196667	0.198	0.1962
+deacon_a2	hinfluenzae__strain	3	1e-05		0.1	0.0666667	0.075	0.0833333	0.077	0.0802
+deacon_a2	hparainfluenzae__congener	3	0.0001		0.9	0.933333	0.92	0.926667	0.923	0.92425
+deacon_a2	hseropedicae__real	3	0.0003		1	0.966667	0.96	0.95	0.952	0.9506
+deacon_a2	hseropedicae__strain	3	1e-05		0.1	0.1	0.1	0.103333	0.101	0.10155
+deacon_a2	htyphlonius__congener	3	0.0001		0.8	0.833333	0.84	0.833333	0.832	0.83265
+deacon_a2	kpneumoniae__real	3	1e-05		0.1	0.1	0.11	0.11	0.109	0.11025
+deacon_a2	kpneumoniae__strain	3	1e-05		0	0.0333333	0.06	0.0633333	0.062	0.06125
+deacon_a2	krhizophila__genus	3	0.0003		1	1	0.98	0.98	0.98	0.97905
+deacon_a2	kvariicola__congener	3	1e-05		0.2	0.266667	0.26	0.273333	0.272	0.27355
+deacon_a2	lfermentum__congener	3	0.0003		1	0.966667	0.97	0.966667	0.965	0.9651
+deacon_a2	ljohnsonii__real	3	1e-05		0	0	0	0.00333333	0.005	0.0047
+deacon_a2	ljohnsonii__strain	3	1e-05		0.2	0.2	0.17	0.183333	0.18	0.18245
+deacon_a2	llactis__genus	3	0.001		1	1	0.99	0.986667	0.986	0.9864
+deacon_a2	lmurinus__real	3	3e-05		0.6	0.633333	0.63	0.633333	0.636	0.6356
+deacon_a2	lmurinus__strain	3	1e-05		0.1	0.0833333	0.09	0.0933333	0.092	0.09235
+deacon_a2	lreuteri__real	3	1e-05		0.3	0.366667	0.36	0.36	0.3595	0.3603
+deacon_a2	lreuteri__strain	3	1e-05		0.2	0.2	0.19	0.2	0.199	0.19965
+deacon_a2	marginini__strain	3	1e-05		0	0.0333333	0.06	0.0633333	0.061	0.06105
+deacon_a2	mextorquens__real	3	3e-05		0.7	0.666667	0.655	0.651667	0.648	0.6492
+deacon_a2	mextorquens__strain	3	1e-05		0.1	0.15	0.14	0.153333	0.148	0.1487
+deacon_a2	mfermentans__strain	3	1e-05		0	0.0333333	0.04	0.0433333	0.044	0.044
+deacon_a2	mhominis__strain	3	1e-05		0.1	0.0666667	0.08	0.085	0.085	0.084
+deacon_a2	mhyorhinis__real	3	0.0001		0.9	0.933333	0.91	0.91	0.91	0.91015
+deacon_a2	mhyorhinis__strain	3	1e-05		0	0	0.02	0.0183333	0.017	0.0172
+deacon_a2	mintestinale__real	3	1e-05		0	0	0	0	0	0.0001
+deacon_a2	mluteus__real	3	1e-05		0.2	0.2	0.22	0.22	0.213	0.2169
+deacon_a2	mluteus__strain	3	1e-05		0.1	0.166667	0.145	0.15	0.149	0.14995
+deacon_a2	mosloensis__real	3	0.0001		0.9	0.9	0.89	0.885	0.89	0.8881
+deacon_a2	mosloensis__strain	3	1e-05		0.2	0.233333	0.23	0.238333	0.235	0.23505
+deacon_a2	mpneumoniae__genus	3	0.01		1	1	1	1	0.998	0.998
+deacon_a2	msalivarium__congener	3	0.001		1	0.966667	0.98	0.98	0.979	0.9791
+deacon_a2	mtuberculosis__real	3	1e-05		0	0.0333333	0.05	0.0533333	0.053	0.0527
+deacon_a2	mtuberculosis__strain	3	1e-05		0	0	0.01	0.01	0.01	0.0094
+deacon_a2	nmeningitidis__genus	3	0.001		1	1	0.98	0.986667	0.985	0.9853
+deacon_a2	paeruginosa__real	3	1e-05		0.1	0.133333	0.12	0.126667	0.124	0.1245
+deacon_a2	paeruginosa__strain	3	1e-05		0.1	0.0666667	0.08	0.0783333	0.075	0.07885
+deacon_a2	pmirabilis__genus	3	0.001		1	1	0.99	0.983333	0.985	0.9848
+deacon_a2	ppolymyxa__genus	3	0.001		1	1	0.99	0.99	0.989	0.9892
+deacon_a2	pputida__congener	3	0.0003		1	0.966667	0.97	0.97	0.967	0.96795
+deacon_a2	rerythropolis__genus	3	0.01		1	1	1	0.993333	0.994	0.9944
+deacon_a2	rinsidiosa__congener	3	0.0001		0.8	0.8	0.79	0.793333	0.796	0.7945
+deacon_a2	rpickettii__real	3	1e-05		0.15	0.166667	0.17	0.176667	0.173	0.1741
+deacon_a2	rpickettii__strain	3	1e-05		0.3	0.3	0.3	0.306667	0.304	0.30405
+deacon_a2	rpneumotropicus__strain	3	1e-05		0.1	0.0666667	0.09	0.0933333	0.089	0.0916
+deacon_a2	saureus__real	3	1e-05		0	0.0666667	0.05	0.0566667	0.058	0.0565
+deacon_a2	saureus__strain	3	1e-05		0.05	0.0666667	0.06	0.0666667	0.063	0.0646
+deacon_a2	scopri__genus	3	0.001		1	1	1	0.993333	0.994	0.9937
+deacon_a2	senterica__genus	3	0.0001		0.9	0.933333	0.91	0.906667	0.905	0.90655
+deacon_a2	sepidermidis__real	3	1e-05		0.2	0.233333	0.24	0.231667	0.238	0.2384
+deacon_a2	sepidermidis__strain	3	1e-05		0.1	0.0666667	0.06	0.0666667	0.065	0.0656
+deacon_a2	shominis__congener	3	0.0003		1	0.933333	0.94	0.938333	0.935	0.9367
+deacon_a2	smaltophilia__real	3	1e-05		0.4	0.45	0.46	0.46	0.4605	0.46165
+deacon_a2	smaltophilia__strain	3	1e-05		0.1	0.133333	0.13	0.143333	0.1405	0.142
+deacon_a2	smarcescens__genus	3	0.0003		1	0.966667	0.965	0.966667	0.963	0.9644
+deacon_a2	smitis__real	3	1e-05		0.4	0.4	0.39	0.388333	0.3895	0.39155
+deacon_a2	soralis__congener	3	3e-05		0.8	0.766667	0.76	0.765	0.7585	0.7593
+deacon_a2	spaucimobilis__real	3	1e-05		0.2	0.2	0.18	0.19	0.184	0.18575
+deacon_a2	spaucimobilis__strain	3	1e-05		0.1	0.0833333	0.08	0.0866667	0.079	0.0829
+deacon_a2	spyogenes__real	3	1e-05		0	0.0666667	0.07	0.0766667	0.072	0.0726
+deacon_a2	spyogenes__strain	3	1e-05		0.1	0.133333	0.12	0.13	0.1255	0.1263
+deacon_a2	uurealyticum__genus	3	0.01		1	1	1	0.996667	0.996	0.9961
+deacon_a2	vparadoxus__genus	3	0.0003		1	0.966667	0.96	0.96	0.9585	0.95775
+fqscreen_default	abaumannii__real	6	1e-05	1e-05	0.1	0.1	0.17	0.17	0.176	0.17805
+fqscreen_default	abaumannii__strain	6	1e-05	1e-05	0.1	0.133333	0.16	0.166667	0.178	0.17765
+fqscreen_default	alaidlawii__strain	6	1e-05	1e-05	0.1	0.166667	0.235	0.241667	0.249	0.2501
+fqscreen_default	amuciniphila__real	6	1e-05	1e-05	0.2	0.0666667	0.04	0.045	0.048	0.05065
+fqscreen_default	amuciniphila__strain	6	1e-05	1e-05	0.1	0.0666667	0.09	0.101667	0.106	0.1079
+fqscreen_default	apittii__congener	6	3e-05		0.25	0.4	0.46	0.466667	0.469	0.47365
+fqscreen_default	axylosoxidans__real	6	1e-05	1e-05	0.2	0.233333	0.28	0.286667	0.295	0.2944
+fqscreen_default	axylosoxidans__strain	6	1e-05	1e-05	0.1	0.0666667	0.1	0.12	0.1235	0.1237
+fqscreen_default	bcenocepacia__congener	6	1e-05		0.15	0.233333	0.28	0.301667	0.3095	0.31
+fqscreen_default	bcepacia__real	6	1e-05	1e-05	0.1	0.0666667	0.1	0.11	0.1145	0.11645
+fqscreen_default	bcepacia__strain	6	1e-05	1e-05	0.1	0.0833333	0.12	0.14	0.144	0.1456
+fqscreen_default	bdiazoefficiens__real	6	1e-05	1e-05	0.2	0.0666667	0.02	0.00666667	0.001	0.0009
+fqscreen_default	bdiazoefficiens__strain	6	1e-05	1e-05	0.1	0.0333333	0.075	0.0866667	0.091	0.0926
+fqscreen_default	bdiminuta__real	6	1e-05	1e-05	0.2	0.0666667	0.03	0.04	0.043	0.0457
+fqscreen_default	bdiminuta__strain	6	1e-05	1e-05	0.1	0.1	0.11	0.133333	0.139	0.1395
+fqscreen_default	belkanii__congener	6	0.0001		0.6	0.733333	0.755	0.773333	0.78	0.78075
+fqscreen_default	bfragilis__congener	6	0.0003		0.8	0.9	0.935	0.953333	0.954	0.95615
+fqscreen_default	bsubtilis__real	6	1e-05	1e-05	0.2	0.0666667	0.01	0.00333333	0.007	0.0085
+fqscreen_default	bsubtilis__strain	6	1e-05	1e-05	0.1	0.0666667	0.11	0.123333	0.127	0.12915
+fqscreen_default	btheta__real	6	1e-05	1e-05	0.2	0.0666667	0.02	0.00333333	0.001	0.0018
+fqscreen_default	btheta__strain	6	1e-05	1e-05	0.1	0.2	0.25	0.268333	0.267	0.2713
+fqscreen_default	bvelezensis__congener	6	0.0001		0.7	0.8	0.85	0.866667	0.8705	0.87375
+fqscreen_default	cacnes__real	6	1e-05	1e-05	0.2	0.05	0.01	0.01	0.013	0.01595
+fqscreen_default	cacnes__strain	6	1e-05	1e-05	0.2	0.0333333	0.025	0.0366667	0.0415	0.0436
+fqscreen_default	camycolatum__real	6	1e-05	1e-05	0.1	0.0666667	0.1	0.11	0.1165	0.12165
+fqscreen_default	camycolatum__strain	6	1e-05	1e-05	0.1	0.133333	0.185	0.185	0.195	0.19745
+fqscreen_default	cbovis__real	6	1e-05	1e-05	0.2	0.0333333	0.02	0.03	0.035	0.0371
+fqscreen_default	cgranulosum__congener	6	0.0003		0.8	0.866667	0.92	0.935	0.941	0.9436
+fqscreen_default	cindologenes__genus	6	0.01		0.8	0.933333	0.98	0.986667	0.992	0.9937
+fqscreen_default	cmetallidurans__real	6	1e-05	1e-05	0.1	0.0666667	0.1	0.12	0.1225	0.12505
+fqscreen_default	cmetallidurans__strain	6	1e-05	1e-05	0.1	0.0666667	0.12	0.128333	0.135	0.1344
+fqscreen_default	cperfringens__real	6	1e-05	1e-05	0.1	0.0333333	0.08	0.09	0.094	0.0975
+fqscreen_default	cperfringens__strain	6	1e-05	1e-05	0.1	0.0666667	0.1	0.113333	0.119	0.12125
+fqscreen_default	cstriatum__congener	6	0.0003		0.8	0.9	0.94	0.96	0.962	0.9636
+fqscreen_default	ctestosteroni__genus	6	0.0001		0.6	0.766667	0.79	0.806667	0.809	0.8127
+fqscreen_default	cvibrioides__strain	6	1e-05	1e-05	0.1	0.0666667	0.07	0.09	0.097	0.09765
+fqscreen_default	dacidovorans__real	6	1e-05	1e-05	0.1	0.0333333	0.08	0.0966667	0.102	0.10425
+fqscreen_default	dacidovorans__strain	6	1e-05	1e-05	0.1	0.0666667	0.09	0.115	0.1155	0.1183
+fqscreen_default	dtsuruhatensis__congener	6	1e-05		0.1	0.133333	0.2	0.21	0.213	0.21345
+fqscreen_default	ecloacae__genus	6	0.0001		0.6	0.733333	0.8	0.815	0.8145	0.8175
+fqscreen_default	ecoli__real	6	1e-05	1e-05	0.1	0.166667	0.21	0.225	0.232	0.23335
+fqscreen_default	ecoli__strain	6	1e-05	1e-05	0.1	0.2	0.24	0.253333	0.261	0.2599
+fqscreen_default	efaecalis__strain	6	1e-05	1e-05	0.1	0.0666667	0.14	0.15	0.1575	0.1581
+fqscreen_default	efaecium__congener	6	0.0003		0.7	0.866667	0.92	0.93	0.936	0.9372
+fqscreen_default	efergusonii__congener	6	3e-05		0.3	0.4	0.44	0.453333	0.458	0.4635
+fqscreen_default	hinfluenzae__real	6	1e-05	1e-05	0.1	0.0666667	0.1	0.118333	0.12	0.1226
+fqscreen_default	hinfluenzae__strain	6	1e-05	1e-05	0.1	0.0333333	0.06	0.07	0.0775	0.0783
+fqscreen_default	hparainfluenzae__congener	6	0.0001		0.65	0.8	0.83	0.836667	0.844	0.84425
+fqscreen_default	hseropedicae__real	6	0.0001	0.0001	0.7	0.733333	0.8	0.813333	0.824	0.8234
+fqscreen_default	hseropedicae__strain	6	1e-05	1e-05	0.1	0.0333333	0.095	0.11	0.113	0.1168
+fqscreen_default	htyphlonius__congener	6	0.0001		0.6	0.7	0.77	0.783333	0.7865	0.7872
+fqscreen_default	kpneumoniae__real	6	1e-05	1e-05	0.1	0.0666667	0.09	0.0983333	0.107	0.1106
+fqscreen_default	kpneumoniae__strain	6	1e-05	1e-05	0.1	0.05	0.06	0.07	0.0795	0.08155
+fqscreen_default	krhizophila__genus	6	0.0003		0.7	0.866667	0.91	0.923333	0.925	0.9285
+fqscreen_default	kvariicola__congener	6	1e-05		0.1	0.133333	0.18	0.19	0.1975	0.1993
+fqscreen_default	lfermentum__congener	6	0.0003		0.7	0.9	0.93	0.946667	0.95	0.9521
+fqscreen_default	ljohnsonii__real	6	1e-05	1e-05	0.2	0.0666667	0.01	0.00333333	0.004	0.0055
+fqscreen_default	ljohnsonii__strain	6	1e-05	1e-05	0.1	0.133333	0.16	0.173333	0.1795	0.1796
+fqscreen_default	llactis__genus	6	0.001		0.8	0.933333	0.96	0.966667	0.972	0.9735
+fqscreen_default	lmurinus__real	6	3e-05	3e-05	0.2	0.366667	0.43	0.44	0.441	0.44175
+fqscreen_default	lmurinus__strain	6	1e-05	1e-05	0.2	0.0666667	0.09	0.0966667	0.104	0.105
+fqscreen_default	lreuteri__real	6	1e-05	1e-05	0.2	0.233333	0.295	0.313333	0.31	0.31305
+fqscreen_default	lreuteri__strain	6	1e-05	1e-05	0.1	0.133333	0.16	0.173333	0.18	0.1817
+fqscreen_default	marginini__strain	6	1e-05	1e-05	0.1	0.0333333	0.06	0.0766667	0.0775	0.0805
+fqscreen_default	mextorquens__real	6	3e-05	3e-05	0.3	0.433333	0.49	0.496667	0.496	0.50115
+fqscreen_default	mextorquens__strain	6	1e-05	1e-05	0.1	0.0666667	0.13	0.136667	0.147	0.1487
+fqscreen_default	mfermentans__strain	6	1e-05	1e-05	0.2	0.0333333	0.05	0.06	0.0635	0.0646
+fqscreen_default	mhominis__strain	6	1e-05	1e-05	0.1	0.0333333	0.08	0.085	0.094	0.0962
+fqscreen_default	mhyorhinis__real	6	0.0001	0.0001	0.7	0.833333	0.89	0.903333	0.906	0.90845
+fqscreen_default	mhyorhinis__strain	6	1e-05	1e-05	0.2	0.0333333	0.02	0.0333333	0.039	0.0413
+fqscreen_default	mintestinale__real	6	1e-05	1e-05	0.2	0.0666667	0.02	0.00666667	0.002	0.0001
+fqscreen_default	mluteus__real	6	1e-05	1e-05	0.1	0.133333	0.18	0.186667	0.1885	0.189
+fqscreen_default	mluteus__strain	6	1e-05	1e-05	0.1	0.0666667	0.13	0.14	0.144	0.1468
+fqscreen_default	mosloensis__real	6	0.0001	0.0001	0.7	0.766667	0.83	0.838333	0.848	0.84905
+fqscreen_default	mosloensis__strain	6	1e-05	1e-05	0.1	0.166667	0.18	0.19	0.197	0.19855
+fqscreen_default	mpneumoniae__genus	6	0.01		0.8	0.933333	0.98	0.99	0.994	0.99545
+fqscreen_default	msalivarium__congener	6	0.0003		0.7	0.866667	0.91	0.92	0.9245	0.9263
+fqscreen_default	mtuberculosis__real	6	1e-05	1e-05	0.1	0.0333333	0.05	0.0566667	0.062	0.0642
+fqscreen_default	mtuberculosis__strain	6	1e-05	1e-05	0.2	0.0333333	0.02	0.0233333	0.028	0.0321
+fqscreen_default	nmeningitidis__genus	6	0.0003		0.8	0.9	0.95	0.961667	0.967	0.96905
+fqscreen_default	paeruginosa__real	6	1e-05	1e-05	0.1	0.05	0.06	0.0733333	0.0825	0.08365
+fqscreen_default	paeruginosa__strain	6	1e-05	1e-05	0.1	0.0666667	0.07	0.0933333	0.094	0.09735
+fqscreen_default	pmirabilis__genus	6	0.001		0.8	0.9	0.95	0.966667	0.974	0.9749
+fqscreen_default	ppolymyxa__genus	6	0.001		0.8	0.933333	0.97	0.98	0.984	0.9861
+fqscreen_default	pputida__congener	6	0.0001		0.7	0.833333	0.86	0.876667	0.8805	0.8829
+fqscreen_default	rerythropolis__genus	6	0.001		0.8	0.933333	0.96	0.973333	0.977	0.9795
+fqscreen_default	rinsidiosa__congener	6	3e-05		0.4	0.566667	0.6	0.615	0.622	0.62245
+fqscreen_default	rpickettii__real	6	1e-05	1e-05	0.1	0.0666667	0.12	0.136667	0.1395	0.1411
+fqscreen_default	rpickettii__strain	6	1e-05	1e-05	0.1	0.166667	0.24	0.246667	0.254	0.25655
+fqscreen_default	rpneumotropicus__strain	6	1e-05	1e-05	0.1	0.0666667	0.08	0.103333	0.107	0.1063
+fqscreen_default	saureus__real	6	1e-05	1e-05	0.2	0.0333333	0.04	0.0433333	0.049	0.05135
+fqscreen_default	saureus__strain	6	1e-05	1e-05	0.1	0.0333333	0.06	0.08	0.084	0.0837
+fqscreen_default	scopri__genus	6	0.001		0.8	0.933333	0.97	0.983333	0.986	0.9878
+fqscreen_default	senterica__genus	6	0.0001		0.6	0.733333	0.78	0.8	0.803	0.8057
+fqscreen_default	sepidermidis__real	6	1e-05	1e-05	0.1	0.166667	0.22	0.231667	0.2345	0.2359
+fqscreen_default	sepidermidis__strain	6	1e-05	1e-05	0.1	0.0333333	0.07	0.0733333	0.0865	0.0861
+fqscreen_default	shominis__congener	6	0.0001		0.7	0.8	0.85	0.866667	0.873	0.87465
+fqscreen_default	smaltophilia__real	6	1e-05	1e-05	0.1	0.2	0.26	0.273333	0.278	0.27825
+fqscreen_default	smaltophilia__strain	6	1e-05	1e-05	0.1	0.0666667	0.14	0.143333	0.151	0.1506
+fqscreen_default	smarcescens__genus	6	0.0001		0.7	0.833333	0.86	0.886667	0.887	0.8903
+fqscreen_default	smitis__real	6	1e-05	1e-05	0.1	0.2	0.24	0.253333	0.259	0.26065
+fqscreen_default	soralis__congener	6	3e-05		0.4	0.533333	0.58	0.59	0.594	0.59465
+fqscreen_default	spaucimobilis__real	6	1e-05	1e-05	0.1	0.1	0.16	0.166667	0.1705	0.17465
+fqscreen_default	spaucimobilis__strain	6	1e-05	1e-05	0.1	0.0666667	0.08	0.0966667	0.1	0.1014
+fqscreen_default	spyogenes__real	6	1e-05	1e-05	0.1	0.0333333	0.04	0.0533333	0.06	0.06225
+fqscreen_default	spyogenes__strain	6	1e-05	1e-05	0.1	0.1	0.12	0.136667	0.141	0.143
+fqscreen_default	uurealyticum__genus	6	0.001		0.8	0.933333	0.97	0.98	0.9855	0.9873
+fqscreen_default	vparadoxus__genus	6	0.0001		0.7	0.8	0.84	0.853333	0.8515	0.85585
+fqscreen_sens	abaumannii__real	3	1e-05	1e-05	0.1	0.133333	0.17	0.17	0.167	0.1692
+fqscreen_sens	abaumannii__strain	3	1e-05	1e-05	0.1	0.133333	0.165	0.168333	0.172	0.1711
+fqscreen_sens	alaidlawii__strain	3	1e-05	1e-05	0.2	0.2	0.22	0.228333	0.237	0.2384
+fqscreen_sens	amuciniphila__real	3	1e-05	1e-05	0.1	0.0333333	0.03	0.0466667	0.046	0.0484
+fqscreen_sens	amuciniphila__strain	3	1e-05	1e-05	0.1	0.0666667	0.08	0.0933333	0.097	0.0972
+fqscreen_sens	apittii__congener	3	1e-05		0.2	0.233333	0.27	0.283333	0.29	0.28635
+fqscreen_sens	axylosoxidans__real	3	1e-05	1e-05	0.1	0.166667	0.18	0.196667	0.193	0.1955
+fqscreen_sens	axylosoxidans__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.113333	0.1155	0.1162
+fqscreen_sens	bcenocepacia__congener	3	1e-05		0.1	0.166667	0.2	0.206667	0.206	0.2068
+fqscreen_sens	bcepacia__real	3	1e-05	1e-05	0.1	0.0666667	0.09	0.106667	0.105	0.1067
+fqscreen_sens	bcepacia__strain	3	1e-05	1e-05	0.1	0.116667	0.12	0.13	0.134	0.1353
+fqscreen_sens	bdiazoefficiens__real	3	1e-05	1e-05	0.1	0.0333333	0.01	0.00333333	0.001	0.0011
+fqscreen_sens	bdiazoefficiens__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.0833333	0.089	0.08985
+fqscreen_sens	bdiminuta__real	3	1e-05	1e-05	0.1	0.0333333	0.03	0.0366667	0.037	0.0375
+fqscreen_sens	bdiminuta__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.123333	0.126	0.12755
+fqscreen_sens	belkanii__congener	3	1e-05		0.5	0.566667	0.58	0.593333	0.59	0.59265
+fqscreen_sens	bfragilis__congener	3	0.0001		0.8	0.866667	0.89	0.89	0.896	0.89555
+fqscreen_sens	bsubtilis__real	3	1e-05	1e-05	0.1	0.0333333	0.01	0.00333333	0.003	0.0038
+fqscreen_sens	bsubtilis__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.121667	0.1235	0.1233
+fqscreen_sens	btheta__real	3	1e-05	1e-05	0.1	0.0333333	0.01	0.00333333	0.001	0.00165
+fqscreen_sens	btheta__strain	3	1e-05	1e-05	0.2	0.233333	0.255	0.256667	0.26	0.2612
+fqscreen_sens	bvelezensis__congener	3	3e-05		0.6	0.7	0.735	0.733333	0.733	0.7345
+fqscreen_sens	cacnes__real	3	1e-05	1e-05	0.1	0.0333333	0.01	0.01	0.013	0.0139
+fqscreen_sens	cacnes__strain	3	1e-05	1e-05	0.1	0.0333333	0.04	0.0366667	0.0425	0.04245
+fqscreen_sens	camycolatum__real	3	1e-05	1e-05	0.1	0.0666667	0.07	0.08	0.079	0.08175
+fqscreen_sens	camycolatum__strain	3	1e-05	1e-05	0.1	0.133333	0.18	0.17	0.1765	0.17745
+fqscreen_sens	cbovis__real	3	1e-05	1e-05	0.1	0.0333333	0.03	0.03	0.034	0.0335
+fqscreen_sens	cgranulosum__congener	3	0.0001		0.8	0.833333	0.83	0.843333	0.843	0.8445
+fqscreen_sens	cindologenes__genus	3	0.001		0.9	0.966667	0.98	0.986667	0.988	0.9886
+fqscreen_sens	cmetallidurans__real	3	1e-05	1e-05	0.1	0.1	0.11	0.113333	0.117	0.1176
+fqscreen_sens	cmetallidurans__strain	3	1e-05	1e-05	0.1	0.1	0.115	0.126667	0.1255	0.1265
+fqscreen_sens	cperfringens__real	3	1e-05	1e-05	0.1	0.0666667	0.08	0.09	0.089	0.09235
+fqscreen_sens	cperfringens__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.116667	0.12	0.12025
+fqscreen_sens	cstriatum__congener	3	0.0001		0.8	0.9	0.89	0.893333	0.8955	0.8969
+fqscreen_sens	ctestosteroni__genus	3	3e-05		0.5	0.6	0.61	0.606667	0.6105	0.6109
+fqscreen_sens	cvibrioides__strain	3	1e-05	1e-05	0.1	0.0666667	0.08	0.09	0.094	0.09455
+fqscreen_sens	dacidovorans__real	3	1e-05	1e-05	0.1	0.0666667	0.09	0.0933333	0.096	0.09605
+fqscreen_sens	dacidovorans__strain	3	1e-05	1e-05	0.1	0.0666667	0.1	0.101667	0.1075	0.1087
+fqscreen_sens	dtsuruhatensis__congener	3	1e-05		0.1	0.166667	0.18	0.175	0.179	0.17905
+fqscreen_sens	ecloacae__genus	3	3e-05		0.5	0.566667	0.595	0.59	0.601	0.6003
+fqscreen_sens	ecoli__real	3	1e-05	1e-05	0.1	0.2	0.21	0.225	0.2265	0.22705
+fqscreen_sens	ecoli__strain	3	1e-05	1e-05	0.2	0.233333	0.24	0.246667	0.2495	0.2496
+fqscreen_sens	efaecalis__strain	3	1e-05	1e-05	0.1	0.133333	0.15	0.148333	0.151	0.1528
+fqscreen_sens	efaecium__congener	3	0.0001		0.8	0.866667	0.88	0.88	0.888	0.8873
+fqscreen_sens	efergusonii__congener	3	1e-05		0.3	0.333333	0.37	0.373333	0.3725	0.37435
+fqscreen_sens	hinfluenzae__real	3	1e-05	1e-05	0.1	0.0666667	0.09	0.1	0.098	0.0995
+fqscreen_sens	hinfluenzae__strain	3	1e-05	1e-05	0.1	0.0333333	0.06	0.07	0.0705	0.07145
+fqscreen_sens	hparainfluenzae__congener	3	3e-05		0.6	0.633333	0.64	0.648333	0.649	0.65165
+fqscreen_sens	hseropedicae__real	3	3e-05	3e-05	0.6	0.6	0.62	0.616667	0.6285	0.63135
+fqscreen_sens	hseropedicae__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.106667	0.112	0.1103
+fqscreen_sens	htyphlonius__congener	3	3e-05		0.6	0.666667	0.66	0.666667	0.6695	0.67195
+fqscreen_sens	kpneumoniae__real	3	1e-05	1e-05	0.1	0.1	0.1	0.113333	0.108	0.1092
+fqscreen_sens	kpneumoniae__strain	3	1e-05	1e-05	0.1	0.0666667	0.08	0.0733333	0.08	0.07945
+fqscreen_sens	krhizophila__genus	3	3e-05		0.8	0.8	0.8	0.816667	0.8165	0.8156
+fqscreen_sens	kvariicola__congener	3	1e-05		0.1	0.133333	0.15	0.151667	0.156	0.155
+fqscreen_sens	lfermentum__congener	3	0.0001		0.9	0.9	0.91	0.92	0.919	0.9215
+fqscreen_sens	ljohnsonii__real	3	1e-05	1e-05	0.1	0.0333333	0.01	0.00333333	0.005	0.00565
+fqscreen_sens	ljohnsonii__strain	3	1e-05	1e-05	0.1	0.133333	0.16	0.163333	0.165	0.16565
+fqscreen_sens	llactis__genus	3	0.0001		0.9	0.9	0.93	0.93	0.933	0.933
+fqscreen_sens	lmurinus__real	3	1e-05	1e-05	0.2	0.266667	0.3	0.303333	0.3035	0.30335
+fqscreen_sens	lmurinus__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.0966667	0.097	0.0983
+fqscreen_sens	lreuteri__real	3	1e-05	1e-05	0.2	0.266667	0.29	0.283333	0.294	0.2939
+fqscreen_sens	lreuteri__strain	3	1e-05	1e-05	0.1	0.133333	0.16	0.163333	0.1715	0.1686
+fqscreen_sens	marginini__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.0733333	0.0775	0.0778
+fqscreen_sens	mextorquens__real	3	1e-05	1e-05	0.3	0.333333	0.34	0.35	0.351	0.3515
+fqscreen_sens	mextorquens__strain	3	1e-05	1e-05	0.1	0.133333	0.13	0.133333	0.136	0.13675
+fqscreen_sens	mfermentans__strain	3	1e-05	1e-05	0.1	0.0333333	0.06	0.06	0.064	0.06335
+fqscreen_sens	mhominis__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.0866667	0.089	0.09015
+fqscreen_sens	mhyorhinis__real	3	0.0001	0.0001	0.8	0.866667	0.9	0.905	0.907	0.90695
+fqscreen_sens	mhyorhinis__strain	3	1e-05	1e-05	0.1	0.0333333	0.03	0.0333333	0.037	0.038
+fqscreen_sens	mintestinale__real	3	1e-05	1e-05	0.1	0	0.01	0.00333333	0.001	0.0001
+fqscreen_sens	mluteus__real	3	1e-05	1e-05	0.1	0.133333	0.17	0.166667	0.169	0.172
+fqscreen_sens	mluteus__strain	3	1e-05	1e-05	0.1	0.1	0.12	0.125	0.1285	0.12985
+fqscreen_sens	mosloensis__real	3	3e-05	0.0001	0.7	0.766667	0.76	0.77	0.771	0.77145
+fqscreen_sens	mosloensis__strain	3	1e-05	1e-05	0.1	0.15	0.17	0.176667	0.177	0.1801
+fqscreen_sens	mpneumoniae__genus	3	0.001		0.9	0.966667	0.98	0.983333	0.986	0.9869
+fqscreen_sens	msalivarium__congener	3	3e-05		0.7	0.75	0.775	0.78	0.783	0.78335
+fqscreen_sens	mtuberculosis__real	3	1e-05	1e-05	0.1	0.05	0.06	0.0666667	0.064	0.06525
+fqscreen_sens	mtuberculosis__strain	3	1e-05	1e-05	0.1	0.0333333	0.02	0.03	0.031	0.03265
+fqscreen_sens	nmeningitidis__genus	3	0.0001		0.9	0.9	0.91	0.91	0.914	0.915
+fqscreen_sens	paeruginosa__real	3	1e-05	1e-05	0.1	0.0333333	0.07	0.0733333	0.077	0.07695
+fqscreen_sens	paeruginosa__strain	3	1e-05	1e-05	0.1	0.0666667	0.08	0.09	0.094	0.09375
+fqscreen_sens	pmirabilis__genus	3	0.0001		0.9	0.9	0.94	0.936667	0.94	0.9396
+fqscreen_sens	ppolymyxa__genus	3	0.0003		0.9	0.966667	0.97	0.973333	0.976	0.97645
+fqscreen_sens	pputida__congener	3	3e-05		0.6	0.666667	0.7	0.71	0.71	0.7106
+fqscreen_sens	rerythropolis__genus	3	0.0001		0.9	0.9	0.94	0.936667	0.9385	0.9391
+fqscreen_sens	rinsidiosa__congener	3	1e-05		0.3	0.4	0.41	0.413333	0.4175	0.419
+fqscreen_sens	rpickettii__real	3	1e-05	1e-05	0.1	0.1	0.115	0.123333	0.122	0.1233
+fqscreen_sens	rpickettii__strain	3	1e-05	1e-05	0.15	0.2	0.215	0.211667	0.2105	0.214
+fqscreen_sens	rpneumotropicus__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.103333	0.103	0.10175
+fqscreen_sens	saureus__real	3	1e-05	1e-05	0.1	0.0333333	0.04	0.0433333	0.0475	0.0466
+fqscreen_sens	saureus__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.08	0.079	0.0806
+fqscreen_sens	scopri__genus	3	0.0003		0.9	0.966667	0.965	0.971667	0.974	0.97355
+fqscreen_sens	senterica__genus	3	3e-05		0.5	0.6	0.59	0.6	0.599	0.6047
+fqscreen_sens	sepidermidis__real	3	1e-05	1e-05	0.15	0.216667	0.215	0.226667	0.235	0.2341
+fqscreen_sens	sepidermidis__strain	3	1e-05	1e-05	0.1	0.0666667	0.07	0.0816667	0.0835	0.0852
+fqscreen_sens	shominis__congener	3	3e-05		0.6	0.7	0.7	0.698333	0.695	0.69365
+fqscreen_sens	smaltophilia__real	3	1e-05	1e-05	0.1	0.133333	0.16	0.163333	0.163	0.1638
+fqscreen_sens	smaltophilia__strain	3	1e-05	1e-05	0.1	0.1	0.13	0.14	0.141	0.1426
+fqscreen_sens	smarcescens__genus	3	3e-05		0.7	0.7	0.7	0.706667	0.71	0.7117
+fqscreen_sens	smitis__real	3	1e-05	1e-05	0.1	0.166667	0.19	0.2	0.1995	0.20005
+fqscreen_sens	soralis__congener	3	1e-05		0.3	0.366667	0.38	0.39	0.3885	0.3906
+fqscreen_sens	spaucimobilis__real	3	1e-05	1e-05	0.1	0.133333	0.14	0.15	0.159	0.1577
+fqscreen_sens	spaucimobilis__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.09	0.095	0.0971
+fqscreen_sens	spyogenes__real	3	1e-05	1e-05	0.1	0.0333333	0.05	0.0566667	0.058	0.059
+fqscreen_sens	spyogenes__strain	3	1e-05	1e-05	0.1	0.1	0.13	0.133333	0.1385	0.1382
+fqscreen_sens	uurealyticum__genus	3	0.0003		0.9	0.933333	0.95	0.956667	0.957	0.9588
+fqscreen_sens	vparadoxus__genus	3	3e-05		0.6	0.633333	0.67	0.666667	0.6675	0.67035
+kraken2_c0	abaumannii__real	36.01	3e-05	3e-05	2.6	0.733333	0.12	0.0616667	0.131	0.15475
+kraken2_c0	abaumannii__strain	36.01	3e-05	3e-05	2.6	0.766667	0.12	0.0633333	0.1255	0.14825
+kraken2_c0	alaidlawii__strain	36.01	3e-05	3e-05	2.5	0.666667	0.06	0.133333	0.2015	0.2226
+kraken2_c0	amuciniphila__real	36.01	3e-05	3e-05	2.7	0.866667	0.22	0.04	0.025	0.0475
+kraken2_c0	amuciniphila__strain	36.01	3e-05	3e-05	2.6	0.816667	0.2	0.0166667	0.047	0.07115
+kraken2_c0	apittii__congener	36.01	3e-05		2.3	0.533333	0.12	0.313333	0.373	0.39695
+kraken2_c0	axylosoxidans__real	36.01	3e-05	3e-05	2.5	0.666667	0.04	0.16	0.22	0.2449
+kraken2_c0	axylosoxidans__strain	36.01	3e-05	3e-05	2.6	0.8	0.175	0.0133333	0.071	0.0942
+kraken2_c0	bcenocepacia__congener	36.01	3e-05		2.5	0.666667	0.04	0.156667	0.22	0.2436
+kraken2_c0	bcepacia__real	36.01	3e-05	3e-05	2.6	0.783333	0.165	0.03	0.089	0.11085
+kraken2_c0	bcepacia__strain	36.01	3e-05	3e-05	2.6	0.766667	0.16	0.03	0.09	0.1147
+kraken2_c0	bdiazoefficiens__real	36.01	3e-05	3e-05	2.7	0.933333	0.28	0.09	0.026	0.0019
+kraken2_c0	bdiazoefficiens__strain	36.01	3e-05	3e-05	2.6	0.85	0.2	0.0233333	0.036	0.0638
+kraken2_c0	bdiminuta__real	36.01	3e-05	3e-05	2.7	0.866667	0.23	0.05	0.0155	0.0405
+kraken2_c0	bdiminuta__strain	36.01	3e-05	3e-05	2.65	0.8	0.145	0.0266667	0.084	0.1075
+kraken2_c0	belkanii__congener	36.01	0.0001		2	0.166667	0.46	0.636667	0.6965	0.72205
+kraken2_c0	bfragilis__congener	36.01	0.001		1.8	0.133333	0.69	0.86	0.921	0.9441
+kraken2_c0	bsubtilis__real	36.01	3e-05	3e-05	2.7	0.9	0.27	0.0833333	0.022	0.00145
+kraken2_c0	bsubtilis__strain	36.01	3e-05	3e-05	2.6	0.8	0.16	0.02	0.076	0.0989
+kraken2_c0	btheta__real	36.01	3e-05	3e-05	2.7	0.933333	0.26	0.0883333	0.0255	0.0013
+kraken2_c0	btheta__strain	36.01	3e-05	3e-05	2.5	0.633333	0.045	0.16	0.221	0.2446
+kraken2_c0	bvelezensis__congener	36.01	0.0003		1.9	0.133333	0.58	0.763333	0.82	0.84495
+kraken2_c0	cacnes__real	36.01	3e-05	3e-05	2.7	0.9	0.26	0.0766667	0.013	0.01155
+kraken2_c0	cacnes__strain	36.01	3e-05	3e-05	2.7	0.9	0.26	0.0733333	0.011	0.0129
+kraken2_c0	camycolatum__real	36.01	3e-05	3e-05	2.7	0.8	0.18	0.0166667	0.066	0.0905
+kraken2_c0	camycolatum__strain	36.01	3e-05	3e-05	2.6	0.733333	0.1	0.08	0.1365	0.16155
+kraken2_c0	cbovis__real	36.01	3e-05	3e-05	2.7	0.866667	0.225	0.0533333	0.0105	0.03505
+kraken2_c0	cgranulosum__congener	36.01	0.0003		1.8	0.133333	0.655	0.836667	0.899	0.9237
+kraken2_c0	cindologenes__genus	36.01	0.01		1.7	0.133333	0.72	0.908333	0.968	0.9911
+kraken2_c0	cmetallidurans__real	36.01	3e-05	3e-05	2.6	0.766667	0.135	0.03	0.092	0.11595
+kraken2_c0	cmetallidurans__strain	36.01	3e-05	3e-05	2.6	0.8	0.17	0.0166667	0.081	0.10255
+kraken2_c0	cperfringens__real	36.01	3e-05	3e-05	2.6	0.833333	0.18	0.0166667	0.063	0.08805
+kraken2_c0	cperfringens__strain	36.01	3e-05	3e-05	2.6	0.8	0.17	0.015	0.069	0.09275
+kraken2_c0	cstriatum__congener	36.01	0.001		1.75	0.133333	0.68	0.863333	0.924	0.9488
+kraken2_c0	ctestosteroni__genus	36.01	0.0001		1.95	0.166667	0.49	0.67	0.731	0.75385
+kraken2_c0	cvibrioides__strain	36.01	3e-05	3e-05	2.65	0.866667	0.19	0.0216667	0.045	0.06855
+kraken2_c0	dacidovorans__real	36.01	3e-05	3e-05	2.6	0.8	0.17	0.0166667	0.071	0.09415
+kraken2_c0	dacidovorans__strain	36.01	3e-05	3e-05	2.6	0.8	0.19	0.0133333	0.0615	0.0869
+kraken2_c0	dtsuruhatensis__congener	36.01	3e-05		2.6	0.733333	0.1	0.09	0.15	0.17365
+kraken2_c0	ecloacae__genus	36.01	0.0001		2	0.133333	0.5	0.666667	0.7305	0.75275
+kraken2_c0	ecoli__real	36.01	3e-05	3e-05	2.5	0.666667	0.05	0.133333	0.193	0.218
+kraken2_c0	ecoli__strain	36.01	3e-05	3e-05	2.5	0.666667	0.05	0.15	0.21	0.2322
+kraken2_c0	efaecalis__strain	36.01	3e-05	3e-05	2.6	0.766667	0.14	0.0433333	0.1055	0.12985
+kraken2_c0	efaecium__congener	36.01	0.0003		1.8	0.133333	0.665	0.841667	0.902	0.927
+kraken2_c0	efergusonii__congener	36.01	0.0001		2.3	0.466667	0.16	0.331667	0.394	0.4199
+kraken2_c0	hinfluenzae__real	36.01	3e-05	3e-05	2.6	0.833333	0.17	0.02	0.0725	0.096
+kraken2_c0	hinfluenzae__strain	36.01	3e-05	3e-05	2.65	0.833333	0.22	0.0433333	0.0225	0.0452
+kraken2_c0	hparainfluenzae__congener	36.01	0.0001		1.9	0.1	0.545	0.713333	0.773	0.7975
+kraken2_c0	hseropedicae__real	36.01	0.0001	0.0001	2	0.133333	0.49	0.656667	0.723	0.7426
+kraken2_c0	hseropedicae__strain	36.01	3e-05	3e-05	2.7	0.766667	0.17	0.0166667	0.0595	0.0863
+kraken2_c0	htyphlonius__congener	36.01	0.0001		2	0.133333	0.5	0.676667	0.739	0.76325
+kraken2_c0	kpneumoniae__real	36.01	3e-05	3e-05	2.6	0.8	0.18	0.0133333	0.072	0.0977
+kraken2_c0	kpneumoniae__strain	36.01	3e-05	3e-05	2.7	0.833333	0.205	0.0333333	0.028	0.05155
+kraken2_c0	krhizophila__genus	36.01	0.0003		1.8	0.116667	0.62	0.816667	0.875	0.9007
+kraken2_c0	kvariicola__congener	36.01	3e-05		2.6	0.733333	0.11	0.0666667	0.125	0.1483
+kraken2_c0	lfermentum__congener	36.01	0.001		1.7	0.133333	0.68	0.865	0.921	0.9447
+kraken2_c0	ljohnsonii__real	36.01	3e-05	3e-05	2.7	0.9	0.265	0.0833333	0.021	0.0032
+kraken2_c0	ljohnsonii__strain	36.01	3e-05	3e-05	2.5	0.733333	0.11	0.0666667	0.1285	0.1514
+kraken2_c0	llactis__genus	36.01	0.001		1.75	0.133333	0.7	0.873333	0.94	0.9636
+kraken2_c0	lmurinus__real	36.01	3e-05	3e-05	2.4	0.533333	0.1	0.283333	0.3385	0.36445
+kraken2_c0	lmurinus__strain	36.01	3e-05	3e-05	2.7	0.833333	0.19	0.0166667	0.052	0.07555
+kraken2_c0	lreuteri__real	36.01	3e-05	3e-05	2.5	0.6	0.05	0.21	0.276	0.3
+kraken2_c0	lreuteri__strain	36.01	3e-05	3e-05	2.6	0.766667	0.12	0.0666667	0.125	0.14855
+kraken2_c0	marginini__strain	36.01	3e-05	3e-05	2.7	0.833333	0.21	0.03	0.032	0.0561
+kraken2_c0	mextorquens__real	36.01	0.0001	0.0001	2.3	0.466667	0.17	0.348333	0.4075	0.4316
+kraken2_c0	mextorquens__strain	36.01	3e-05	3e-05	2.6	0.733333	0.145	0.0333333	0.093	0.117
+kraken2_c0	mfermentans__strain	36.01	3e-05	3e-05	2.7	0.866667	0.23	0.0466667	0.014	0.0388
+kraken2_c0	mhominis__strain	36.01	3e-05	3e-05	2.7	0.8	0.19	0.0133333	0.0525	0.07745
+kraken2_c0	mhyorhinis__real	36.01	0.0003	0.0003	1.8	0.1	0.64	0.825	0.885	0.9082
+kraken2_c0	mhyorhinis__strain	36.01	3e-05	3e-05	2.7	0.9	0.26	0.0733333	0.0095	0.013
+kraken2_c0	mintestinale__real	36.01	3e-05	3e-05	2.7	0.883333	0.275	0.0933333	0.027	0.0027
+kraken2_c0	mluteus__real	36.01	3e-05	3e-05	2.55	0.733333	0.12	0.0733333	0.1315	0.1567
+kraken2_c0	mluteus__strain	36.01	3e-05	3e-05	2.6	0.766667	0.14	0.03	0.09	0.11355
+kraken2_c0	mosloensis__real	36.01	0.0003	0.0003	1.9	0.1	0.58	0.746667	0.807	0.83095
+kraken2_c0	mosloensis__strain	36.01	3e-05	3e-05	2.5	0.7	0.11	0.0733333	0.1385	0.1629
+kraken2_c0	mpneumoniae__genus	36.01	0.01		1.7	0.133333	0.72	0.903333	0.9675	0.991
+kraken2_c0	msalivarium__congener	36.01	0.0003		1.85	0.1	0.64	0.816667	0.876	0.8998
+kraken2_c0	mtuberculosis__real	36.01	3e-05	3e-05	2.7	0.866667	0.24	0.06	0.005	0.0278
+kraken2_c0	mtuberculosis__strain	36.01	3e-05	3e-05	2.7	0.9	0.26	0.08	0.015	0.0073
+kraken2_c0	nmeningitidis__genus	36.01	0.001		1.7	0.133333	0.7	0.873333	0.932	0.956
+kraken2_c0	paeruginosa__real	36.01	3e-05	3e-05	2.7	0.8	0.18	0.015	0.063	0.0845
+kraken2_c0	paeruginosa__strain	36.01	3e-05	3e-05	2.7	0.8	0.2	0.02	0.0435	0.0684
+kraken2_c0	pmirabilis__genus	36.01	0.001		1.8	0.1	0.7	0.88	0.943	0.96525
+kraken2_c0	ppolymyxa__genus	36.01	0.01		1.7	0.133333	0.72	0.896667	0.9565	0.9812
+kraken2_c0	pputida__congener	36.01	0.0003		1.9	0.133333	0.57	0.741667	0.812	0.83505
+kraken2_c0	rerythropolis__genus	36.01	0.001		1.75	0.133333	0.7	0.883333	0.946	0.9699
+kraken2_c0	rinsidiosa__congener	36.01	0.0001		2.2	0.366667	0.27	0.446667	0.507	0.53435
+kraken2_c0	rpickettii__real	36.01	3e-05	3e-05	2.6	0.766667	0.13	0.0433333	0.1045	0.1286
+kraken2_c0	rpickettii__strain	36.01	3e-05	3e-05	2.5	0.7	0.05	0.123333	0.189	0.2131
+kraken2_c0	rpneumotropicus__strain	36.01	3e-05	3e-05	2.7	0.833333	0.19	0.0166667	0.051	0.07655
+kraken2_c0	saureus__real	36.01	3e-05	3e-05	2.6	0.866667	0.21	0.0433333	0.023	0.04745
+kraken2_c0	saureus__strain	36.01	3e-05	3e-05	2.6	0.866667	0.21	0.0333333	0.0275	0.05275
+kraken2_c0	scopri__genus	36.01	0.01		1.7	0.1	0.72	0.901667	0.96	0.98475
+kraken2_c0	senterica__genus	36.01	0.0001		1.9	0.133333	0.49	0.656667	0.7235	0.74845
+kraken2_c0	sepidermidis__real	36.01	3e-05	3e-05	2.5	0.666667	0.05	0.15	0.2125	0.23605
+kraken2_c0	sepidermidis__strain	36.01	3e-05	3e-05	2.7	0.833333	0.21	0.03	0.033	0.05665
+kraken2_c0	shominis__congener	36.01	0.0003		1.9	0.133333	0.57	0.746667	0.8105	0.8338
+kraken2_c0	smaltophilia__real	36.01	3e-05	3e-05	2.5	0.7	0.05	0.126667	0.185	0.21105
+kraken2_c0	smaltophilia__strain	36.01	3e-05	3e-05	2.6	0.733333	0.155	0.03	0.093	0.1187
+kraken2_c0	smarcescens__genus	36.01	0.0003		1.8	0.1	0.57	0.753333	0.817	0.8408
+kraken2_c0	smitis__real	36.01	3e-05	3e-05	2.5	0.683333	0.06	0.133333	0.201	0.2196
+kraken2_c0	soralis__congener	36.01	0.0001		2.3	0.35	0.23	0.406667	0.4745	0.49965
+kraken2_c0	spaucimobilis__real	36.01	3e-05	3e-05	2.5	0.7	0.095	0.08	0.145	0.168
+kraken2_c0	spaucimobilis__strain	36.01	3e-05	3e-05	2.7	0.833333	0.19	0.0166667	0.046	0.0691
+kraken2_c0	spyogenes__real	36.01	3e-05	3e-05	2.7	0.833333	0.22	0.0316667	0.0285	0.0531
+kraken2_c0	spyogenes__strain	36.01	3e-05	3e-05	2.6	0.8	0.14	0.0266667	0.0895	0.1147
+kraken2_c0	uurealyticum__genus	36.01	0.001		1.7	0.133333	0.72	0.893333	0.954	0.9789
+kraken2_c0	vparadoxus__genus	36.01	0.0001		2	0.133333	0.54	0.72	0.7855	0.8074
+kraken2_c0.5	abaumannii__real	3	1e-05	1e-05	0.3	0.4	0.37	0.381667	0.382	0.3822
+kraken2_c0.5	abaumannii__strain	3	1e-05	1e-05	0.3	0.35	0.35	0.356667	0.3615	0.3605
+kraken2_c0.5	alaidlawii__strain	3	1e-05	1e-05	0.4	0.366667	0.39	0.4	0.403	0.4031
+kraken2_c0.5	amuciniphila__real	3	1e-05	1e-05	0.1	0.1	0.12	0.12	0.1245	0.12465
+kraken2_c0.5	amuciniphila__strain	3	1e-05	1e-05	0.3	0.366667	0.36	0.373333	0.376	0.37555
+kraken2_c0.5	apittii__congener	3	0.0003		0.95	0.966667	0.97	0.97	0.97	0.96965
+kraken2_c0.5	axylosoxidans__real	3	3e-05	0.0001	0.8	0.766667	0.79	0.79	0.7855	0.78495
+kraken2_c0.5	axylosoxidans__strain	3	1e-05	1e-05	0.2	0.166667	0.2	0.196667	0.202	0.20125
+kraken2_c0.5	bcenocepacia__congener	3	0.0001		0.9	0.933333	0.92	0.933333	0.933	0.93255
+kraken2_c0.5	bcepacia__real	3	1e-05	1e-05	0.3	0.333333	0.33	0.33	0.335	0.3328
+kraken2_c0.5	bcepacia__strain	3	1e-05	1e-05	0.3	0.366667	0.34	0.35	0.3505	0.3524
+kraken2_c0.5	bdiazoefficiens__real	3	1e-05	1e-05	0	0	0.01	0.0183333	0.019	0.0196
+kraken2_c0.5	bdiazoefficiens__strain	3	1e-05	1e-05	0.1	0.166667	0.15	0.156667	0.1615	0.161
+kraken2_c0.5	bdiminuta__real	3	1e-05	1e-05	0.3	0.3	0.34	0.335	0.343	0.34435
+kraken2_c0.5	bdiminuta__strain	3	1e-05	1e-05	0.3	0.383333	0.38	0.38	0.3865	0.3866
+kraken2_c0.5	belkanii__congener	3	0.0003		1	0.966667	0.98	0.976667	0.978	0.9784
+kraken2_c0.5	bfragilis__congener	3	0.01		1	1	1	0.996667	0.997	0.9974
+kraken2_c0.5	bsubtilis__real	3	1e-05	1e-05	0.1	0.0666667	0.065	0.0666667	0.069	0.0685
+kraken2_c0.5	bsubtilis__strain	3	1e-05	1e-05	0.2	0.266667	0.26	0.25	0.254	0.25465
+kraken2_c0.5	btheta__real	3	1e-05	1e-05	0	0.0333333	0.01	0.0133333	0.013	0.0132
+kraken2_c0.5	btheta__strain	3	1e-05	1e-05	0.3	0.366667	0.36	0.373333	0.369	0.36735
+kraken2_c0.5	bvelezensis__congener	3	0.001		1	0.966667	0.99	0.983333	0.9855	0.9852
+kraken2_c0.5	cacnes__real	3	1e-05	1e-05	0.1	0.0666667	0.06	0.0666667	0.069	0.06775
+kraken2_c0.5	cacnes__strain	3	1e-05	1e-05	0.1	0.0666667	0.06	0.0633333	0.063	0.0624
+kraken2_c0.5	camycolatum__real	3	3e-05	3e-05	0.7	0.7	0.73	0.73	0.732	0.7332
+kraken2_c0.5	camycolatum__strain	3	3e-05	3e-05	0.5	0.566667	0.58	0.583333	0.586	0.58535
+kraken2_c0.5	cbovis__real	3	1e-05	1e-05	0.2	0.25	0.28	0.265	0.27	0.27045
+kraken2_c0.5	cgranulosum__congener	3	0.01		1	1	1	0.996667	0.997	0.9974
+kraken2_c0.5	cindologenes__genus	3	-		1	1	1	1	1	0.9999
+kraken2_c0.5	cmetallidurans__real	3	1e-05	1e-05	0.2	0.216667	0.25	0.253333	0.255	0.25595
+kraken2_c0.5	cmetallidurans__strain	3	1e-05	1e-05	0.3	0.366667	0.36	0.376667	0.373	0.3747
+kraken2_c0.5	cperfringens__real	3	1e-05	1e-05	0.3	0.35	0.34	0.346667	0.345	0.34495
+kraken2_c0.5	cperfringens__strain	3	1e-05	1e-05	0.3	0.333333	0.33	0.346667	0.34	0.34275
+kraken2_c0.5	cstriatum__congener	3	0.01		1	1	0.99	0.996667	0.998	0.9976
+kraken2_c0.5	ctestosteroni__genus	3	0.01		1	1	0.99	0.993333	0.994	0.9946
+kraken2_c0.5	cvibrioides__strain	3	1e-05	1e-05	0.2	0.266667	0.27	0.266667	0.2745	0.27265
+kraken2_c0.5	dacidovorans__real	3	1e-05	1e-05	0.3	0.266667	0.29	0.31	0.303	0.3036
+kraken2_c0.5	dacidovorans__strain	3	1e-05	1e-05	0.2	0.266667	0.28	0.276667	0.279	0.28135
+kraken2_c0.5	dtsuruhatensis__congener	3	3e-05		0.6	0.633333	0.62	0.626667	0.6335	0.6333
+kraken2_c0.5	ecloacae__genus	3	0.001		1	0.966667	0.99	0.986667	0.988	0.9879
+kraken2_c0.5	ecoli__real	3	1e-05	1e-05	0.3	0.266667	0.3	0.303333	0.308	0.3066
+kraken2_c0.5	ecoli__strain	3	1e-05	1e-05	0.4	0.433333	0.41	0.418333	0.42	0.41955
+kraken2_c0.5	efaecalis__strain	3	1e-05	1e-05	0.2	0.2	0.23	0.23	0.231	0.23185
+kraken2_c0.5	efaecium__congener	3	0.0003		1	0.966667	0.98	0.98	0.981	0.98
+kraken2_c0.5	efergusonii__congener	3	0.0001		0.85	0.833333	0.85	0.863333	0.8635	0.8618
+kraken2_c0.5	hinfluenzae__real	3	3e-05	3e-05	0.5	0.5	0.51	0.516667	0.5155	0.51705
+kraken2_c0.5	hinfluenzae__strain	3	1e-05	1e-05	0.4	0.4	0.4	0.4	0.4	0.40095
+kraken2_c0.5	hparainfluenzae__congener	3	0.001		1	0.966667	0.99	0.986667	0.986	0.98705
+kraken2_c0.5	hseropedicae__real	3	0.01	-	1	1	1	0.996667	0.998	0.9984
+kraken2_c0.5	hseropedicae__strain	3	1e-05	1e-05	0.2	0.2	0.2	0.196667	0.203	0.2025
+kraken2_c0.5	htyphlonius__congener	3	0.0001		0.9	0.933333	0.93	0.93	0.931	0.93225
+kraken2_c0.5	kpneumoniae__real	3	1e-05	1e-05	0.1	0.166667	0.17	0.168333	0.17	0.1704
+kraken2_c0.5	kpneumoniae__strain	3	1e-05	1e-05	0.1	0.0666667	0.08	0.09	0.095	0.09425
+kraken2_c0.5	krhizophila__genus	3	0.01		1	1	1	0.996667	0.999	0.9991
+kraken2_c0.5	kvariicola__congener	3	3e-05		0.8	0.766667	0.79	0.79	0.789	0.7889
+kraken2_c0.5	lfermentum__congener	3	0.001		1	0.966667	0.99	0.99	0.992	0.9924
+kraken2_c0.5	ljohnsonii__real	3	1e-05	1e-05	0	0.0333333	0.05	0.0466667	0.0515	0.05215
+kraken2_c0.5	ljohnsonii__strain	3	1e-05	1e-05	0.4	0.433333	0.43	0.433333	0.432	0.4346
+kraken2_c0.5	llactis__genus	3	0.01		1	1	0.99	0.996667	0.998	0.9977
+kraken2_c0.5	lmurinus__real	3	0.0001	0.0003	0.9	0.933333	0.93	0.933333	0.9325	0.9332
+kraken2_c0.5	lmurinus__strain	3	1e-05	1e-05	0.2	0.266667	0.28	0.276667	0.274	0.2764
+kraken2_c0.5	lreuteri__real	3	3e-05	3e-05	0.7	0.666667	0.68	0.68	0.6845	0.6808
+kraken2_c0.5	lreuteri__strain	3	3e-05	3e-05	0.6	0.533333	0.58	0.59	0.595	0.5953
+kraken2_c0.5	marginini__strain	3	1e-05	1e-05	0.4	0.433333	0.43	0.428333	0.428	0.4299
+kraken2_c0.5	mextorquens__real	3	0.0001	0.0001	0.9	0.833333	0.86	0.863333	0.86	0.86155
+kraken2_c0.5	mextorquens__strain	3	1e-05	3e-05	0.5	0.5	0.51	0.52	0.518	0.5174
+kraken2_c0.5	mfermentans__strain	3	1e-05	1e-05	0.2	0.2	0.21	0.215	0.215	0.217
+kraken2_c0.5	mhominis__strain	3	1e-05	1e-05	0.4	0.466667	0.48	0.47	0.469	0.4714
+kraken2_c0.5	mhyorhinis__real	3	0.0003	0.0003	0.9	0.933333	0.94	0.936667	0.938	0.9382
+kraken2_c0.5	mhyorhinis__strain	3	1e-05	1e-05	0.15	0.2	0.21	0.21	0.214	0.21295
+kraken2_c0.5	mintestinale__real	3	1e-05	1e-05	0	0	0	0	0.001	0.0015
+kraken2_c0.5	mluteus__real	3	3e-05	3e-05	0.5	0.5	0.51	0.51	0.507	0.5073
+kraken2_c0.5	mluteus__strain	3	3e-05	3e-05	0.5	0.5	0.51	0.518333	0.515	0.51765
+kraken2_c0.5	mosloensis__real	3	0.0003	0.0003	1	0.966667	0.97	0.97	0.971	0.97125
+kraken2_c0.5	mosloensis__strain	3	3e-05	3e-05	0.75	0.766667	0.77	0.775	0.77	0.7713
+kraken2_c0.5	mpneumoniae__genus	3	-		1	1	1	1	1	1
+kraken2_c0.5	msalivarium__congener	3	0.01		1	1	0.99	0.996667	0.995	0.9957
+kraken2_c0.5	mtuberculosis__real	3	1e-05	1e-05	0.4	0.433333	0.45	0.453333	0.456	0.4557
+kraken2_c0.5	mtuberculosis__strain	3	1e-05	1e-05	0	0.0333333	0.02	0.0266667	0.028	0.029
+kraken2_c0.5	nmeningitidis__genus	3	0.01		1	1	1	0.996667	0.998	0.9987
+kraken2_c0.5	paeruginosa__real	3	1e-05	1e-05	0.1	0.166667	0.16	0.166667	0.168	0.17045
+kraken2_c0.5	paeruginosa__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.103333	0.1065	0.1067
+kraken2_c0.5	pmirabilis__genus	3	0.01		1	1	0.99	0.995	0.995	0.9959
+kraken2_c0.5	ppolymyxa__genus	3	0.01		1	1	0.99	0.996667	0.999	0.999
+kraken2_c0.5	pputida__congener	3	0.01		1	1	1	0.996667	0.997	0.9973
+kraken2_c0.5	rerythropolis__genus	3	0.01		1	1	1	1	0.999	0.9993
+kraken2_c0.5	rinsidiosa__congener	3	0.0003		1	0.966667	0.97	0.973333	0.975	0.9756
+kraken2_c0.5	rpickettii__real	3	1e-05	1e-05	0.3	0.366667	0.375	0.38	0.3785	0.38165
+kraken2_c0.5	rpickettii__strain	3	3e-05	3e-05	0.6	0.633333	0.65	0.643333	0.6455	0.6468
+kraken2_c0.5	rpneumotropicus__strain	3	1e-05	1e-05	0.2	0.233333	0.23	0.228333	0.235	0.23445
+kraken2_c0.5	saureus__real	3	1e-05	1e-05	0.1	0.0666667	0.08	0.0833333	0.086	0.0886
+kraken2_c0.5	saureus__strain	3	1e-05	1e-05	0.1	0.133333	0.15	0.153333	0.152	0.1506
+kraken2_c0.5	scopri__genus	3	-		1	1	1	1	1	1
+kraken2_c0.5	senterica__genus	3	0.001		1	0.966667	0.98	0.983333	0.984	0.9849
+kraken2_c0.5	sepidermidis__real	3	1e-05	1e-05	0.3	0.333333	0.31	0.313333	0.3155	0.3201
+kraken2_c0.5	sepidermidis__strain	3	1e-05	1e-05	0.1	0.15	0.16	0.163333	0.158	0.1591
+kraken2_c0.5	shominis__congener	3	0.0003		0.95	0.966667	0.97	0.976667	0.978	0.97845
+kraken2_c0.5	smaltophilia__real	3	0.0001	0.0001	0.9	0.866667	0.88	0.885	0.882	0.88295
+kraken2_c0.5	smaltophilia__strain	3	1e-05	1e-05	0.2	0.266667	0.27	0.273333	0.2765	0.2757
+kraken2_c0.5	smarcescens__genus	3	0.01		1	1	0.99	0.996667	0.996	0.9961
+kraken2_c0.5	smitis__real	3	0.0001	0.0001	0.8	0.833333	0.825	0.83	0.8275	0.8277
+kraken2_c0.5	soralis__congener	3	0.0003		0.9	0.966667	0.97	0.97	0.972	0.97235
+kraken2_c0.5	spaucimobilis__real	3	1e-05	1e-05	0.2	0.2	0.22	0.22	0.22	0.2202
+kraken2_c0.5	spaucimobilis__strain	3	1e-05	1e-05	0.1	0.0666667	0.09	0.0933333	0.093	0.09385
+kraken2_c0.5	spyogenes__real	3	1e-05	1e-05	0.2	0.2	0.2	0.2	0.2015	0.20295
+kraken2_c0.5	spyogenes__strain	3	1e-05	1e-05	0.2	0.2	0.21	0.21	0.213	0.21025
+kraken2_c0.5	uurealyticum__genus	3	-		1	1	1	1	1	1
+kraken2_c0.5	vparadoxus__genus	3	0.01		1	1	1	1	0.999	0.9992
+kunpeng_c0	abaumannii__real	32.01	3e-05	3e-05	2	0.6	0.07	0.0733333	0.132	0.1512
+kunpeng_c0	abaumannii__strain	32.01	3e-05	3e-05	2	0.6	0.07	0.0666667	0.124	0.14505
+kunpeng_c0	alaidlawii__strain	32.01	3e-05	3e-05	1.9	0.533333	0.05	0.146667	0.194	0.21605
+kunpeng_c0	amuciniphila__real	32.01	3e-05	3e-05	2.1	0.666667	0.17	0.0266667	0.026	0.0467
+kunpeng_c0	amuciniphila__strain	32.01	3e-05	3e-05	2.1	0.7	0.16	0.0166667	0.049	0.0675
+kunpeng_c0	apittii__congener	32.01	3e-05		1.8	0.416667	0.09	0.24	0.295	0.31235
+kunpeng_c0	axylosoxidans__real	32.01	3e-05	3e-05	1.95	0.533333	0.04	0.133333	0.1875	0.20625
+kunpeng_c0	axylosoxidans__strain	32.01	3e-05	3e-05	2.1	0.666667	0.13	0.0133333	0.068	0.0896
+kunpeng_c0	bcenocepacia__congener	32.01	3e-05		2	0.566667	0.04	0.13	0.177	0.1999
+kunpeng_c0	bcepacia__real	32.01	3e-05	3e-05	2.1	0.666667	0.12	0.03	0.084	0.1052
+kunpeng_c0	bcepacia__strain	32.01	3e-05	3e-05	2	0.633333	0.11	0.04	0.0855	0.10845
+kunpeng_c0	bdiazoefficiens__real	32.01	3e-05	3e-05	2.2	0.733333	0.22	0.0733333	0.022	0.0017
+kunpeng_c0	bdiazoefficiens__strain	32.01	3e-05	3e-05	2.1	0.666667	0.17	0.0166667	0.043	0.0619
+kunpeng_c0	bdiminuta__real	32.01	3e-05	3e-05	2.1	0.733333	0.19	0.0333333	0.019	0.0387
+kunpeng_c0	bdiminuta__strain	32.01	3e-05	3e-05	2.1	0.6	0.13	0.03	0.082	0.1011
+kunpeng_c0	belkanii__congener	32.01	0.0001		1.55	0.133333	0.41	0.561667	0.609	0.6314
+kunpeng_c0	bfragilis__congener	32.01	0.0003		1.2	0.133333	0.69	0.836667	0.8905	0.9124
+kunpeng_c0	bsubtilis__real	32.01	3e-05	3e-05	2.2	0.766667	0.23	0.0766667	0.02	0.00065
+kunpeng_c0	bsubtilis__strain	32.01	3e-05	3e-05	2	0.633333	0.13	0.025	0.076	0.09685
+kunpeng_c0	btheta__real	32.01	3e-05	3e-05	2.2	0.8	0.22	0.0733333	0.022	0.0011
+kunpeng_c0	btheta__strain	32.01	3e-05	3e-05	1.9	0.466667	0.05	0.163333	0.221	0.2401
+kunpeng_c0	bvelezensis__congener	32.01	0.0001		1.4	0.1	0.55	0.703333	0.7565	0.7759
+kunpeng_c0	cacnes__real	32.01	3e-05	3e-05	2.2	0.733333	0.21	0.0633333	0.009	0.0113
+kunpeng_c0	cacnes__strain	32.01	3e-05	3e-05	2.2	0.766667	0.21	0.06	0.008	0.0126
+kunpeng_c0	camycolatum__real	32.01	3e-05	3e-05	2.1	0.666667	0.14	0.0133333	0.06	0.0815
+kunpeng_c0	camycolatum__strain	32.01	3e-05	3e-05	2	0.6	0.08	0.0766667	0.13	0.1537
+kunpeng_c0	cbovis__real	32.01	3e-05	3e-05	2.2	0.7	0.19	0.0433333	0.0115	0.0327
+kunpeng_c0	cgranulosum__congener	32.01	0.0003		1.3	0.133333	0.64	0.798333	0.846	0.87
+kunpeng_c0	cindologenes__genus	32.01	0.01		1.2	0.233333	0.76	0.916667	0.967	0.9867
+kunpeng_c0	cmetallidurans__real	32.01	3e-05	3e-05	2.1	0.6	0.12	0.04	0.093	0.1122
+kunpeng_c0	cmetallidurans__strain	32.01	3e-05	3e-05	2.1	0.666667	0.14	0.0266667	0.077	0.09925
+kunpeng_c0	cperfringens__real	32.01	3e-05	3e-05	2.1	0.666667	0.13	0.0133333	0.065	0.08515
+kunpeng_c0	cperfringens__strain	32.01	3e-05	3e-05	2.1	0.666667	0.13	0.0216667	0.072	0.0917
+kunpeng_c0	cstriatum__congener	32.01	0.0003		1.3	0.166667	0.68	0.836667	0.889	0.90945
+kunpeng_c0	ctestosteroni__genus	32.01	0.0001		1.55	0.1	0.42	0.58	0.632	0.65435
+kunpeng_c0	cvibrioides__strain	32.01	3e-05	3e-05	2.1	0.7	0.17	0.0133333	0.0445	0.0655
+kunpeng_c0	dacidovorans__real	32.01	3e-05	3e-05	2.1	0.666667	0.12	0.02	0.073	0.09045
+kunpeng_c0	dacidovorans__strain	32.01	3e-05	3e-05	2.1	0.666667	0.14	0.0166667	0.062	0.08065
+kunpeng_c0	dtsuruhatensis__congener	32.01	3e-05		1.9	0.633333	0.08	0.0866667	0.1355	0.1569
+kunpeng_c0	ecloacae__genus	32.01	0.0001		1.5	0.133333	0.43	0.581667	0.622	0.64425
+kunpeng_c0	ecoli__real	32.01	3e-05	3e-05	2	0.533333	0.04	0.143333	0.1955	0.2149
+kunpeng_c0	ecoli__strain	32.01	3e-05	3e-05	1.9	0.5	0.04	0.146667	0.2095	0.2275
+kunpeng_c0	efaecalis__strain	32.01	3e-05	3e-05	2.1	0.633333	0.1	0.05	0.1045	0.12615
+kunpeng_c0	efaecium__congener	32.01	0.0003		1.2	0.166667	0.67	0.826667	0.877	0.8999
+kunpeng_c0	efergusonii__congener	32.01	3e-05		1.8	0.4	0.17	0.306667	0.3555	0.375
+kunpeng_c0	hinfluenzae__real	32.01	3e-05	3e-05	2.1	0.6	0.13	0.02	0.0695	0.09105
+kunpeng_c0	hinfluenzae__strain	32.01	3e-05	3e-05	2.15	0.7	0.19	0.0333333	0.022	0.04215
+kunpeng_c0	hparainfluenzae__congener	32.01	0.0001		1.5	0.133333	0.47	0.625	0.673	0.6939
+kunpeng_c0	hseropedicae__real	32.01	0.0001	0.0001	1.5	0.1	0.48	0.621667	0.6685	0.6922
+kunpeng_c0	hseropedicae__strain	32.01	3e-05	3e-05	2.1	0.666667	0.14	0.02	0.062	0.08205
+kunpeng_c0	htyphlonius__congener	32.01	0.0001		1.45	0.133333	0.48	0.626667	0.6765	0.70115
+kunpeng_c0	kpneumoniae__real	32.01	3e-05	3e-05	2.1	0.616667	0.13	0.03	0.075	0.0968
+kunpeng_c0	kpneumoniae__strain	32.01	3e-05	3e-05	2.15	0.7	0.18	0.02	0.03	0.0509
+kunpeng_c0	krhizophila__genus	32.01	0.0003		1.4	0.1	0.61	0.77	0.819	0.8405
+kunpeng_c0	kvariicola__congener	32.01	3e-05		2	0.6	0.085	0.0633333	0.116	0.1351
+kunpeng_c0	lfermentum__congener	32.01	0.0003		1.2	0.166667	0.71	0.85	0.906	0.9251
+kunpeng_c0	ljohnsonii__real	32.01	3e-05	3e-05	2.2	0.766667	0.22	0.07	0.018	0.0032
+kunpeng_c0	ljohnsonii__strain	32.01	3e-05	3e-05	2	0.566667	0.08	0.07	0.123	0.14505
+kunpeng_c0	llactis__genus	32.01	0.001		1.2	0.183333	0.72	0.866667	0.917	0.938
+kunpeng_c0	lmurinus__real	32.01	3e-05	3e-05	1.9	0.433333	0.11	0.253333	0.314	0.33075
+kunpeng_c0	lmurinus__strain	32.01	3e-05	3e-05	2.1	0.7	0.15	0.0133333	0.051	0.0716
+kunpeng_c0	lreuteri__real	32.01	3e-05	3e-05	1.9	0.433333	0.07	0.22	0.2705	0.29325
+kunpeng_c0	lreuteri__strain	32.01	3e-05	3e-05	2	0.6	0.08	0.0766667	0.1235	0.14275
+kunpeng_c0	marginini__strain	32.01	3e-05	3e-05	2.1	0.683333	0.17	0.0233333	0.032	0.05295
+kunpeng_c0	mextorquens__real	32.01	0.0001	0.0001	1.8	0.333333	0.14	0.306667	0.356	0.3753
+kunpeng_c0	mextorquens__strain	32.01	3e-05	3e-05	2.1	0.666667	0.12	0.0333333	0.089	0.11155
+kunpeng_c0	mfermentans__strain	32.01	3e-05	3e-05	2.2	0.733333	0.19	0.0333333	0.015	0.0374
+kunpeng_c0	mhominis__strain	32.01	3e-05	3e-05	2.1	0.666667	0.15	0.0133333	0.049	0.07145
+kunpeng_c0	mhyorhinis__real	32.01	0.0003	0.0003	1.25	0.15	0.675	0.836667	0.885	0.9069
+kunpeng_c0	mhyorhinis__strain	32.01	3e-05	3e-05	2.2	0.766667	0.215	0.06	0.012	0.009
+kunpeng_c0	mintestinale__real	32.01	3e-05	3e-05	2.2	0.733333	0.225	0.0733333	0.023	0.0023
+kunpeng_c0	mluteus__real	32.01	3e-05	3e-05	2	0.6	0.07	0.0766667	0.131	0.15195
+kunpeng_c0	mluteus__strain	32.01	3e-05	3e-05	2.1	0.666667	0.115	0.0333333	0.087	0.1046
+kunpeng_c0	mosloensis__real	32.01	0.0001	0.0001	1.4	0.1	0.57	0.716667	0.7695	0.7901
+kunpeng_c0	mosloensis__strain	32.01	3e-05	3e-05	2	0.6	0.08	0.0816667	0.1365	0.15635
+kunpeng_c0	mpneumoniae__genus	32.01	0.01		1.2	0.233333	0.76	0.91	0.964	0.98445
+kunpeng_c0	msalivarium__congener	32.01	0.0003		1.3	0.133333	0.61	0.758333	0.812	0.8314
+kunpeng_c0	mtuberculosis__real	32.01	3e-05	3e-05	2.2	0.7	0.2	0.0466667	0.006	0.0261
+kunpeng_c0	mtuberculosis__strain	32.01	3e-05	3e-05	2.2	0.733333	0.22	0.0666667	0.014	0.0064
+kunpeng_c0	nmeningitidis__genus	32.01	0.0003		1.2	0.233333	0.7	0.856667	0.9035	0.923
+kunpeng_c0	paeruginosa__real	32.01	3e-05	3e-05	2.1	0.683333	0.14	0.0166667	0.062	0.0821
+kunpeng_c0	paeruginosa__strain	32.01	3e-05	3e-05	2.1	0.666667	0.155	0.0166667	0.044	0.0665
+kunpeng_c0	pmirabilis__genus	32.01	0.001		1.2	0.2	0.73	0.868333	0.923	0.9439
+kunpeng_c0	ppolymyxa__genus	32.01	0.001		1.2	0.266667	0.76	0.91	0.955	0.97545
+kunpeng_c0	pputida__congener	32.01	0.0001		1.5	0.1	0.53	0.67	0.724	0.74495
+kunpeng_c0	rerythropolis__genus	32.01	0.001		1.2	0.2	0.725	0.873333	0.924	0.9463
+kunpeng_c0	rinsidiosa__congener	32.01	0.0001		1.7	0.333333	0.2	0.368333	0.421	0.4428
+kunpeng_c0	rpickettii__real	32.01	3e-05	3e-05	2	0.633333	0.1	0.05	0.1015	0.1222
+kunpeng_c0	rpickettii__strain	32.01	3e-05	3e-05	2	0.55	0.045	0.116667	0.1705	0.1936
+kunpeng_c0	rpneumotropicus__strain	32.01	3e-05	3e-05	2.1	0.666667	0.15	0.0133333	0.0545	0.0744
+kunpeng_c0	saureus__real	32.01	3e-05	3e-05	2.1	0.733333	0.18	0.0316667	0.0245	0.04535
+kunpeng_c0	saureus__strain	32.01	3e-05	3e-05	2.1	0.666667	0.17	0.0266667	0.031	0.0514
+kunpeng_c0	scopri__genus	32.01	0.001		1.2	0.2	0.76	0.9	0.953	0.9736
+kunpeng_c0	senterica__genus	32.01	0.0001		1.45	0.133333	0.42	0.58	0.633	0.6515
+kunpeng_c0	sepidermidis__real	32.01	3e-05	3e-05	1.9	0.466667	0.04	0.161667	0.213	0.2341
+kunpeng_c0	sepidermidis__strain	32.01	3e-05	3e-05	2.1	0.666667	0.16	0.0233333	0.0345	0.0564
+kunpeng_c0	shominis__congener	32.01	0.0001		1.4	0.1	0.52	0.66	0.715	0.7367
+kunpeng_c0	smaltophilia__real	32.01	3e-05	3e-05	2	0.566667	0.05	0.113333	0.162	0.1806
+kunpeng_c0	smaltophilia__strain	32.01	3e-05	3e-05	2.1	0.633333	0.09	0.0366667	0.094	0.1148
+kunpeng_c0	smarcescens__genus	32.01	0.0001		1.5	0.1	0.51	0.683333	0.728	0.7494
+kunpeng_c0	smitis__real	32.01	3e-05	3e-05	2	0.533333	0.04	0.133333	0.1815	0.2021
+kunpeng_c0	soralis__congener	32.01	3e-05		1.7	0.333333	0.19	0.326667	0.388	0.4082
+kunpeng_c0	spaucimobilis__real	32.01	3e-05	3e-05	2	0.566667	0.06	0.09	0.137	0.16035
+kunpeng_c0	spaucimobilis__strain	32.01	3e-05	3e-05	2.1	0.666667	0.16	0.0133333	0.045	0.06735
+kunpeng_c0	spyogenes__real	32.01	3e-05	3e-05	2.1	0.7	0.18	0.02	0.032	0.0517
+kunpeng_c0	spyogenes__strain	32.01	3e-05	3e-05	2.1	0.633333	0.11	0.0366667	0.092	0.11245
+kunpeng_c0	uurealyticum__genus	32.01	0.001		1.2	0.2	0.73	0.886667	0.939	0.9588
+kunpeng_c0	vparadoxus__genus	32.01	0.0001		1.5	0.133333	0.49	0.633333	0.688	0.71085
+kunpeng_c0.5	abaumannii__real	3	1e-05	1e-05	0.4	0.366667	0.41	0.393333	0.392	0.39165
+kunpeng_c0.5	abaumannii__strain	3	1e-05	1e-05	0.4	0.366667	0.38	0.373333	0.371	0.36995
+kunpeng_c0.5	alaidlawii__strain	3	1e-05	1e-05	0.4	0.416667	0.41	0.41	0.415	0.41275
+kunpeng_c0.5	amuciniphila__real	3	1e-05	1e-05	0.1	0.1	0.12	0.126667	0.129	0.1267
+kunpeng_c0.5	amuciniphila__strain	3	1e-05	1e-05	0.4	0.4	0.38	0.38	0.386	0.38435
+kunpeng_c0.5	apittii__congener	3	0.0003		1	0.966667	0.97	0.97	0.972	0.97045
+kunpeng_c0.5	axylosoxidans__real	3	3e-05	0.0001	0.8	0.8	0.79	0.796667	0.787	0.78975
+kunpeng_c0.5	axylosoxidans__strain	3	1e-05	1e-05	0.2	0.2	0.21	0.206667	0.211	0.20995
+kunpeng_c0.5	bcenocepacia__congener	3	0.0001		1	0.933333	0.93	0.93	0.9335	0.93335
+kunpeng_c0.5	bcepacia__real	3	1e-05	1e-05	0.3	0.333333	0.35	0.343333	0.339	0.3387
+kunpeng_c0.5	bcepacia__strain	3	1e-05	1e-05	0.35	0.333333	0.37	0.36	0.3595	0.36145
+kunpeng_c0.5	bdiazoefficiens__real	3	1e-05	1e-05	0	0.0333333	0.02	0.0233333	0.024	0.0244
+kunpeng_c0.5	bdiazoefficiens__strain	3	1e-05	1e-05	0.1	0.133333	0.17	0.171667	0.169	0.16915
+kunpeng_c0.5	bdiminuta__real	3	1e-05	1e-05	0.35	0.366667	0.35	0.35	0.351	0.3484
+kunpeng_c0.5	bdiminuta__strain	3	1e-05	1e-05	0.3	0.366667	0.4	0.4	0.394	0.3983
+kunpeng_c0.5	belkanii__congener	3	0.0003		1	1	0.98	0.98	0.98	0.9802
+kunpeng_c0.5	bfragilis__congener	3	0.01		1	1	1	0.996667	0.9975	0.9973
+kunpeng_c0.5	bsubtilis__real	3	1e-05	1e-05	0.1	0.0666667	0.07	0.0766667	0.073	0.0716
+kunpeng_c0.5	bsubtilis__strain	3	1e-05	1e-05	0.25	0.25	0.27	0.263333	0.266	0.26735
+kunpeng_c0.5	btheta__real	3	1e-05	1e-05	0	0	0.01	0.0133333	0.014	0.0138
+kunpeng_c0.5	btheta__strain	3	1e-05	1e-05	0.3	0.366667	0.38	0.375	0.374	0.37505
+kunpeng_c0.5	bvelezensis__congener	3	0.001		1	1	0.99	0.986667	0.986	0.9859
+kunpeng_c0.5	cacnes__real	3	1e-05	1e-05	0.1	0.0666667	0.07	0.07	0.068	0.06985
+kunpeng_c0.5	cacnes__strain	3	1e-05	1e-05	0.05	0.0666667	0.07	0.07	0.066	0.067
+kunpeng_c0.5	camycolatum__real	3	3e-05	3e-05	0.75	0.733333	0.735	0.736667	0.7385	0.7385
+kunpeng_c0.5	camycolatum__strain	3	3e-05	3e-05	0.6	0.6	0.6	0.596667	0.595	0.59335
+kunpeng_c0.5	cbovis__real	3	1e-05	1e-05	0.2	0.266667	0.28	0.28	0.279	0.2772
+kunpeng_c0.5	cgranulosum__congener	3	0.01		1	1	1	1	0.998	0.9975
+kunpeng_c0.5	cindologenes__genus	3	-		1	1	1	1	1	1
+kunpeng_c0.5	cmetallidurans__real	3	1e-05	1e-05	0.2	0.266667	0.27	0.266667	0.263	0.26215
+kunpeng_c0.5	cmetallidurans__strain	3	1e-05	1e-05	0.4	0.4	0.38	0.383333	0.3845	0.38545
+kunpeng_c0.5	cperfringens__real	3	1e-05	1e-05	0.3	0.35	0.36	0.356667	0.353	0.35285
+kunpeng_c0.5	cperfringens__strain	3	1e-05	1e-05	0.3	0.366667	0.36	0.356667	0.352	0.35535
+kunpeng_c0.5	cstriatum__congener	3	0.01		1	1	1	1	0.998	0.9979
+kunpeng_c0.5	ctestosteroni__genus	3	0.01		1	1	0.995	0.996667	0.995	0.9944
+kunpeng_c0.5	cvibrioides__strain	3	1e-05	1e-05	0.3	0.266667	0.28	0.28	0.2805	0.28265
+kunpeng_c0.5	dacidovorans__real	3	1e-05	1e-05	0.3	0.3	0.31	0.3	0.303	0.3061
+kunpeng_c0.5	dacidovorans__strain	3	1e-05	1e-05	0.3	0.266667	0.29	0.29	0.291	0.2903
+kunpeng_c0.5	dtsuruhatensis__congener	3	3e-05		0.6	0.633333	0.64	0.646667	0.641	0.64005
+kunpeng_c0.5	ecloacae__genus	3	0.001		1	1	0.99	0.99	0.988	0.9886
+kunpeng_c0.5	ecoli__real	3	1e-05	1e-05	0.3	0.3	0.32	0.313333	0.311	0.3149
+kunpeng_c0.5	ecoli__strain	3	1e-05	1e-05	0.4	0.4	0.42	0.42	0.421	0.4203
+kunpeng_c0.5	efaecalis__strain	3	1e-05	1e-05	0.2	0.233333	0.23	0.243333	0.238	0.242
+kunpeng_c0.5	efaecium__congener	3	0.0003		1	1	0.98	0.98	0.981	0.9819
+kunpeng_c0.5	efergusonii__congener	3	0.0001		0.9	0.866667	0.86	0.866667	0.868	0.86655
+kunpeng_c0.5	hinfluenzae__real	3	3e-05	3e-05	0.6	0.516667	0.53	0.516667	0.5185	0.5229
+kunpeng_c0.5	hinfluenzae__strain	3	1e-05	1e-05	0.4	0.4	0.41	0.411667	0.41	0.41125
+kunpeng_c0.5	hparainfluenzae__congener	3	0.001		1	1	0.99	0.986667	0.988	0.9877
+kunpeng_c0.5	hseropedicae__real	3	0.01	-	1	1	1	1	0.999	0.9987
+kunpeng_c0.5	hseropedicae__strain	3	1e-05	1e-05	0.2	0.2	0.21	0.206667	0.209	0.2086
+kunpeng_c0.5	htyphlonius__congener	3	0.0001		1	0.95	0.93	0.936667	0.9355	0.9355
+kunpeng_c0.5	kpneumoniae__real	3	1e-05	1e-05	0.2	0.183333	0.18	0.176667	0.176	0.17635
+kunpeng_c0.5	kpneumoniae__strain	3	1e-05	1e-05	0.1	0.1	0.1	0.1	0.1005	0.1022
+kunpeng_c0.5	krhizophila__genus	3	0.01		1	1	1	1	0.999	0.9992
+kunpeng_c0.5	kvariicola__congener	3	3e-05		0.8	0.8	0.8	0.796667	0.795	0.79465
+kunpeng_c0.5	lfermentum__congener	3	0.001		1	1	0.99	0.993333	0.993	0.9924
+kunpeng_c0.5	ljohnsonii__real	3	1e-05	1e-05	0	0.0666667	0.05	0.0533333	0.0545	0.054
+kunpeng_c0.5	ljohnsonii__strain	3	1e-05	1e-05	0.4	0.433333	0.44	0.446667	0.4445	0.44505
+kunpeng_c0.5	llactis__genus	3	0.01		1	1	1	0.996667	0.998	0.9978
+kunpeng_c0.5	lmurinus__real	3	0.0001	0.0003	1	0.933333	0.94	0.936667	0.936	0.93495
+kunpeng_c0.5	lmurinus__strain	3	1e-05	1e-05	0.2	0.3	0.3	0.293333	0.292	0.2902
+kunpeng_c0.5	lreuteri__real	3	3e-05	3e-05	0.7	0.666667	0.69	0.678333	0.682	0.6842
+kunpeng_c0.5	lreuteri__strain	3	3e-05	3e-05	0.6	0.6	0.61	0.606667	0.6095	0.60755
+kunpeng_c0.5	marginini__strain	3	1e-05	1e-05	0.4	0.433333	0.455	0.436667	0.4505	0.44595
+kunpeng_c0.5	mextorquens__real	3	0.0001	0.0001	0.9	0.866667	0.86	0.856667	0.8595	0.86155
+kunpeng_c0.5	mextorquens__strain	3	3e-05	3e-05	0.5	0.533333	0.53	0.53	0.531	0.5305
+kunpeng_c0.5	mfermentans__strain	3	1e-05	1e-05	0.2	0.233333	0.23	0.233333	0.2355	0.2344
+kunpeng_c0.5	mhominis__strain	3	1e-05	3e-05	0.5	0.466667	0.49	0.476667	0.491	0.486
+kunpeng_c0.5	mhyorhinis__real	3	0.0001	0.0003	0.95	0.933333	0.94	0.94	0.9395	0.93825
+kunpeng_c0.5	mhyorhinis__strain	3	1e-05	1e-05	0.2	0.233333	0.24	0.236667	0.233	0.2328
+kunpeng_c0.5	mintestinale__real	3	1e-05	1e-05	0	0	0	0	0.001	0.0015
+kunpeng_c0.5	mluteus__real	3	3e-05	3e-05	0.5	0.5	0.51	0.506667	0.511	0.512
+kunpeng_c0.5	mluteus__strain	3	1e-05	3e-05	0.6	0.533333	0.53	0.526667	0.5255	0.5264
+kunpeng_c0.5	mosloensis__real	3	0.0003	0.0003	1	0.966667	0.97	0.97	0.973	0.97255
+kunpeng_c0.5	mosloensis__strain	3	3e-05	3e-05	0.8	0.8	0.78	0.78	0.779	0.7789
+kunpeng_c0.5	mpneumoniae__genus	3	-		1	1	1	1	1	1
+kunpeng_c0.5	msalivarium__congener	3	0.01		1	1	1	0.996667	0.995	0.9956
+kunpeng_c0.5	mtuberculosis__real	3	1e-05	1e-05	0.4	0.433333	0.45	0.45	0.4535	0.45135
+kunpeng_c0.5	mtuberculosis__strain	3	1e-05	1e-05	0	0.0333333	0.04	0.04	0.036	0.03635
+kunpeng_c0.5	nmeningitidis__genus	3	0.01		1	1	1	1	0.999	0.9988
+kunpeng_c0.5	paeruginosa__real	3	1e-05	1e-05	0.2	0.166667	0.175	0.173333	0.176	0.17515
+kunpeng_c0.5	paeruginosa__strain	3	1e-05	1e-05	0.1	0.1	0.11	0.116667	0.113	0.1145
+kunpeng_c0.5	pmirabilis__genus	3	0.01		1	1	1	0.996667	0.996	0.9962
+kunpeng_c0.5	ppolymyxa__genus	3	0.01		1	1	1	1	0.999	0.9989
+kunpeng_c0.5	pputida__congener	3	0.01		1	1	1	0.996667	0.997	0.9973
+kunpeng_c0.5	rerythropolis__genus	3	0.01		1	1	1	1	1	0.9994
+kunpeng_c0.5	rinsidiosa__congener	3	0.0003		1	0.966667	0.98	0.976667	0.976	0.9762
+kunpeng_c0.5	rpickettii__real	3	1e-05	1e-05	0.4	0.4	0.38	0.38	0.387	0.38675
+kunpeng_c0.5	rpickettii__strain	3	3e-05	3e-05	0.7	0.666667	0.65	0.658333	0.652	0.65355
+kunpeng_c0.5	rpneumotropicus__strain	3	1e-05	1e-05	0.2	0.233333	0.25	0.243333	0.247	0.246
+kunpeng_c0.5	saureus__real	3	1e-05	1e-05	0	0.1	0.09	0.09	0.091	0.0906
+kunpeng_c0.5	saureus__strain	3	1e-05	1e-05	0.1	0.166667	0.16	0.156667	0.1585	0.1588
+kunpeng_c0.5	scopri__genus	3	-		1	1	1	1	1	1
+kunpeng_c0.5	senterica__genus	3	0.001		1	1	0.99	0.986667	0.985	0.98565
+kunpeng_c0.5	sepidermidis__real	3	1e-05	1e-05	0.35	0.3	0.33	0.32	0.322	0.3235
+kunpeng_c0.5	sepidermidis__strain	3	1e-05	1e-05	0.1	0.166667	0.17	0.171667	0.171	0.1686
+kunpeng_c0.5	shominis__congener	3	0.0003		1	1	0.98	0.98	0.979	0.97905
+kunpeng_c0.5	smaltophilia__real	3	0.0001	0.0001	0.9	0.9	0.89	0.886667	0.888	0.8857
+kunpeng_c0.5	smaltophilia__strain	3	1e-05	1e-05	0.3	0.266667	0.29	0.288333	0.286	0.2843
+kunpeng_c0.5	smarcescens__genus	3	0.01		1	1	1	0.996667	0.996	0.9963
+kunpeng_c0.5	smitis__real	3	0.0001	0.0001	0.9	0.833333	0.83	0.833333	0.83	0.8302
+kunpeng_c0.5	soralis__congener	3	0.0003		1	0.966667	0.98	0.973333	0.973	0.9735
+kunpeng_c0.5	spaucimobilis__real	3	1e-05	1e-05	0.2	0.233333	0.22	0.22	0.223	0.2227
+kunpeng_c0.5	spaucimobilis__strain	3	1e-05	1e-05	0.1	0.0833333	0.11	0.103333	0.1	0.0983
+kunpeng_c0.5	spyogenes__real	3	1e-05	1e-05	0.2	0.2	0.2	0.203333	0.2075	0.20605
+kunpeng_c0.5	spyogenes__strain	3	1e-05	1e-05	0.2	0.233333	0.22	0.216667	0.219	0.2199
+kunpeng_c0.5	uurealyticum__genus	3	-		1	1	1	1	1	1
+kunpeng_c0.5	vparadoxus__genus	3	0.01		1	1	1	1	0.999	0.9993
