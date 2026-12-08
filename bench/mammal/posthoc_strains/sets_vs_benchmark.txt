@@ -1,0 +1,10 @@
+L150/contam_s2_R1.fq.gz same
+L150/contam_s2_R2.fq.gz same
+L150/human__blank_HG001_R1.fq.gz same
+L150/human__blank_HG001_R2.fq.gz same
+L150/human__blank_HG002_R1.fq.gz same
+L150/human__blank_HG002_R2.fq.gz same
+L150/human__blank_HG005_R1.fq.gz same
+L150/human__blank_HG005_R2.fq.gz same
+L150/human__blank_s2_R1.fq.gz same
+L150/human__blank_s2_R2.fq.gz same
