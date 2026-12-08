@@ -34,8 +34,8 @@ Bracken, Kun-peng, deacon, sylph, sourmash, FastQ Screen and BBSplit. In short:
   - Kraken2, Kun-peng and BBSplit detected 1e-3 on human.
   - sylph and sourmash detected only some contaminants at 1e-3.
 - **Relatives not in the panel.** bycatch is the most cautious tool. It rarely calls reads of
-  an off-panel species or genus bacterial (median LoD 1e-4 to 3e-4 for a congener, above
-  1e-2 for another genus). Alignment tools and low-confidence Kraken2 and Kun-peng flag them
+  an off-panel species or genus bacterial (median LoD 1e-4 to 3e-4 for a congener, 1e-2 for
+  another genus). Alignment tools and low-confidence Kraken2 and Kun-peng flag them
   at 3e-5 to 1e-3. Whether that is a strength depends on the question: bycatch reports what
   is in its panel, not "some bacterium".
 - **Cost.** Against a human index, bycatch classified 20 M pairs in 36 s with 2.4 GB RAM,
@@ -144,14 +144,14 @@ bycatch is our own tool; read the results with that in mind.
 
 - **Mouse tuning.** On the mouse host, Kraken2 and Kun-peng reach the tuning cap of 2 per
   million only at confidence 0.5. Their LoD on real mixes is then 1e-3, and their macro F1
-  at 1e-2 falls from 0.94 to 0.79.
+  at 1e-2 falls from 0.94 to 0.78–0.79.
 - **Real blanks (BLAST-checked).** The real human blanks carry EBV, and the mouse blanks
   carry some real bacteria. After a BLAST check of the calls, every default tool makes at
   most 5 bacterial calls per million on them.
 - **Uniform rule on in-silico draws.** For reads of an indexed species (another strain, or
   a real isolate), every tool detects 1e-5 to 3e-5. For an off-panel congener, bycatch needs
-  1e-4 to 3e-4. BBSplit, FastQ Screen `sens`, and Kraken2 and Kun-peng at confidence 0 need
-  3e-5.
+  1e-4 to 3e-4. BBSplit and FastQ Screen `sens` need 3e-5. Kraken2 and Kun-peng at confidence 0 need
+  3e-5 on human and 1e-4 on mouse.
 - **Fraction estimates at 1e-3**, on the two replicates whose isolate pool is clean:
   - Kraken2 and Kun-peng with Bracken are within 0–12 %.
   - bycatch's EM estimate is within 2–20 %.
@@ -189,7 +189,8 @@ picked its value on one seed and checked it on fresh seeds.
   F1 0.937 at 1e-3 against 0.924 (mouse tuning), with no blank false positives either way.
 - **`--window 11` for short reads.** At 2×50, it recovered a third of the unassigned host
   reads and raised macro F1 by 0.01–0.03, for a 30 % larger index. The default stays 15. In
-  the mammalian benchmark at 2×50, `--rescue` was picked over `--window 11` on both hosts.
+  the mammalian benchmark at 2×50, `--rescue` and `--window 11` tied (F1 0.876 at 1e-3 on both
+  hosts), and `--rescue`, listed first, was picked.
 - **`marker_density` and `identity_est`.** These columns ship without an automatic flag:
   read length and sequencing errors move them as much as a real strain difference does.
 
@@ -326,7 +327,7 @@ statistics.
 - **Divergent contaminants.** Exact 27-mers miss reads from a strain that differs from the
   reference. Kraken2, Kun-peng and the aligners called a median 88–90 % of real isolate
   pairs bacterial, against bycatch's 84 % (mammalian benchmark). They also flag off-panel
-  congeners at 3e-5, where bycatch needs 1e-4 to 3e-4. See "Improving accuracy" below.
+  congeners at 3e-5 to 1e-4, where bycatch needs 1e-4 to 3e-4. See "Improving accuracy" below.
 - **Short reads.** At 2×50 bycatch's macro F1 falls to 0.81 (0.87 with `--rescue`), against
   0.90–0.94 for the per-read tools in the mammalian benchmark. On real native 2×50 reads
   (public Tier 2b) it is 0.62, or 0.70 with `--window 11`, against 0.79–0.87.

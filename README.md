@@ -55,8 +55,8 @@ reads the gain is larger: on the public Tier 2b set macro F1 rose from 0.616 to 
 unassigned host pairs fell from 7.4 % to 4.5 %; on NovaSeq reads cut to 50 nt (Tier 2c),
 0.797 to 0.853 and 15.0 % to 7.9 % ([bench/public/README.md](bench/public/README.md)). On
 the cod sets, 2×100 and 2×150 reads gained nothing. In the mammalian-host benchmark
-([bench/mammal/README.md](bench/mammal/README.md)), the 2×50 tuning picked `--rescue` over
-`--window 11` on both hosts.
+([bench/mammal/README.md](bench/mammal/README.md)), the 2×50 tuning found `--rescue` and
+`--window 11` tied on both hosts (F1 0.876 at 1e-3), and picked `--rescue`, listed first.
 
 Scan a single-end file, a read pair, or stdin (`-`):
 

@@ -249,7 +249,7 @@ What it changed:
   those 452 that are real is not known.
 - **Mammalian-host benchmark** (`bench/mammal/`, 2×50 reads cut from 2×150): host reads
   called host rose from 96.2 % to 98.8 % (human) and from 94.4 % to 97.9 % (mouse). Macro
-  F1 at 1e-2 rose from 0.813 to 0.869. No host pair of the 5 M-pair simulated blanks was
+  F1 at 1e-2 rose from 0.813 to 0.870. No host pair of the 5 M-pair simulated blanks was
   called bacterial, with or without it. It was the tuned pick at 2×50 on both hosts.
 
 The result is a fraction of **fragments**. A 3 Gb genome does not count more than a

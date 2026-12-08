@@ -136,9 +136,10 @@ From the mammalian-host benchmark (2026-12-08, [bench/mammal/README.md](bench/ma
 
 - **Lowest level detected on real mixes,** in all 3 replicates with no uncontaminated mix
   flagged: 1e-4 for human, 1e-5 for mouse.
-- **Fraction estimate (EM) at 1e-3:** within 2–20 % on clean isolates. It is low (by up to
-  90 %) when an isolate diverges from its reference, because exact 27-mers miss its reads
-  (caveat 6).
+- **Fraction estimate (EM) at 1e-3:** within 2–20 % on clean isolates. It was 73 % low for a
+  divergent isolate (*L. murinus*, mouse), because exact 27-mers miss its reads (caveat 6).
+  On an isolate run that no tool could assign (*M. hyorhinis*), every per-read tool's
+  estimate was about 90 % low.
 
 ## 2. Caveats (how to read the results)
 
