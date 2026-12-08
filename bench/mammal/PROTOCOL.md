@@ -306,6 +306,12 @@ Per tool and host:
 - Peak disk is not reported for Bracken or bowtie2, whose output folders also hold other indexes.
 - The `kun_peng build` run's temporary disk (22 GB human, 20 GB mouse) matched the stage 1 projection, but that build was replaced in stage 4 (see the stage 4 clarifications).
 
+**Stage 6 timing notes (2026-12-08):** results in `timing.tsv` (`summarize_timing.py`), hardware in `hwinfo_timing.tsv`. Every tool ran at its default setting, one tool at a time.
+- **Kun-peng cannot run on 1 thread.** It stops at once with `assertion failed: n_threads > 2`, on both hosts. Its 1-thread result is reported as failed, not replaced.
+- **sylph hit the 3600 s limit on all six 20 M-pair runs** (3 per host). `sylph profile` used one CPU even at 4 threads: on 2 M pairs its CPU time equals its wall time, about 43-51 min. A 20 M-pair run would take several hours. Its 20 M-pair speed is reported as above 3600 s.
+- **Overlap with the BLAST check.** The mouse BLAST check's final bowtie2 step (95 reads) ran during the mouse sylph 2 M-pair 4-thread run. That run was repeated alone, and the repeat is the one reported.
+- **Other load.** Foreign CPU load was sampled every 60 s. Apart from the sampler itself (`ps`), it found only short system jobs (package updates, docker, journalctl), each under 10 s.
+
 **Kun-peng.** A trial build on the panel plus human chr1 projects its temporary disk. If the projection for the full build is above 250 GB, or the build fails, Kun-peng is not run, and that is stated.
 
 ## Known limits, stated in advance
