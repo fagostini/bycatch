@@ -50,11 +50,13 @@ k-mers, about 2 / (W + 1) of them, so short reads get more chances to hit: usefu
 2×50 data, at the cost of a larger index (W = 7 roughly doubles it). The index records its
 window, and scans and `add` use it. On simulated 2×50 cod-host sets, `--window 11` cut
 unassigned host reads from 19 % to 13 % and raised macro F1 by 0.01–0.03, for a 30 %
-larger index ([COMPARISON.md](COMPARISON.md), "Post-hoc: minimizer window"). On real 2×50
+larger index ([COMPARISON.md](COMPARISON.md), "How the defaults were chosen"). On real 2×50
 reads the gain is larger: on the public Tier 2b set macro F1 rose from 0.616 to 0.700 and
 unassigned host pairs fell from 7.4 % to 4.5 %; on NovaSeq reads cut to 50 nt (Tier 2c),
 0.797 to 0.853 and 15.0 % to 7.9 % ([bench/public/README.md](bench/public/README.md)). On
-the cod sets, 2×100 and 2×150 reads gained nothing.
+the cod sets, 2×100 and 2×150 reads gained nothing. In the mammalian-host benchmark
+([bench/mammal/README.md](bench/mammal/README.md)), the 2×50 tuning picked `--rescue` over
+`--window 11` on both hosts.
 
 Scan a single-end file, a read pair, or stdin (`-`):
 

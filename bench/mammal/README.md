@@ -90,7 +90,7 @@ The lowest level detected in all 3 replicates, with every higher level detected 
 
 A LoD of 1e-5 is worth little when the same rule also flags the uncontaminated mixes. On mouse, only bycatch (default) and deacon reach 1e-5 with no level-0 flag. On human, no tool does; deacon's level-0 flags there are the real EBV in blank 1. At 2×50 the picture is the same, with three changes: deacon's mouse LoD becomes 1e-4, Kraken2 `c0` flags 2 of the 3 mouse level-0 mixes, and sourmash at its 2,000 bp pick reaches 1e-3 on both hosts.
 
-sylph and sourmash detect two of three contaminants at 1e-3 at 2×150 and miss the third. That third contaminant is *M. hyorhinis* (human) and *L. murinus* (mouse), whose real pools are mostly unassigned by every tool (see [Truth caveats](#truth-caveats)).
+sylph and sourmash detect two of three contaminants at 1e-3 at 2×150 and miss the third. The third contaminant is *M. hyorhinis* on human, whose real pool is mostly unassigned by every tool (see [Truth caveats](#truth-caveats)), and *L. murinus* on mouse.
 
 ### 4. Detection limit, uniform rule on in-silico draws (arm a)
 
@@ -112,15 +112,15 @@ Arm (a) sets each tool's threshold from its own blank draws, so a tool with blan
 
 ### 5. Fraction estimates (real mixes)
 
-The relative error |estimate − truth| / truth at 1e-3, replicates 1 and 2 (`mixes.tsv`, 2×150). Replicate 3 is left out here because its pool is mostly unassigned by every tool, so every estimate falls well below the truth (errors 0.3 to 0.9 among the tools that detect it).
+The relative error |estimate − truth| / truth at 1e-3, per replicate (`mixes.tsv`, 2×150). An error of 1 means the tool reported nothing. Replicate 3 is *M. hyorhinis* on human, whose pool is mostly unassigned by every tool, so every estimate there is low. On mouse it is *L. murinus*: Kraken2 and BBSplit assign about 65 % of its pool's pairs, but bycatch assigns only 26 % (`ladder.tsv`), so bycatch's estimate is low. This is a recall gap of bycatch on this isolate, not a truth problem.
 
-| Tool | human r1 / r2 | mouse r1 / r2 |
+| Tool | human r1 / r2 / r3 | mouse r1 / r2 / r3 |
 |---|---|---|
-| bycatch default (EM) | 0.20 / 0.02 | 0.18 / 0.03 |
-| Kraken2 `c0` + Bracken | 0.12 / 0.00 | 0.09 / 0.02 |
-| Kun-peng `c0` + Bracken | 0.12 / 0.00 | 0.08 / 0.02 |
-| sylph | 0.14 / 0.10 | 0.10 / 0.31 |
-| sourmash `th50000` | 0.55 / 0.18 | 0.31 / 0.17 |
+| bycatch default (EM) | 0.20 / 0.02 / 0.90 | 0.18 / 0.03 / 0.73 |
+| Kraken2 `c0` + Bracken | 0.12 / 0.00 / 0.90 | 0.09 / 0.02 / 0.30 |
+| Kun-peng `c0` + Bracken | 0.12 / 0.00 / 0.90 | 0.08 / 0.02 / 0.28 |
+| sylph | 0.14 / 0.10 / 1 | 0.10 / 0.31 / 1 |
+| sourmash `th50000` | 0.55 / 0.18 / 1 | 0.31 / 0.17 / 1 |
 
 At 1e-4, sylph and sourmash report nothing at 2×150. At 2×50, sylph and sourmash at its default report nothing at any level.
 

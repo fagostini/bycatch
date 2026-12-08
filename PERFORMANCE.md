@@ -7,9 +7,25 @@ memory-mapped, sorted index with a prefix table (4-byte entries for large indexe
 8-byte entries below). Rows marked *8-byte* were measured before the
 compact layout existed.
 
+The newest figures come from the mammalian-host benchmark (2026-12-08, bycatch 294d444,
+[bench/mammal/README.md](bench/mammal/README.md)). Older figures keep the date they were
+measured.
+
 ## 1. Measured performance
 
 ### Index build
+
+Mammalian-host benchmark indexes (2026-12-08; host plus 44 bacteria, phiX and EBV;
+`--jobs 4`; `bench/mammal/build_resources.tsv`):
+
+| Index | Total size | Index size | Build time | Peak RAM |
+|---|---|---|---|---|
+| GRCh38 + panel, w = 15 | ~3.3 Gb | **2.38 GB** | 77 s | 3.3 GB |
+| GRCh38 + panel, w = 11 | ~3.3 Gb | 2.81 GB | 83 s | 4.2 GB |
+| GRCm39 + panel, w = 15 | ~2.9 Gb | **2.23 GB** | 71 s | 3.0 GB |
+| GRCm39 + panel, w = 11 | ~2.9 Gb | 2.61 GB | 74 s | 3.7 GB |
+
+Earlier indexes:
 
 | Index | Genomes | Total size | Index size | Build time | Peak RAM |
 |---|---|---|---|---|---|
@@ -39,6 +55,15 @@ compact layout existed.
   large as the final index, and deletes them at the end.
 
 ### Scan
+
+Mammalian-host benchmark (2026-12-08): 20 M real 2×150 pairs (a human or mouse WGS run with a
+1e-3 bacterial spike), `--every 1`, warm cache, w = 15 index above; 16-thread values are
+medians of 3 (`bench/mammal/timing.tsv`). The other seven tools are in the same file.
+
+| Host | `-t 16`, 20 M pairs | `-t 4`, 2 M pairs | `-t 1`, 2 M pairs | Peak RSS |
+|---|---|---|---|---|
+| human | 36.3 s (550,000 pairs/s) | 6.1 s | 15.7 s | 2.4 GB |
+| mouse | 36.3 s | 5.8 s | 14.0 s | 2.2 GB |
 
 Rechecked on 2026-11-25 after `--min-frac`, groups and `--depleted-out`: lane A with the
 95-organism index, 16 threads, medians of 3. `--every 50` took 1.86 s before and 1.90 s
@@ -95,19 +120,25 @@ The earlier runs below used the 8-byte index:
 - The first scan after a reboot reads the index from disk once. Later scans find it
   in page cache.
 
-### Accuracy on simulated data (10-genome index)
+### Accuracy
 
-- Short reads (150 bp, 0.5 % errors) and long reads: no read assigned to the wrong organism.
-- Spiked contamination: estimated 10.54 % against 10.55 % true for short reads; exact for long reads.
-- `--every 50` on 500,000 reads gave 10.35 %, within the expected sampling noise (±0.3 % at 10,000 sampled reads).
+From the mammalian-host benchmark (2026-12-08, [bench/mammal/README.md](bench/mammal/README.md)), at the default settings:
 
-Fraction of human reads classified, by read length (w = 15):
+- **Host reads wrongly called bacterial:** none in 5 M simulated pairs per host (95 % upper
+  bound 0.77 per million), at 2×150 and 2×50, and none in 6 M real human pairs.
+- **Host reads called host** (simulated reads from another individual or strain than the
+  index):
 
-| Read length | Classified |
-|---|---|
-| 150 nt | 99.8 % |
-| 100 nt | 99.3 % |
-| 50 nt | 65 % |
+  | Host | 2×150 | 2×50 | 2×50 with `--rescue` |
+  |---|---|---|---|
+  | human (HG002 reads, GRCh38 index) | 99.5 % | 96.2 % | 98.8 % |
+  | mouse (DBA/2J reads, GRCm39 index) | 99.5 % | 94.4 % | 97.9 % |
+
+- **Lowest level detected on real mixes,** in all 3 replicates with no uncontaminated mix
+  flagged: 1e-4 for human, 1e-5 for mouse.
+- **Fraction estimate (EM) at 1e-3:** within 2–20 % on clean isolates. It is low (by up to
+  90 %) when an isolate diverges from its reference, because exact 27-mers miss its reads
+  (caveat 6).
 
 ## 2. Caveats (how to read the results)
 
@@ -133,7 +164,10 @@ Fraction of human reads classified, by read length (w = 15):
 6. **Exact 27-mer matching needs close sequence identity.** A contaminant that is a different
    strain or species from the reference (more than a few % divergent) gives fewer hits and may
    end up as `weak` or `unmatched`. High-error long reads (ONT, ~5–10 %) also lose k-mers, but
-   their length usually makes up for it.
+   their length usually makes up for it. In the mammalian benchmark bycatch called a median
+   84 % of real isolate pairs bacterial, against 88–90 % for Kraken2 and the aligners, and only
+   2–26 % for two divergent isolates (*H. seropedicae*, *L. murinus*), where Kraken2 called
+   25–63 %.
 7. **Sampling noise.** With `--every N` the standard error of a fraction p is
    √(p(1−p)/n), where n is the number of sampled fragments. At n = 100,000 a 0.04 % contaminant
    is measured from ~40 reads (±16 %). Low-level results from small files need a smaller N.
@@ -193,9 +227,9 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
 | **Larger window, w = 31** | entries halve, table stays: ~15.4 → ~9.8 GB (−36 %) | 50 nt reads become unusable (~1.5 minimizers per read); 150 nt reads keep ~8 | Only for libraries ≥ 150 nt |
 | **Repeat masking** (RepeatMasker lowercase → N), measured on human | 306 M → 158 M minimizers (−48 %) | sensitivity 99.98 % → 52.3 %, uneven between species | Do not use |
 | **Low-complexity masking (sdust)** | small (not measured) | little; `build` already drops k-mers with < 8 distinct 3-mers | Not worth it |
-| **FracMinHash sketch** (sylph / sourmash style, s = 200) | 15.4 GB → ~1.3 GB (s = 1000: ~250 MB) | no per-read output; abundance estimates only | Best for hundreds of species or 50 nt reads |
+| **FracMinHash sketch** (sylph / sourmash style, s = 200) | 15.4 GB → ~1.3 GB (s = 1000: ~250 MB) | no per-read output; abundance estimates only; in the mammalian benchmark sylph and sourmash detected contaminants only at 1e-3, and sylph took over 1 h for 20 M pairs | For many microbial species; not for traces in a mammalian host |
 | **Two-stage screen**: FracMinHash over many genomes, then the current classifier on the few organisms found | small stage-2 index | two steps | Best long-term design if the reference list grows |
-| Alignment (FastQ Screen, BBSplit) | larger (Bowtie2 ~1.2 bytes per base) | 7–60× slower (public sets, `bench/public/README.md`) | Only as an independent cross-check |
+| Alignment (FastQ Screen, BBSplit) | larger (Bowtie2 ~1.5 bytes per base; BBSplit 14 GB for GRCh38 + panel) | about 200× slower against a human index (2.1–2.2 h against 36 s for 20 M pairs; BBSplit 45 GB RAM) | Only as an independent cross-check |
 
 ### Scan memory
 

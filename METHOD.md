@@ -222,7 +222,7 @@ other minimizers match nothing, or only `shared` k-mers, so the 90 % rule does n
 them. `--min-frac` also asks for a share of the fragment's minimizers, as Kraken2's
 `--confidence` does. On simulated cod reads those false calls hit a median 11–18 % of
 their minimizers, and true contaminant reads 83–88 %. The default 0.15 was picked on one
-simulated set and checked on fresh ones ([COMPARISON.md](COMPARISON.md), "Post-hoc"). `--min-frac 0` gives
+simulated set and checked on fresh ones ([COMPARISON.md](COMPARISON.md), "How the defaults were chosen"). `--min-frac 0` gives
 the rule of earlier versions.
 
 **`--rescue` (off by default).** A fragment the rules above leave `weak`, `conflict`,
@@ -247,6 +247,10 @@ What it changed:
   to 1.6 %. Most rescued pairs went to cod, and 452 to other organisms. That doubled the
   reported contamination, from 0.019 % to 0.040 %. The lane has no truth, so the share of
   those 452 that are real is not known.
+- **Mammalian-host benchmark** (`bench/mammal/`, 2×50 reads cut from 2×150): host reads
+  called host rose from 96.2 % to 98.8 % (human) and from 94.4 % to 97.9 % (mouse). Macro
+  F1 at 1e-2 rose from 0.813 to 0.869. No host pair of the 5 M-pair simulated blanks was
+  called bacterial, with or without it. It was the tuned pick at 2×50 on both hosts.
 
 The result is a fraction of **fragments**. A 3 Gb genome does not count more than a
 5 Mb genome because it has more k-mers; each read is judged on its own.
