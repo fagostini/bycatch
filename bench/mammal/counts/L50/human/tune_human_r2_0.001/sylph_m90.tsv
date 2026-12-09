@@ -1,0 +1,2 @@
+Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lambda_5-95_percentile	Median_cov	Mean_cov_geq1	Containment_ind	Naive_ANI	kmers_reassigned	Contig_name
+sets/L50/tune_human_r2_0.001_R1.fq.gz	genomes/index/human.fa	100.0000	100.0000	99.03	0.016	98.85-99.16	0.016	0.02-0.02	1	1.009	126742/10560732	86.70	0	NC_000001.11 Homo sapiens chromosome 1, GRCh38.p14 Primary Assembly

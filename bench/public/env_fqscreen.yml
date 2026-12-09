@@ -1,0 +1,6 @@
+# FastQ Screen in its own env: it conflicts with the pins above. Solved versions: env_fqscreen.lock.yml
+name: bench_public_fqs
+channels: [conda-forge, bioconda]
+dependencies:
+  - fastq-screen=0.16.0
+  - bowtie2=2.5.5

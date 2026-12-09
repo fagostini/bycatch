@@ -1,0 +1,37 @@
+tool_setting	rung	pools	median_lod_any	median_lod_species
+bbsplit_m0.76	congener	19	3e-05	
+bbsplit_m0.76	genus	15	0.0003	
+bbsplit_m0.76	real	35	1e-05	1e-05
+bbsplit_m0.76	strain	39	1e-05	1e-05
+bycatch_default	congener	19	0.0003	
+bycatch_default	genus	15	0.001	
+bycatch_default	real	35	1e-05	1e-05
+bycatch_default	strain	39	1e-05	1e-05
+bycatch_mf0	congener	19	0.0001	
+bycatch_mf0	genus	15	0.001	
+bycatch_mf0	real	35	1e-05	1e-05
+bycatch_mf0	strain	39	1e-05	1e-05
+deacon_a2	congener	19	0.0001	
+deacon_a2	genus	15	0.001	
+deacon_a2	real	35	1e-05	
+deacon_a2	strain	39	1e-05	
+fqscreen_default	congener	19	0.0001	
+fqscreen_default	genus	15	0.001	
+fqscreen_default	real	35	3e-05	3e-05
+fqscreen_default	strain	39	3e-05	3e-05
+fqscreen_sens	congener	19	3e-05	
+fqscreen_sens	genus	15	0.0003	
+fqscreen_sens	real	35	1e-05	1e-05
+fqscreen_sens	strain	39	1e-05	1e-05
+kraken2_c0	congener	19	3e-05	
+kraken2_c0	genus	15	0.0003	
+kraken2_c0	real	35	1e-05	1e-05
+kraken2_c0	strain	39	1e-05	1e-05
+kunpeng_c0	congener	19	3e-05	
+kunpeng_c0	genus	15	0.0003	
+kunpeng_c0	real	35	1e-05	1e-05
+kunpeng_c0	strain	39	1e-05	1e-05
+kunpeng_c0.05	congener	19	0.0001	
+kunpeng_c0.05	genus	15	0.0003	
+kunpeng_c0.05	real	35	1e-05	1e-05
+kunpeng_c0.05	strain	39	1e-05	1e-05

@@ -1,0 +1,20 @@
+date	2026-12-06
+machine	LENOVO ThinkPad T14s Gen 6
+cpu	AMD Ryzen AI 7 PRO 360 w/ Radeon 880M
+sockets_cores_threads	1 x 8 cores x 2 threads
+logical_cpus	16
+max_mhz_per_cpu	10 x 3325, 6 x 5091
+caches	L1d 384 KiB (8 instances); L2 8 MiB (8 instances); L3 16 MiB (2 instances)
+simd	avx2 avx512f avx512bw 
+numa_nodes	1
+ram_gib	61.9
+swap_gib	32.0
+thp	always [madvise] never
+disk	Micron MTFDKBA1T0TGD-2BK15ABLT 953.9G nvme
+filesystem	ext4
+os	Linux Mint 22.3, kernel 7.0.0-44-generic
+cpufreq	driver active, governor powersave, epp balance_performance, boost 1
+platform_profile	balanced
+ac_power	1
+rustc	rustc 1.99.0 (b940084d7 2026-09-28)
+glibc	2.39

@@ -1,0 +1,48 @@
+# id: 'bycatch'
+# section_name: 'bycatch: all fragments'
+# description: 'Sampled fragments per organism and category, most abundant first; the least abundant pooled as other.'
+# plot_type: 'bargraph'
+# pconfig:
+#     id: 'bycatch_bargraph'
+#     title: 'bycatch: sampled fragments'
+#     ylab: 'Fragments'
+#     cpswitch_c_active: False
+# categories:
+#     yeast:
+#         name: 'yeast (host)'
+#         color: '#4E79A7'
+#     weak:
+#         name: 'weak'
+#         color: '#A0CBE8'
+#     unmatched:
+#         name: 'unmatched'
+#         color: '#F28E2B'
+#     shared:
+#         name: 'shared'
+#         color: '#FFBE7D'
+#     saureus:
+#         name: 'saureus'
+#         color: '#59A14F'
+#     bthetaiotaomicron:
+#         name: 'bthetaiotaomicron'
+#         color: '#8CD17D'
+#     ecoli:
+#         name: 'ecoli'
+#         color: '#B6992D'
+#     conflict:
+#         name: 'conflict'
+#         color: '#F1CE63'
+#     sparadoxus:
+#         name: 'sparadoxus'
+#         color: '#499894'
+#     ehormaechei:
+#         name: 'ehormaechei'
+#         color: '#86BCB6'
+#     adapter:
+#         name: 'adapter'
+#         color: '#E15759'
+#     low_complexity:
+#         name: 'low_complexity'
+#         color: '#FF9D9A'
+Sample	yeast	weak	unmatched	shared	saureus	bthetaiotaomicron	ecoli	conflict	sparadoxus	ehormaechei	adapter	low_complexity
+tier2c_B_w15	14206	2373	1605	500	404	304	229	179	85	66	26	23

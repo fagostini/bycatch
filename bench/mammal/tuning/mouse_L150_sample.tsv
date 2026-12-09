@@ -1,0 +1,5 @@
+tool	setting	estimates	median_frac_err	pick
+sylph	m95	3.26e-04,3.88e-04,5.44e-04	0.6120	*
+sylph	m90	3.26e-04,3.88e-04,5.44e-04	0.6120	
+sourmash	th50000	3.21e-04,9.66e-04,7.72e-04	0.2284	*
+sourmash	th2000	3.34e-04,9.66e-04,7.72e-04	0.2284	

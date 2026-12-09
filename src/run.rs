@@ -354,6 +354,9 @@ pub fn run(idx: &Index, list: &str, out: &str, host: Option<&str>, opts: &Opts, 
             _ => failed.push(format!("{} {}", s.name, s.lane)),
         }
     }
+    if reports.is_empty() {
+        return Err(format!("all {} sample(s) failed: {}", failed.len(), failed.join(", ")).into());
+    }
     let refs: Vec<&Report> = reports.iter().collect();
 
     let mut w = create(&format!("{out}.matrix.tsv"))?;

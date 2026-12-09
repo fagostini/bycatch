@@ -10,7 +10,7 @@ CNT, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 SETRE = re.compile(r"(?:(?P<setting>[a-z]+[0-9.]+)_)?L(?P<L>\d+)_(?P<mix>low|mid|high)_s(?P<seed>\d)$")
 DEFAULT = {"kraken2_ncbi": "c0", "kraken2_flat": "c0", "kunpeng_ncbi": "c0", "kunpeng_flat": "c0",
-           "deacon": "a2", "bycatch": "-", "sourmash": "th50000", "bycatch_mf": "f0"}
+           "deacon": "a2", "bycatch": "-", "sourmash": "th50000", "bycatch_mf": "f0", "fqscreen": "-"}
 # reported seeds; the post-hoc --min-frac study reports fresh seeds 4,5
 SEEDS = tuple(int(x) for x in os.environ.get("REPORT_SEEDS", "2,3").split(","))
 

@@ -1,0 +1,3 @@
+Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lambda_5-95_percentile	Median_cov	Mean_cov_geq1	Containment_ind	Naive_ANI	kmers_reassigned	Contig_name
+sets/L50/mix_human_r3_0_R1.fq.gz	genomes/index/ebv.fa	95.7889	0.1259	98.45	0.318	97.26-100.17	0.318	0.17-0.49	1	1.155	103/614	94.40	0	NC_007605.1 Human gammaherpesvirus 4, complete genome
+sets/L50/mix_human_r3_0_R1.fq.gz	genomes/index/human.fa	4.2111	99.8741	99.35	0.014	99.17-99.52	0.014	0.01-0.01	1	1.009	119861/10560732	86.55	0	NC_000001.11 Homo sapiens chromosome 1, GRCh38.p14 Primary Assembly

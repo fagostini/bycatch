@@ -1,0 +1,10 @@
+tool_setting	pairs	bacterial_calls	per_million	ci95_low	ci95_high	not_host_per_million	footnote_calls
+bbsplit_m0.76	5000000	0	0	0	0.768319	5304.4	0
+bycatch_default	5000000	0	0	0	0.768319	5271.2	0
+bycatch_mf0	5000000	0	0	0	0.768319	3527	0
+deacon_a2	5000000	0	0	0	0.768319	4205.4	0
+fqscreen_default	5000000	44	8.8	6.55571	11.8126	35229.8	0
+fqscreen_sens	5000000	12	2.4	1.37294	4.19538	38129.8	0
+kraken2_c0	5000000	6	1.2	0.549963	2.61835	5454.2	0
+kunpeng_c0.05	5000000	1	0.2	0.035304	1.13302	8293	0
+kunpeng_c0	5000000	11	2.2	1.22848	3.93984	4053.2	0

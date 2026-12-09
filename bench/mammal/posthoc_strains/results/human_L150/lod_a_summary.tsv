@@ -1,0 +1,41 @@
+tool_setting	rung	pools	median_lod_any	median_lod_species
+bycatch_default	congener	19	0.0003	
+bycatch_default	genus	15	0.01	
+bycatch_default	real	35	1e-05	1e-05
+bycatch_default	strain	39	1e-05	1e-05
+bycatch_grp	congener	19	0.0003	
+bycatch_grp	genus	15	0.01	
+bycatch_grp	real	35	1e-05	1e-05
+bycatch_grp	strain	39	1e-05	1e-05
+bycatch_mf0	congener	19	0.0001	
+bycatch_mf0	genus	15	0.01	
+bycatch_mf0	real	35	1e-05	1e-05
+bycatch_mf0	strain	39	1e-05	1e-05
+bycatch_pan	congener	19	0.0003	
+bycatch_pan	genus	15	0.01	
+bycatch_pan	real	35	1e-05	1e-05
+bycatch_pan	strain	39	1e-05	1e-05
+bycatch_panc	congener	19	0.0003	
+bycatch_panc	genus	15	0.01	
+bycatch_panc	real	35	1e-05	1e-05
+bycatch_panc	strain	39	1e-05	1e-05
+bycatch_pancgrp	congener	19	0.0003	
+bycatch_pancgrp	genus	15	0.01	
+bycatch_pancgrp	real	35	1e-05	1e-05
+bycatch_pancgrp	strain	39	1e-05	1e-05
+bycatch_pancrescue	congener	19	0.0001	
+bycatch_pancrescue	genus	15	0.01	
+bycatch_pancrescue	real	35	1e-05	1e-05
+bycatch_pancrescue	strain	39	1e-05	1e-05
+bycatch_panmf0	congener	19	0.0001	
+bycatch_panmf0	genus	15	0.001	
+bycatch_panmf0	real	35	1e-05	1e-05
+bycatch_panmf0	strain	39	1e-05	1e-05
+bycatch_panrescue	congener	19	0.0001	
+bycatch_panrescue	genus	15	0.01	
+bycatch_panrescue	real	35	1e-05	1e-05
+bycatch_panrescue	strain	39	1e-05	1e-05
+bycatch_rescue	congener	19	0.0003	
+bycatch_rescue	genus	15	0.01	
+bycatch_rescue	real	35	1e-05	1e-05
+bycatch_rescue	strain	39	1e-05	1e-05

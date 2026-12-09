@@ -1,0 +1,2 @@
+Sample	custom_content_bycatch_stats-contam_percent	custom_content_bycatch_stats-contam_ci95_high	custom_content_bycatch_stats-unmatched_percent	custom_content_bycatch_stats-adapter_percent
+tier1_B_w15	7.99	8.3739	1.88	0.43

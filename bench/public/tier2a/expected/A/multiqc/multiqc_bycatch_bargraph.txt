@@ -1,0 +1,2 @@
+Sample	yeast	unmatched	ecoli	weak	efaecalis	saureus	lmono	bsubtilis
+tier2a_A_w15	17832	880	265	262	244	234	177	106

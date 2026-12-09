@@ -1,0 +1,84 @@
+# picked 2026-12-01 by pick_sources.py; strain rung filled by pick_strains.sh (stage 1)
+name	species	role	category	parent	taxid	index	sim	level	index_biosample	real_run
+human	Homo sapiens	host	host	-	9606	GCF_000001405.40	GCA_021951015.1,GCA_021950905.1	-	-	-
+mouse	Mus musculus	host	host	-	10090	GCF_000001635.27	GCA_921998315.2	-	-	-
+rpickettii	Ralstonia pickettii	in_panel	reagent	-	329	GCF_016466415.2	-	Complete Genome	SAMN17126705	SRR13110230
+bdiazoefficiens	Bradyrhizobium diazoefficiens	in_panel	reagent	-	1355477	GCF_001642675.1	-	Complete Genome	SAMN03573437	DRR587205
+dacidovorans	Delftia acidovorans	in_panel	reagent	-	80866	GCF_000018665.1	-	Complete Genome	SAMN00623041	DRR294119
+spaucimobilis	Sphingomonas paucimobilis	in_panel	reagent	-	13689	GCF_016027095.1	-	Complete Genome	SAMN13450438	SRR11671405
+mextorquens	Methylorubrum extorquens	in_panel	reagent	-	408	GCF_000083545.1	-	Complete Genome	SAMEA3138288	DRR1241543
+bcepacia	Burkholderia cepacia	in_panel	reagent	-	292	GCF_009586235.1	-	Complete Genome	SAMN12612766	SRR10150634
+abaumannii	Acinetobacter baumannii	in_panel	reagent	-	470	GCF_009035845.1	-	Complete Genome	SAMN12389466	DRR1092835
+paeruginosa	Pseudomonas aeruginosa	in_panel	reagent	-	287	GCF_000006765.1	-	Complete Genome	SAMN02603714	DRR1244982
+smaltophilia	Stenotrophomonas maltophilia	in_panel	reagent	-	40324	GCF_020641395.2	-	Complete Genome	SAMN21163376	DRR293946
+axylosoxidans	Achromobacter xylosoxidans	in_panel	reagent	-	85698	GCF_016728825.1	-	Complete Genome	SAMN16357260	DRR827703
+cmetallidurans	Cupriavidus metallidurans	in_panel	reagent	-	119219	GCF_000196015.1	-	Complete Genome	SAMN02598450	SRR30984968
+bdiminuta	Brevundimonas diminuta	in_panel	reagent	-	293	GCF_004102925.1	-	Complete Genome	SAMN10737780	ERR15899215
+cvibrioides	Caulobacter vibrioides	in_panel	reagent	-	155892	GCF_000022005.1	-	Complete Genome	SAMN02604151	-
+hseropedicae	Herbaspirillum seropedicae	in_panel	reagent	-	964	GCF_001040945.1	-	Complete Genome	SAMN03779333	SRR15712950
+cacnes	Cutibacterium acnes	in_panel	skin	-	1747	GCF_006739385.1	-	Complete Genome	SAMD00169823	ERR10502718
+sepidermidis	Staphylococcus epidermidis	in_panel	skin	-	1282	GCF_006094375.1	-	Complete Genome	SAMN10738425	DRR827778
+camycolatum	Corynebacterium amycolatum	in_panel	skin	-	43765	GCF_016889425.1	-	Complete Genome	SAMN16357331	SRR14231695
+mluteus	Micrococcus luteus	in_panel	skin	-	1270	GCF_013426035.1	-	Complete Genome	SAMN08014137	ERR15087744
+smitis	Streptococcus mitis	in_panel	skin	-	28037	GCF_018603625.2	-	Complete Genome	SAMN19330134	ERR14758845
+mosloensis	Faucicola osloensis	in_panel	skin	-	34062	GCF_001553955.1	-	Complete Genome	SAMN04435858	SRR31357714
+mhyorhinis	Mesomycoplasma hyorhinis	in_panel	culture	-	2100	GCF_900476065.1	-	Complete Genome	SAMEA4384243	SRR28538756
+mfermentans	Mycoplasmopsis fermentans	in_panel	culture	-	2115	GCF_000186005.1	-	Complete Genome	SAMN02604339	-
+morale	Metamycoplasma orale	in_panel	culture	-	2121	GCF_900660435.1	-	Complete Genome	SAMEA4384073	-
+marginini	Mycoplasmopsis arginini	in_panel	culture	-	2094	GCF_001547975.1	-	Complete Genome	SAMD00020876	-
+alaidlawii	Acholeplasma laidlawii	in_panel	culture	-	2148	GCF_000018785.1	-	Complete Genome	SAMN02603756	-
+mhominis	Metamycoplasma hominis	in_panel	culture	-	2098	GCF_000767725.1	-	Complete Genome	SAMN03112835	-
+hhepaticus	Helicobacter hepaticus	in_panel	mouse	-	32025	GCF_000007905.1	-	Complete Genome	SAMN02604097	-
+lmurinus	Ligilactobacillus murinus	in_panel	mouse	-	1622	GCF_003288115.1	-	Complete Genome	SAMN07690924	SRR16294910
+mintestinale	Muribaculum intestinale	in_panel	mouse	-	1796646	GCF_001688845.2	-	Complete Genome	SAMN04621612	ERR4552605
+lreuteri	Limosilactobacillus reuteri	in_panel	mouse	-	1598	GCF_000439275.1	-	Complete Genome	SAMN02604178	ERR10502706
+ljohnsonii	Lactobacillus johnsonii	in_panel	mouse	-	33959	GCF_014058685.1	-	Complete Genome	SAMN15520417	SRR17309641
+rpneumotropicus	Rodentibacter pneumotropicus	in_panel	mouse	-	758	GCF_000730685.1	-	Contig	SAMD00018573	-
+cbovis	Corynebacterium bovis	in_panel	mouse	-	36808	GCF_016128075.1	-	Complete Genome	SAMN16357221	SRR24748851
+btheta	Bacteroides thetaiotaomicron	in_panel	gut	-	818	GCF_014131755.1	-	Complete Genome	SAMN11776005	ERR10618000
+amuciniphila	Akkermansia muciniphila	in_panel	gut	-	239935	GCF_009731575.1	-	Complete Genome	SAMD00192834	ERR4552563
+ecoli	Escherichia coli	in_panel	pathogen	-	562	GCF_000005845.2	-	Complete Genome	SAMN02604091	DRR1061665
+saureus	Staphylococcus aureus	in_panel	pathogen	-	1280	GCF_000013425.1	-	Complete Genome	SAMN02604235	DRR237263
+kpneumoniae	Klebsiella pneumoniae	in_panel	pathogen	-	573	GCF_000240185.1	-	Complete Genome	SAMN02602959	DRR1061667
+efaecalis	Enterococcus faecalis	in_panel	pathogen	-	1351	GCF_000007785.1	-	Complete Genome	SAMN02603978	-
+bsubtilis	Bacillus subtilis	in_panel	pathogen	-	1423	GCF_000009045.1	-	Complete Genome	SAMEA3138188	DRR460835
+hinfluenzae	Haemophilus influenzae	in_panel	pathogen	-	727	GCF_020736045.1	-	Complete Genome	SAMN22091657	DRR1080812
+cperfringens	Clostridium perfringens	in_panel	pathogen	-	1502	GCF_016027375.1	-	Complete Genome	SAMN13450433	DRR631666
+mtuberculosis	Mycobacterium tuberculosis	in_panel	pathogen	-	1773	GCF_000195955.2	-	Complete Genome	SAMEA3138326	DRR1015758
+spyogenes	Streptococcus pyogenes	in_panel	pathogen	-	1314	GCF_900475035.1	-	Complete Genome	SAMEA3594357	DRR511668
+phix	Escherichia virus phiX174	footnote	spike	-	10847	NC_001422.1	-	-	-	-
+ebv	Human gammaherpesvirus 4	footnote	virus	-	10376	NC_007605.1	-	-	-	-
+rinsidiosa	Ralstonia insidiosa	off_panel	congener	rpickettii	190721	-	GCF_001663855.1	Complete Genome	-	-
+belkanii	Bradyrhizobium elkanii	off_panel	congener	bdiazoefficiens	29448	-	GCF_023278185.1	Complete Genome	-	-
+dtsuruhatensis	Delftia tsuruhatensis	off_panel	congener	dacidovorans	180282	-	GCF_029215875.1	Complete Genome	-	-
+bcenocepacia	Burkholderia cenocepacia	off_panel	congener	bcepacia	95486	-	GCF_001718895.1	Complete Genome	-	-
+apittii	Acinetobacter pittii	off_panel	congener	abaumannii	48296	-	GCF_000191145.1	Complete Genome	-	-
+pputida	Pseudomonas putida	off_panel	congener	paeruginosa	303	-	GCF_000412675.1	Complete Genome	-	-
+shominis	Staphylococcus hominis	off_panel	congener	sepidermidis	1290	-	GCF_003812505.1	Complete Genome	-	-
+cgranulosum	Cutibacterium granulosum	off_panel	congener	cacnes	33011	-	GCF_030295285.1	Complete Genome	-	-
+cstriatum	Corynebacterium striatum	off_panel	congener	camycolatum	43770	-	GCF_016728105.1	Complete Genome	-	-
+soralis	Streptococcus oralis	off_panel	congener	smitis	1303	-	GCF_900637025.1	Complete Genome	-	-
+msalivarium	Metamycoplasma salivarium	off_panel	congener	morale	2124	-	GCF_900660445.2	Complete Genome	-	-
+htyphlonius	Helicobacter typhlonius	off_panel	congener	hhepaticus	76936	-	GCF_001460635.1	Complete Genome	-	-
+lfermentum	Limosilactobacillus fermentum	off_panel	congener	lreuteri	1613	-	GCF_005341425.1	Chromosome	-	-
+bfragilis	Bacteroides fragilis	off_panel	congener	btheta	817	-	GCF_000025985.1	Complete Genome	-	-
+efergusonii	Escherichia fergusonii	off_panel	congener	ecoli	564	-	GCF_020097475.1	Complete Genome	-	-
+kvariicola	Klebsiella variicola	off_panel	congener	kpneumoniae	244366	-	GCF_020525545.1	Complete Genome	-	-
+efaecium	Enterococcus faecium	off_panel	congener	efaecalis	1352	-	GCF_009734005.1	Complete Genome	-	-
+bvelezensis	Bacillus velezensis	off_panel	congener	bsubtilis	492670	-	GCF_000015785.2	Complete Genome	-	-
+hparainfluenzae	Haemophilus parainfluenzae	off_panel	congener	hinfluenzae	729	-	GCF_016127215.1	Complete Genome	-	-
+senterica	Salmonella enterica	off_panel	genus	-	28901	-	GCF_000006945.2	Complete Genome	-	-
+smarcescens	Serratia marcescens	off_panel	genus	-	615	-	GCF_030291735.1	Complete Genome	-	-
+ecloacae	Enterobacter cloacae	off_panel	genus	-	550	-	GCF_905331265.2	Complete Genome	-	-
+pmirabilis	Proteus mirabilis	off_panel	genus	-	584	-	GCF_000069965.1	Complete Genome	-	-
+cindologenes	Chryseobacterium indologenes	off_panel	genus	-	253	-	GCF_900460995.1	Contig	-	-
+vparadoxus	Variovorax paradoxus	off_panel	genus	-	34073	-	GCF_048305125.1	Complete Genome	-	-
+ctestosteroni	Comamonas testosteroni	off_panel	genus	-	285	-	GCF_016599875.1	Chromosome	-	-
+rerythropolis	Rhodococcus erythropolis	off_panel	genus	-	1833	-	GCF_000696675.2	Complete Genome	-	-
+ppolymyxa	Paenibacillus polymyxa	off_panel	genus	-	1406	-	GCF_022811565.1	Complete Genome	-	-
+scopri	Segatella copri	off_panel	genus	-	165179	-	GCF_020735445.1	Complete Genome	-	-
+nmeningitidis	Neisseria meningitidis	off_panel	genus	-	487	-	GCF_022869645.1	Complete Genome	-	-
+krhizophila	Kocuria rhizophila	off_panel	genus	-	72000	-	GCF_035990065.1	Complete Genome	-	-
+llactis	Lactococcus lactis	off_panel	genus	-	1358	-	GCF_003176835.1	Complete Genome	-	-
+uurealyticum	Ureaplasma urealyticum	off_panel	genus	-	2130	-	GCF_000169535.1	Contig	-	-
+mpneumoniae	Mycoplasmoides pneumoniae	off_panel	genus	-	2104	-	GCF_900660465.1	Complete Genome	-	-

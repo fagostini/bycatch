@@ -1,0 +1,3 @@
+Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lambda_5-95_percentile	Median_cov	Mean_cov_geq1	Containment_ind	Naive_ANI	kmers_reassigned	Contig_name
+sets/L50/tune_human_r3_0.001_R1.fq.gz	genomes/index/mhyorhinis.fa	72.1837	0.0702	99.83	0.043	96.97-100.10	0.043	0.04-0.11	1	1.021	142/3538	90.15	0	NZ_LS991950.1 Mesomycoplasma hyorhinis strain NCTC10130 chromosome 1, complete sequence
+sets/L50/tune_human_r3_0.001_R1.fq.gz	genomes/index/human.fa	27.8163	99.9298	98.95	0.017	98.77-99.09	0.017	0.02-0.02	1	1.009	125638/10560732	86.68	0	NC_000001.11 Homo sapiens chromosome 1, GRCh38.p14 Primary Assembly

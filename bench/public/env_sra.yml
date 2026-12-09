@@ -1,0 +1,6 @@
+# sra-tools for the NCBI fallback when ENA refuses a download (timing_inputs.sh). Solved versions: env_sra.lock.yml
+name: bench_public_sra
+channels: [conda-forge, bioconda]
+dependencies:
+  - sra-tools
+  - pigz

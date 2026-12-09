@@ -1,0 +1,2 @@
+Sample	senterica	sparadoxus	phix	bsubtilis	human_mt	saureus	cacnes	efaecalis	ecoli	bthetaiotaomicron	lmono
+tier1_B_w15	1.0	0.945	0.775	0.765	0.76	0.735	0.735	0.725	0.55	0.545	0.455

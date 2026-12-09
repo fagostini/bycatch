@@ -1,0 +1,647 @@
+name	accession	level	strain
+rpickettii	GCF_020341455.1	Chromosome	FDAARGOS_1535
+rpickettii	GCF_030582395.1	Complete Genome	MCR
+bdiazoefficiens	GCF_000011365.1	Complete Genome	USDA110
+bdiazoefficiens	GCF_001908315.1	Complete Genome	USDA 122
+bdiazoefficiens	GCF_003183845.2	Complete Genome	XF7
+bdiazoefficiens	GCF_004359355.1	Complete Genome	110spc4
+bdiazoefficiens	GCF_011604625.2	Complete Genome	172S4
+bdiazoefficiens	GCF_013390305.1	Complete Genome	113-2
+bdiazoefficiens	GCF_014163415.1	Complete Genome	HH15
+bdiazoefficiens	GCF_014163435.1	Complete Genome	H12S4
+bdiazoefficiens	GCF_014163455.1	Complete Genome	HF08
+bdiazoefficiens	GCF_014163475.1	Complete Genome	F07S3
+bdiazoefficiens	GCF_016616235.1	Complete Genome	38_8
+bdiazoefficiens	GCF_016616885.1	Complete Genome	36_1
+bdiazoefficiens	GCF_021052285.1	Complete Genome	CB1809
+bdiazoefficiens	GCF_023278165.1	Complete Genome	USDA 122-Bd
+bdiazoefficiens	GCF_030582975.1	Complete Genome	K09F-Bd
+bdiazoefficiens	GCF_030583485.1	Complete Genome	S13E-Bd
+bdiazoefficiens	GCF_030583565.1	Complete Genome	S14C-Bd
+bdiazoefficiens	GCF_030584705.1	Complete Genome	K01E-Bd
+bdiazoefficiens	GCF_030584825.1	Complete Genome	N03B-Bd
+bdiazoefficiens	GCF_035211335.1	Complete Genome	CNPSo 106
+dacidovorans	GCF_001969245.1	Complete Genome	-
+dacidovorans	GCF_002443055.1	Chromosome	RAY209
+dacidovorans	GCF_016026535.1	Complete Genome	FDAARGOS_939
+dacidovorans	GCF_016027075.1	Complete Genome	FDAARGOS_909
+dacidovorans	GCF_016027775.1	Complete Genome	FDAARGOS_891
+dacidovorans	GCF_016127415.1	Complete Genome	FDAARGOS_997
+dacidovorans	GCF_026970895.1	Complete Genome	BIM B-1761
+dacidovorans	GCF_057418825.1	Complete Genome	DB31
+dacidovorans	GCF_057443955.1	Complete Genome	YP-3
+dacidovorans	GCF_058742725.1	Complete Genome	E2PVAC3
+dacidovorans	GCF_058800075.1	Complete Genome	GW822-FHT05D05
+dacidovorans	GCF_059084005.1	Complete Genome	DSM 39
+dacidovorans	GCF_060658745.1	Complete Genome	ATCC 15668
+dacidovorans	GCF_965261745.1	Complete Genome	-
+dacidovorans	GCF_965262575.1	Complete Genome	-
+dacidovorans	GCF_976987185.1	Complete Genome	R-90872
+dacidovorans	GCF_976989035.1	Complete Genome	R-90758
+dacidovorans	GCF_976989065.1	Complete Genome	R-88273
+dacidovorans	GCF_976989105.1	Complete Genome	R-88267
+spaucimobilis	GCF_003314795.2	Complete Genome	AIMST S2
+spaucimobilis	GCF_014169955.1	Complete Genome	Kira
+spaucimobilis	GCF_016028435.1	Complete Genome	FDAARGOS_881
+spaucimobilis	GCF_016919545.1	Complete Genome	ZJSH1
+spaucimobilis	GCF_050941795.1	Chromosome	EMP 5-4
+mextorquens	GCF_000018845.1	Complete Genome	PA1
+mextorquens	GCF_000021845.1	Complete Genome	CM4
+mextorquens	GCF_000022685.1	Complete Genome	AM1
+mextorquens	GCF_001971665.1	Complete Genome	PSBB040
+mextorquens	GCF_026122595.1	Complete Genome	NBC_00404
+mextorquens	GCF_026122615.1	Complete Genome	NBC_00036
+mextorquens	GCF_030062705.1	Complete Genome	ATCC 55366
+mextorquens	GCF_030255395.1	Complete Genome	PA1
+mextorquens	GCF_051522905.1	Complete Genome	FT3
+mextorquens	GCF_054300855.1	Complete Genome	IWN032
+mextorquens	GCF_055687545.1	Complete Genome	IWN028
+mextorquens	GCF_056680295.1	Complete Genome	BA3
+mextorquens	GCF_977887655.1	Complete Genome	-
+bcepacia	GCF_000292915.1	Complete Genome	GG4
+bcepacia	GCF_001411495.1	Complete Genome	UCB 717
+bcepacia	GCF_001718395.1	Complete Genome	INT3-BP177
+bcepacia	GCF_001718835.1	Complete Genome	MSMB1184WGS
+bcepacia	GCF_002209085.2	Complete Genome	FDAARGOS_345
+bcepacia	GCF_002407525.2	Complete Genome	FDAARGOS_388
+bcepacia	GCF_003546465.1	Complete Genome	25416
+bcepacia	GCF_006094315.1	Complete Genome	ATCC 25416
+bcepacia	GCF_014854795.1	Complete Genome	39628
+bcepacia	GCF_021344035.2	Complete Genome	JK11
+bcepacia	GCF_021484945.1	Complete Genome	CMCC(B)23005
+bcepacia	GCF_023053515.1	Complete Genome	BRDJ
+bcepacia	GCF_023374475.1	Complete Genome	2017Y70952565VI
+bcepacia	GCF_023374675.1	Complete Genome	2011Ycf793I
+bcepacia	GCF_023374715.1	Complete Genome	2011Ycf427V
+bcepacia	GCF_024600575.1	Complete Genome	N3009-2YT
+bcepacia	GCF_028462305.2	Complete Genome	SCCH90 Bcn202840
+bcepacia	GCF_029962485.1	Complete Genome	ZJ1
+bcepacia	GCF_033675325.1	Complete Genome	10223
+bcepacia	GCF_033675345.1	Chromosome	LNT40
+abaumannii	GCF_000018445.1	Complete Genome	ACICU
+abaumannii	GCF_000021245.2	Complete Genome	AB0057
+abaumannii	GCF_000069245.1	Complete Genome	AYE
+abaumannii	GCF_000186665.3	Complete Genome	D1279779
+abaumannii	GCF_000187205.2	Complete Genome	MDR-TJ
+abaumannii	GCF_000188215.1	Complete Genome	1656-2
+abaumannii	GCF_000226275.2	Complete Genome	MDR-ZJ06
+abaumannii	GCF_000302575.1	Complete Genome	TYTH-1
+abaumannii	GCF_000372585.2	Chromosome	PR07
+abaumannii	GCF_000419385.1	Complete Genome	BJAB07104
+abaumannii	GCF_000419405.1	Complete Genome	BJAB0715
+abaumannii	GCF_000419425.1	Complete Genome	BJAB0868
+abaumannii	GCF_000498375.2	Complete Genome	DU202
+abaumannii	GCF_000505685.1	Complete Genome	ZW85-1
+abaumannii	GCF_000576535.1	Chromosome	AB07
+abaumannii	GCF_000746605.1	Complete Genome	AB31
+abaumannii	GCF_000746645.1	Complete Genome	AB30
+abaumannii	GCF_000761175.1	Complete Genome	Strain AbH12O-A2
+abaumannii	GCF_000786735.1	Complete Genome	LAC-4
+abaumannii	GCF_000794125.2	Complete Genome	AB6870155
+paeruginosa	GCF_000014625.1	Complete Genome	UCBPP-PA14
+paeruginosa	GCF_000026645.1	Complete Genome	LESB58
+paeruginosa	GCF_000148745.1	Chromosome	39016
+paeruginosa	GCF_000168335.1	Complete Genome	PACS2
+paeruginosa	GCF_000223945.1	Complete Genome	19BR
+paeruginosa	GCF_000223965.1	Complete Genome	213BR
+paeruginosa	GCF_000226155.1	Complete Genome	M18
+paeruginosa	GCF_000271365.1	Complete Genome	DK2
+paeruginosa	GCF_000271985.2	Complete Genome	SJTD-1
+paeruginosa	GCF_000284555.1	Complete Genome	NCGM2.S1
+paeruginosa	GCF_000359505.1	Complete Genome	B136-33
+paeruginosa	GCF_000414035.1	Complete Genome	RP73
+paeruginosa	GCF_000468555.2	Chromosome	PAO581
+paeruginosa	GCF_000468935.2	Chromosome	C7447m
+paeruginosa	GCF_000484495.2	Chromosome	PAO1-VE2
+paeruginosa	GCF_000484545.2	Chromosome	PAO1-VE13
+paeruginosa	GCF_000496455.2	Complete Genome	DH01
+paeruginosa	GCF_000496605.2	Complete Genome	PA1
+paeruginosa	GCF_000496645.1	Complete Genome	PA1R
+paeruginosa	GCF_000504045.1	Complete Genome	MTB-1
+smaltophilia	GCF_000020665.1	Complete Genome	R551-3
+smaltophilia	GCF_000072485.1	Complete Genome	K279a
+smaltophilia	GCF_000223885.1	Complete Genome	JV3
+smaltophilia	GCF_000344215.1	Chromosome	EPM1
+smaltophilia	GCF_000742995.1	Chromosome	13637
+smaltophilia	GCF_001274595.1	Complete Genome	ISMMS3
+smaltophilia	GCF_002025605.1	Complete Genome	AA1
+smaltophilia	GCF_002208885.2	Complete Genome	FDAARGOS_325
+smaltophilia	GCF_002847385.1	Complete Genome	CSM2
+smaltophilia	GCF_002951115.1	Complete Genome	FDAARGOS_92
+smaltophilia	GCF_003030985.1	Complete Genome	W18
+smaltophilia	GCF_003812985.1	Complete Genome	FDAARGOS_507
+smaltophilia	GCF_004346945.1	Chromosome	SVIA2
+smaltophilia	GCF_006970445.1	Chromosome	291
+smaltophilia	GCF_006974125.1	Complete Genome	X28
+smaltophilia	GCF_007833655.1	Complete Genome	SM 866
+smaltophilia	GCF_008693985.1	Complete Genome	FDAARGOS_649
+smaltophilia	GCF_009618035.1	Complete Genome	KMM 349
+smaltophilia	GCF_009676405.1	Complete Genome	Sm53
+smaltophilia	GCF_009676425.1	Complete Genome	sm454
+axylosoxidans	GCF_000165835.1	Complete Genome	A8
+axylosoxidans	GCF_000967095.2	Chromosome	NH44784-1996
+axylosoxidans	GCF_001457475.1	Complete Genome	NCTC10807
+axylosoxidans	GCF_001558755.2	Complete Genome	FDAARGOS_147
+axylosoxidans	GCF_001559195.1	Complete Genome	FDAARGOS_150
+axylosoxidans	GCF_003293615.1	Chromosome	SOLR10
+axylosoxidans	GCF_008432465.1	Complete Genome	AX1
+axylosoxidans	GCF_013282235.1	Complete Genome	GN050
+axylosoxidans	GCF_013282255.1	Complete Genome	GN008
+axylosoxidans	GCF_013343135.1	Complete Genome	FDAARGOS_789
+axylosoxidans	GCF_014490035.1	Complete Genome	GD03
+axylosoxidans	GCF_016027035.1	Complete Genome	FDAARGOS_915
+axylosoxidans	GCF_016403305.1	Chromosome	FDAARGOS_984
+axylosoxidans	GCF_022870085.1	Complete Genome	PartM-Axylosoxidans-RM8376
+axylosoxidans	GCF_025426095.1	Complete Genome	2021CK-01139
+axylosoxidans	GCF_032703345.1	Complete Genome	L7
+axylosoxidans	GCF_033096405.1	Complete Genome	H1_3_1
+axylosoxidans	GCF_034078005.1	Complete Genome	DDA01
+axylosoxidans	GCF_040438975.1	Complete Genome	zafu-3
+axylosoxidans	GCF_050092775.1	Complete Genome	NIH-016-2
+cmetallidurans	GCF_002944765.1	Complete Genome	Ni-2
+cmetallidurans	GCF_003260185.2	Complete Genome	BS1
+cmetallidurans	GCF_009730455.1	Complete Genome	FDAARGOS_675
+cmetallidurans	GCF_018672515.1	Complete Genome	YL2
+cmetallidurans	GCF_020149505.1	Complete Genome	ZM02
+cmetallidurans	GCF_021474185.1	Complete Genome	ZM16
+cmetallidurans	GCF_050820565.1	Complete Genome	CML2
+cmetallidurans	GCF_061574485.1	Complete Genome	CML2
+bdiminuta	GCF_002205555.1	Chromosome	BZC3
+bdiminuta	GCF_016127655.1	Complete Genome	FDAARGOS_1026
+bdiminuta	GCF_022654015.1	Complete Genome	KX-1
+bdiminuta	GCF_034424705.1	Complete Genome	HAMBI_0018
+bdiminuta	GCF_038020885.1	Complete Genome	HAU429
+bdiminuta	GCF_050310045.1	Complete Genome	SCAU 5
+bdiminuta	GCF_050995015.1	Chromosome	3P4-tot-A
+bdiminuta	GCF_050995025.1	Chromosome	3P4-tot-D
+bdiminuta	GCF_050995035.1	Chromosome	3P4-tot-E
+bdiminuta	GCF_050995045.1	Chromosome	3P5-tot-A
+bdiminuta	GCF_050995055.1	Chromosome	3P5-tot-C
+bdiminuta	GCF_050995065.1	Chromosome	3P5-tot-D
+bdiminuta	GCF_050995075.1	Chromosome	3P5-tot-E
+bdiminuta	GCF_050995085.1	Chromosome	3P6-tot-C
+bdiminuta	GCF_050995095.1	Chromosome	3P9-tot-C
+bdiminuta	GCF_050995175.1	Chromosome	3P02AC
+bdiminuta	GCF_050995205.1	Chromosome	3P04AAa
+bdiminuta	GCF_050995215.1	Chromosome	3P04AD
+bdiminuta	GCF_050995225.1	Chromosome	3P04AAb
+bdiminuta	GCF_050995235.1	Chromosome	3P05AA
+cvibrioides	GCF_000006905.1	Complete Genome	CB15
+cvibrioides	GCF_002310295.2	Complete Genome	CB2
+cvibrioides	GCF_002310375.3	Complete Genome	CB13b1a
+cvibrioides	GCF_002310455.2	Complete Genome	CB1
+cvibrioides	GCF_003856435.1	Complete Genome	CB2A
+cvibrioides	GCF_019356235.1	Complete Genome	CB S2B lysogen
+cvibrioides	GCF_052446975.1	Complete Genome	CB2A JS4038
+hseropedicae	GCF_000143225.1	Complete Genome	SmR1
+hseropedicae	GCF_001721865.1	Complete Genome	AU14040
+hseropedicae	GCF_006378125.1	Complete Genome	AU13965
+hseropedicae	GCF_022493935.1	Chromosome	Z69
+hseropedicae	GCF_050990825.1	Complete Genome	HER1
+cacnes	GCF_000008345.1	Complete Genome	KPA171202
+cacnes	GCF_000025765.1	Complete Genome	SK137
+cacnes	GCF_000213155.1	Complete Genome	266
+cacnes	GCF_000217615.1	Complete Genome	6609
+cacnes	GCF_000231215.1	Complete Genome	ATCC 11828
+cacnes	GCF_000240015.1	Complete Genome	P.acn33
+cacnes	GCF_000240035.1	Complete Genome	P.acn17
+cacnes	GCF_000240055.1	Complete Genome	P.acn31
+cacnes	GCF_000302515.1	Complete Genome	C1
+cacnes	GCF_000376705.1	Complete Genome	HL096PA1
+cacnes	GCF_000709495.1	Complete Genome	hdn-1
+cacnes	GCF_001281065.1	Complete Genome	KCOM 1861 (= ChDC B594)
+cacnes	GCF_001469555.1	Chromosome	PA_30_2_L1
+cacnes	GCF_001469565.1	Complete Genome	PA_15_1_R1
+cacnes	GCF_001469595.1	Complete Genome	PA_21_1_L1
+cacnes	GCF_001469615.1	Complete Genome	PA_15_2_L1
+cacnes	GCF_001469635.1	Chromosome	PA_12_1_R1
+cacnes	GCF_001469655.1	Complete Genome	PA_12_1_L1
+cacnes	GCF_002572815.2	Complete Genome	11-79
+cacnes	GCF_003030305.1	Complete Genome	ATCC 6919
+sepidermidis	GCF_000007645.1	Complete Genome	ATCC 12228
+sepidermidis	GCF_000011925.1	Complete Genome	RP62A
+sepidermidis	GCF_000751035.1	Complete Genome	PM221
+sepidermidis	GCF_000759555.1	Complete Genome	SEI
+sepidermidis	GCF_000934225.1	Chromosome	Staphylococcous epidermidis
+sepidermidis	GCF_001956655.1	Complete Genome	14.1.R1
+sepidermidis	GCF_002085695.1	Complete Genome	1457
+sepidermidis	GCF_002215535.1	Complete Genome	AMT
+sepidermidis	GCF_002749455.1	Chromosome	SE90
+sepidermidis	GCF_002749515.1	Chromosome	SE95
+sepidermidis	GCF_002850315.1	Complete Genome	DAR1907
+sepidermidis	GCF_002944995.1	Complete Genome	FDAARGOS_153
+sepidermidis	GCF_002954055.1	Complete Genome	FDAARGOS_161
+sepidermidis	GCF_003119275.1	Chromosome	GTH12
+sepidermidis	GCF_003325735.1	Complete Genome	CSF41498
+sepidermidis	GCF_003812425.1	Complete Genome	FDAARGOS_529
+sepidermidis	GCF_003856395.1	Complete Genome	CDC120
+sepidermidis	GCF_003856455.1	Complete Genome	CDC121
+sepidermidis	GCF_006337185.1	Chromosome	HD66
+sepidermidis	GCF_006337205.1	Chromosome	HD43
+camycolatum	GCF_016026415.1	Complete Genome	FDAARGOS_938
+camycolatum	GCF_016127615.1	Complete Genome	FDAARGOS_991
+camycolatum	GCF_016728725.1	Complete Genome	FDAARGOS_1108
+camycolatum	GCF_016728745.1	Complete Genome	FDAARGOS_1107
+camycolatum	GCF_024722515.1	Complete Genome	BER245
+camycolatum	GCF_029338415.1	Complete Genome	SB-1
+camycolatum	GCF_046097245.1	Complete Genome	YSMAA1_2_C5
+camycolatum	GCF_046097415.1	Complete Genome	YSMAA1_2_B5
+camycolatum	GCF_049243625.1	Complete Genome	DSM 6922
+mluteus	GCF_000023205.1	Complete Genome	NCTC 2665 (Fleming 2665)
+mluteus	GCF_000877795.1	Chromosome	trpE16
+mluteus	GCF_003071525.2	Complete Genome	SGAir0127
+mluteus	GCF_003691675.1	Complete Genome	SA211
+mluteus	GCF_004117015.1	Complete Genome	SB1254
+mluteus	GCF_006094415.1	Complete Genome	ATCC 4698
+mluteus	GCF_009730415.1	Complete Genome	FDAARGOS_677
+mluteus	GCF_009769055.1	Complete Genome	NCCP 16831
+mluteus	GCF_009769145.2	Complete Genome	NCCP 15687
+mluteus	GCF_009873315.1	Complete Genome	10240
+mluteus	GCF_014217235.1	Complete Genome	V017
+mluteus	GCF_016403245.1	Chromosome	FDAARGOS_1034
+mluteus	GCF_017840535.1	Complete Genome	MT1691313
+mluteus	GCF_019890915.1	Complete Genome	CW.Ay
+mluteus	GCF_020217385.1	Complete Genome	anQ-m1
+mluteus	GCF_023573625.1	Complete Genome	TT9
+mluteus	GCF_024362225.1	Complete Genome	DNA1
+mluteus	GCF_024397455.1	Complete Genome	ML
+mluteus	GCF_030028355.1	Complete Genome	TJPT4
+mluteus	GCF_043548525.1	Complete Genome	SGAir0092
+smitis	GCF_000027165.1	Complete Genome	B6
+smitis	GCF_000148585.2	Complete Genome	NCTC 12261
+smitis	GCF_000722765.2	Complete Genome	SK637
+smitis	GCF_001281025.1	Complete Genome	KCOM 1350 (= ChDC B183)
+smitis	GCF_009730515.1	Complete Genome	FDAARGOS_684
+smitis	GCF_013305725.1	Complete Genome	S022-V3-A4
+smitis	GCF_016658865.1	Complete Genome	S022-V7-A3
+smitis	GCF_018603945.2	Complete Genome	14-4881
+smitis	GCF_018985535.2	Complete Genome	E689
+smitis	GCF_019047825.1	Complete Genome	FDAARGOS 1456
+smitis	GCF_019336965.2	Complete Genome	E647
+smitis	GCF_031191225.1	Complete Genome	LMG 14557
+smitis	GCF_965111695.1	Complete Genome	-
+smitis	GCF_965111705.1	Complete Genome	-
+smitis	GCF_965111715.1	Complete Genome	-
+smitis	GCF_965111725.1	Complete Genome	-
+smitis	GCF_965111735.1	Complete Genome	-
+smitis	GCF_965111745.1	Complete Genome	-
+mosloensis	GCF_002355615.1	Complete Genome	KMC41
+mosloensis	GCF_002752755.2	Complete Genome	YHS
+mosloensis	GCF_002752795.2	Complete Genome	KSH
+mosloensis	GCF_002786455.2	Complete Genome	TT16
+mosloensis	GCF_005518075.1	Complete Genome	MOXF1
+mosloensis	GCF_016028755.1	Complete Genome	FDAARGOS_870
+mosloensis	GCF_016726945.1	Complete Genome	FDAARGOS_1130
+mosloensis	GCF_020041925.1	Complete Genome	FLMOS1
+mosloensis	GCF_040364415.1	Complete Genome	NBRC 115781
+mosloensis	GCF_058182175.1	Complete Genome	LaCa_47
+mhyorhinis	GCF_000145705.1	Complete Genome	HUB-1
+mhyorhinis	GCF_000211295.1	Complete Genome	MCLD
+mhyorhinis	GCF_000241125.1	Complete Genome	GDL-1
+mhyorhinis	GCF_000313635.1	Complete Genome	SK76
+mhyorhinis	GCF_000496815.1	Complete Genome	DBS 1050
+mhyorhinis	GCF_001705605.1	Complete Genome	MDBK-IPV
+mhyorhinis	GCF_007924005.1	Complete Genome	JF5820
+mhyorhinis	GCF_015476215.1	Complete Genome	IMT49388
+mhyorhinis	GCF_024760345.1	Complete Genome	4236J19c
+mhyorhinis	GCF_024760365.1	Complete Genome	4453J21c
+mhyorhinis	GCF_024760385.1	Complete Genome	4455N20c
+mhyorhinis	GCF_024760405.1	Complete Genome	N36N21c
+mhyorhinis	GCF_037997105.1	Chromosome	Nahrain
+mhyorhinis	GCF_051052295.1	Complete Genome	JF5820_8.2.B
+mhyorhinis	GCF_051052305.1	Complete Genome	JF5820_8.1.B
+mhyorhinis	GCF_051052315.1	Complete Genome	JF5820_42_3
+mhyorhinis	GCF_051052325.1	Complete Genome	IVB18_OD_0007
+mhyorhinis	GCF_051052335.1	Complete Genome	JF5820_11.1.A
+mhyorhinis	GCF_051052345.1	Complete Genome	IVB16_OD_0575
+mhyorhinis	GCF_051052355.1	Complete Genome	IVB14_OD_0817
+mfermentans	GCF_000148625.1	Complete Genome	JER
+mfermentans	GCF_000209735.1	Chromosome	PG18
+morale	GCF_988294905.1	Complete Genome	-
+marginini	GCF_036352155.1	Complete Genome	NCTC 10129
+marginini	GCF_041222705.1	Complete Genome	LGL1
+marginini	GCF_062075421.1	Complete Genome	MP000220
+marginini	GCF_062075422.1	Complete Genome	MPLM0585A
+marginini	GCF_900660725.1	Complete Genome	NCTC 10129
+alaidlawii	GCF_025884515.1	Complete Genome	JS42
+alaidlawii	GCF_030166555.2	Complete Genome	8195
+alaidlawii	GCF_054956695.1	Complete Genome	DN-E
+alaidlawii	GCF_900476025.1	Complete Genome	NCTC10116
+mhominis	GCF_000085865.1	Complete Genome	ATCC 23114
+mhominis	GCF_000759375.2	Complete Genome	TO0613
+mhominis	GCF_000947915.1	Complete Genome	AF1
+mhominis	GCF_001017595.1	Complete Genome	Sprott
+mhominis	GCF_002952835.1	Complete Genome	2539
+mhominis	GCF_003663725.1	Complete Genome	PX1114
+mhominis	GCF_009664265.1	Chromosome	4788
+mhominis	GCF_009664285.1	Chromosome	35
+mhominis	GCF_009664325.1	Chromosome	4235
+mhominis	GCF_013367855.1	Complete Genome	FBG
+mhominis	GCF_013367895.1	Complete Genome	A136
+mhominis	GCF_013367915.1	Complete Genome	SP2565
+mhominis	GCF_013367935.1	Complete Genome	475
+mhominis	GCF_013367955.1	Complete Genome	SS10
+mhominis	GCF_013367975.1	Complete Genome	SS25
+mhominis	GCF_013367995.1	Complete Genome	VO31120
+mhominis	GCF_013368015.1	Complete Genome	SP10291
+mhominis	GCF_013368035.1	Complete Genome	SP3615
+mhominis	GCF_013371665.1	Complete Genome	8958
+mhominis	GCF_021460215.1	Complete Genome	MIN-132
+hhepaticus	GCF_965135935.1	Scaffold	CIP104102
+lmurinus	GCF_000364205.2	Complete Genome	ASF361
+lmurinus	GCF_003288135.1	Complete Genome	CR141
+lmurinus	GCF_010586905.1	Complete Genome	V10
+lmurinus	GCF_029369785.1	Complete Genome	PG1-1-10
+lmurinus	GCF_030295135.1	Complete Genome	YK1
+lmurinus	GCF_033405435.1	Complete Genome	KD6
+lmurinus	GCF_035904565.1	Complete Genome	PC39
+lmurinus	GCF_045161885.1	Complete Genome	XYW20210915001
+lmurinus	GCF_045164165.1	Complete Genome	XYW20210915003
+lmurinus	GCF_052567745.1	Complete Genome	SZH025
+lmurinus	GCF_056738155.1	Complete Genome	S27
+lmurinus	GCF_056850545.1	Complete Genome	SMH17
+lmurinus	GCF_057808435.1	Complete Genome	MAM1902
+lmurinus	GCF_058595865.1	Complete Genome	WR-A5
+mintestinale	GCF_002201515.1	Chromosome	YL27
+mintestinale	GCF_016696845.1	Chromosome	YL27
+lreuteri	GCF_000010005.1	Complete Genome	JCM 1112
+lreuteri	GCF_000016825.1	Complete Genome	DSM 20016
+lreuteri	GCF_000159455.2	Complete Genome	SD2112
+lreuteri	GCF_000410995.1	Complete Genome	I5007
+lreuteri	GCF_001046835.1	Complete Genome	IRT
+lreuteri	GCF_001618905.1	Complete Genome	ZLR003
+lreuteri	GCF_001688685.2	Complete Genome	I49
+lreuteri	GCF_002007085.2	Complete Genome	MD IIE-43
+lreuteri	GCF_003316895.1	Complete Genome	Byun-re-01
+lreuteri	GCF_003316935.1	Complete Genome	SKKU-OGDONS-01
+lreuteri	GCF_004208615.1	Complete Genome	ATG-F4
+lreuteri	GCF_006874665.1	Complete Genome	YSJL-12
+lreuteri	GCF_007633215.1	Complete Genome	LL7
+lreuteri	GCF_012275185.1	Chromosome	CNI-KCA2
+lreuteri	GCF_013348825.1	Complete Genome	AN417
+lreuteri	GCF_013487925.1	Complete Genome	1B
+lreuteri	GCF_013694365.1	Complete Genome	CNEI-KCA3
+lreuteri	GCF_015377805.1	Complete Genome	TK-F8A
+lreuteri	GCF_016697045.1	Chromosome	I49
+lreuteri	GCF_018884225.1	Complete Genome	YLR001
+ljohnsonii	GCF_000008065.1	Complete Genome	NCC 533
+ljohnsonii	GCF_000091405.1	Complete Genome	FI9785
+ljohnsonii	GCF_000204985.1	Complete Genome	DPC 6026
+ljohnsonii	GCF_000498675.1	Complete Genome	N6.2
+ljohnsonii	GCF_002176835.1	Complete Genome	UMNLJ22
+ljohnsonii	GCF_002176855.1	Complete Genome	UMNLJ21
+ljohnsonii	GCF_003316915.1	Complete Genome	Byun-jo-01
+ljohnsonii	GCF_003428395.1	Complete Genome	IDCC9203
+ljohnsonii	GCF_004011315.1	Complete Genome	ZLJ010
+ljohnsonii	GCF_009769185.1	Complete Genome	DC22.2
+ljohnsonii	GCF_010586925.1	Complete Genome	G2A
+ljohnsonii	GCF_013487865.1	Complete Genome	3DG
+ljohnsonii	GCF_014841035.1	Complete Genome	GHZ10a
+ljohnsonii	GCF_022213385.1	Complete Genome	MR1
+ljohnsonii	GCF_022643205.1	Chromosome	L2
+ljohnsonii	GCF_022810665.1	Complete Genome	7409N31
+ljohnsonii	GCF_032463545.1	Complete Genome	N7
+ljohnsonii	GCF_032463685.1	Complete Genome	N5
+ljohnsonii	GCF_033704075.1	Complete Genome	KD1
+ljohnsonii	GCF_038109155.1	Chromosome	XZ17
+rpneumotropicus	GCF_000379905.1	Scaffold	DSM 21403
+rpneumotropicus	GCF_001998505.1	Contig	Ln316_4
+rpneumotropicus	GCF_001998565.1	Contig	P441
+rpneumotropicus	GCF_002000505.1	Contig	Ac63
+rpneumotropicus	GCF_004795285.1	Contig	Ac84
+rpneumotropicus	GCF_004795305.1	Contig	FD1189
+rpneumotropicus	GCF_004795315.1	Contig	1596_07
+rpneumotropicus	GCF_004795325.1	Contig	Ppn271
+rpneumotropicus	GCF_004795335.1	Contig	607_10
+rpneumotropicus	GCF_004795385.1	Contig	691_11
+rpneumotropicus	GCF_004795405.1	Contig	FD987
+rpneumotropicus	GCF_004795435.1	Contig	602_16
+rpneumotropicus	GCF_004795445.1	Contig	394_12
+rpneumotropicus	GCF_004795475.1	Contig	Ppn95
+rpneumotropicus	GCF_009910975.1	Contig	1XD21-88
+rpneumotropicus	GCF_024536015.1	Contig	MAC-C1-H1
+rpneumotropicus	GCF_028402435.1	Scaffold	CCPM-B-B-006-2209-2
+rpneumotropicus	GCF_910585985.1	Scaffold	-
+rpneumotropicus	GCF_949014045.1	Scaffold	-
+rpneumotropicus	GCF_949059605.1	Scaffold	-
+cbovis	GCF_030408615.1	Complete Genome	DSM 20582
+btheta	GCF_000011065.1	Complete Genome	VPI-5482
+btheta	GCF_001314975.1	Complete Genome	7330
+btheta	GCF_012151035.1	Chromosome	F9-2
+btheta	GCF_016117715.1	Chromosome	FDAARGOS_935
+btheta	GCF_018289275.1	Complete Genome	CL11T00C24
+btheta	GCF_018291825.1	Complete Genome	CL06T03C18
+btheta	GCF_019857385.1	Complete Genome	CL15T119C52
+btheta	GCF_019896115.1	Complete Genome	CL15T12C11
+btheta	GCF_020091305.1	Complete Genome	BFG-55
+btheta	GCF_022453665.1	Complete Genome	VPI 5482
+btheta	GCF_024758405.1	Complete Genome	BFG-129
+btheta	GCF_024758865.1	Complete Genome	BFG-169
+btheta	GCF_024758905.1	Complete Genome	BFG-109
+btheta	GCF_024759205.1	Complete Genome	BFG-510
+btheta	GCF_024759965.1	Complete Genome	BFG-130
+btheta	GCF_024760065.1	Complete Genome	BFG-264
+btheta	GCF_024760245.1	Complete Genome	BFG-119
+btheta	GCF_024799845.1	Complete Genome	BFG-116
+btheta	GCF_025914215.1	Chromosome	WAL8713
+btheta	GCF_025914235.1	Chromosome	WAL8669
+amuciniphila	GCF_000020225.1	Complete Genome	ATCC BAA-835
+amuciniphila	GCF_001688765.2	Complete Genome	YL44
+amuciniphila	GCF_002201495.1	Chromosome	YL44
+amuciniphila	GCF_003716915.1	Complete Genome	EB-AMDK-1
+amuciniphila	GCF_003716935.1	Complete Genome	EB-AMDK-3
+amuciniphila	GCF_003716955.1	Complete Genome	EB-AMDK-4
+amuciniphila	GCF_003716975.1	Complete Genome	EB-AMDK-2
+amuciniphila	GCF_004015005.1	Complete Genome	EB-AMDK-10
+amuciniphila	GCF_004015025.1	Complete Genome	EB-AMDK-11
+amuciniphila	GCF_004015045.1	Complete Genome	EB-AMDK-12
+amuciniphila	GCF_004015065.1	Complete Genome	EB-AMDK-14
+amuciniphila	GCF_004015085.1	Complete Genome	EB-AMDK-18
+amuciniphila	GCF_004015105.2	Complete Genome	EB-AMDK-19
+amuciniphila	GCF_004015125.1	Complete Genome	EB-AMDK-22
+amuciniphila	GCF_004015205.1	Complete Genome	EB-AMDK-16
+amuciniphila	GCF_004015225.1	Complete Genome	EB-AMDK-17
+amuciniphila	GCF_004015245.1	Complete Genome	EB-AMDK-7
+amuciniphila	GCF_004015265.1	Complete Genome	EB-AMDK-8
+amuciniphila	GCF_004015285.1	Complete Genome	EB-AMDK-13
+amuciniphila	GCF_004015305.1	Complete Genome	EB-AMDK-15
+ecoli	GCF_000006665.1	Chromosome	EDL933
+ecoli	GCF_000007445.1	Complete Genome	CFT073
+ecoli	GCF_000008865.2	Complete Genome	Sakai substr. RIMD 0509952
+ecoli	GCF_000009565.1	Complete Genome	BL21(DE3)
+ecoli	GCF_000010245.2	Complete Genome	K-12 substr. W3110
+ecoli	GCF_000010385.1	Complete Genome	SE11
+ecoli	GCF_000010485.1	Complete Genome	SE15
+ecoli	GCF_000010745.1	Complete Genome	12009
+ecoli	GCF_000010765.1	Complete Genome	11128
+ecoli	GCF_000013265.1	Complete Genome	UTI89
+ecoli	GCF_000013305.1	Complete Genome	536
+ecoli	GCF_000014845.1	Complete Genome	APEC O1
+ecoli	GCF_000017745.1	Complete Genome	E24377A
+ecoli	GCF_000017765.1	Complete Genome	HS
+ecoli	GCF_000017985.1	Complete Genome	REL606
+ecoli	GCF_000019385.1	Complete Genome	ATCC 8739
+ecoli	GCF_000019425.1	Complete Genome	K-12 substr. DH10B
+ecoli	GCF_000019645.1	Complete Genome	SMS-3-5
+ecoli	GCF_000021125.1	Complete Genome	EC4115
+ecoli	GCF_000022225.1	Complete Genome	TW14359
+saureus	GCF_000009005.1	Complete Genome	RF122
+saureus	GCF_000009585.1	Complete Genome	type strain:ST398
+saureus	GCF_000009645.1	Complete Genome	N315
+saureus	GCF_000009665.1	Complete Genome	Mu50
+saureus	GCF_000010445.1	Complete Genome	Mu3
+saureus	GCF_000010465.1	Complete Genome	Newman
+saureus	GCF_000011265.1	Complete Genome	MW2
+saureus	GCF_000011505.1	Complete Genome	MRSA252
+saureus	GCF_000011525.1	Complete Genome	MSSA476
+saureus	GCF_000012045.1	Complete Genome	COL
+saureus	GCF_000013465.1	Complete Genome	FPR3757
+saureus	GCF_000016805.1	Complete Genome	JH9
+saureus	GCF_000017085.1	Complete Genome	USA300_TCH1516
+saureus	GCF_000024585.1	Complete Genome	ED98
+saureus	GCF_000025145.1	Complete Genome	04-02981
+saureus	GCF_000027045.1	Complete Genome	TW20
+saureus	GCF_000144955.2	Complete Genome	JKD6159
+saureus	GCF_000145595.1	Complete Genome	JKD6008
+saureus	GCF_000159535.2	Complete Genome	MRSA_TCH60
+saureus	GCF_000160195.1	Chromosome	MN8
+kpneumoniae	GCF_000009885.1	Complete Genome	NTUH-K2044
+kpneumoniae	GCF_000016305.1	Complete Genome	ATCC 700721; MGH 78578
+kpneumoniae	GCF_000220485.1	Complete Genome	KCTC 2242
+kpneumoniae	GCF_000281435.2	Complete Genome	KPNIH10
+kpneumoniae	GCF_000281535.2	Complete Genome	KPNIH1
+kpneumoniae	GCF_000294365.1	Complete Genome	1084
+kpneumoniae	GCF_000364385.3	Complete Genome	ATCC BAA-2146
+kpneumoniae	GCF_000406765.2	Complete Genome	500_1420
+kpneumoniae	GCF_000417225.2	Complete Genome	DMC1097
+kpneumoniae	GCF_000417265.2	Complete Genome	UHKPC07
+kpneumoniae	GCF_000465975.2	Complete Genome	KP-1
+kpneumoniae	GCF_000474015.1	Complete Genome	CG43
+kpneumoniae	GCF_000512165.1	Complete Genome	Kp13
+kpneumoniae	GCF_000597905.1	Complete Genome	30684/NJST258_2
+kpneumoniae	GCF_000695935.1	Complete Genome	KPNIH27
+kpneumoniae	GCF_000714675.1	Complete Genome	KPNIH24
+kpneumoniae	GCF_000717515.1	Complete Genome	KPR0928
+kpneumoniae	GCF_000733255.1	Complete Genome	PittNDM01
+kpneumoniae	GCF_000739495.1	Complete Genome	carbapenem-resistant blaNDM-1
+kpneumoniae	GCF_000742755.1	Complete Genome	ATCC 43816 KPPR1
+efaecalis	GCF_000172575.2	Complete Genome	OG1RF
+efaecalis	GCF_000211255.2	Complete Genome	62
+efaecalis	GCF_000281195.1	Complete Genome	D32
+efaecalis	GCF_000317915.1	Complete Genome	Symbioflor 1
+efaecalis	GCF_000391485.2	Complete Genome	B594
+efaecalis	GCF_000550745.1	Complete Genome	DENG1
+efaecalis	GCF_000742975.1	Complete Genome	29212
+efaecalis	GCF_001598635.1	Complete Genome	LD33
+efaecalis	GCF_001689055.2	Complete Genome	KB1
+efaecalis	GCF_001878735.3	Chromosome	L9
+efaecalis	GCF_001886675.2	Chromosome	L12
+efaecalis	GCF_001931845.1	Chromosome	AMB05
+efaecalis	GCF_001989555.1	Complete Genome	CLB21560
+efaecalis	GCF_002140075.1	Chromosome	DD14
+efaecalis	GCF_002163735.1	Complete Genome	sorialis
+efaecalis	GCF_002208945.1	Complete Genome	FDAARGOS_338
+efaecalis	GCF_002221625.2	Chromosome	KB1
+efaecalis	GCF_002289045.2	Complete Genome	H25
+efaecalis	GCF_002355755.1	Complete Genome	W11
+efaecalis	GCF_002814115.1	Complete Genome	ARO1/DG
+bsubtilis	GCF_000155325.1	Chromosome	168
+bsubtilis	GCF_000155355.1	Chromosome	JH642
+bsubtilis	GCF_000155375.1	Chromosome	SMY
+bsubtilis	GCF_000186085.1	Chromosome	NCIB 3610
+bsubtilis	GCF_000186745.1	Complete Genome	BSn5
+bsubtilis	GCF_000209795.2	Complete Genome	BEST195
+bsubtilis	GCF_000227485.1	Complete Genome	RO-NN-1
+bsubtilis	GCF_000293765.1	Complete Genome	QB928
+bsubtilis	GCF_000338735.1	Complete Genome	XF-1
+bsubtilis	GCF_000344745.1	Complete Genome	6051-HGW
+bsubtilis	GCF_000349795.1	Complete Genome	BAB-1
+bsubtilis	GCF_000497485.1	Complete Genome	PY79
+bsubtilis	GCF_000523045.1	Complete Genome	BEST7003
+bsubtilis	GCF_000699465.1	Complete Genome	JH642 substr. AG174
+bsubtilis	GCF_000699525.1	Complete Genome	AG1839
+bsubtilis	GCF_000706705.1	Complete Genome	OH131.1
+bsubtilis	GCF_000737405.1	Complete Genome	TO-A
+bsubtilis	GCF_000782835.1	Complete Genome	SG6
+bsubtilis	GCF_000789275.1	Complete Genome	168
+bsubtilis	GCF_000789295.1	Complete Genome	PS832
+hinfluenzae	GCF_000012185.1	Complete Genome	86-028NP
+hinfluenzae	GCF_000165525.1	Complete Genome	R2866
+hinfluenzae	GCF_000165575.1	Complete Genome	R2846
+hinfluenzae	GCF_000197875.1	Complete Genome	F3031
+hinfluenzae	GCF_000200475.1	Complete Genome	F3047
+hinfluenzae	GCF_000210875.1	Complete Genome	10810
+hinfluenzae	GCF_000465255.1	Complete Genome	KR494
+hinfluenzae	GCF_000698365.1	Complete Genome	CGSHiCZ412602
+hinfluenzae	GCF_000767075.1	Complete Genome	Hi375
+hinfluenzae	GCF_000931575.1	Complete Genome	477
+hinfluenzae	GCF_000931605.1	Complete Genome	C486
+hinfluenzae	GCF_000931625.1	Complete Genome	723
+hinfluenzae	GCF_000968335.1	Complete Genome	2019
+hinfluenzae	GCF_001457655.1	Complete Genome	NCTC8143
+hinfluenzae	GCF_001856725.1	Complete Genome	NML-Hia-1
+hinfluenzae	GCF_002073475.2	Complete Genome	FDAARGOS_199
+hinfluenzae	GCF_002966575.1	Complete Genome	48P106H1
+hinfluenzae	GCF_002966595.1	Complete Genome	48P153H1
+hinfluenzae	GCF_002966615.1	Complete Genome	5P28H1
+hinfluenzae	GCF_002966635.1	Complete Genome	5P54H1
+cperfringens	GCF_000009685.1	Complete Genome	13
+cperfringens	GCF_000013285.1	Complete Genome	ATCC 13124
+cperfringens	GCF_000013845.2	Complete Genome	SM101
+cperfringens	GCF_000255475.1	Chromosome	F262
+cperfringens	GCF_001304735.1	Complete Genome	FORC_003
+cperfringens	GCF_001579765.1	Complete Genome	JP55
+cperfringens	GCF_001579785.1	Complete Genome	JP838
+cperfringens	GCF_001854085.1	Complete Genome	FORC_025
+cperfringens	GCF_002012325.1	Chromosome	Del1
+cperfringens	GCF_002018235.1	Chromosome	CP15
+cperfringens	GCF_002287985.1	Chromosome	EHE-NE18
+cperfringens	GCF_002312985.1	Complete Genome	LLY_N11
+cperfringens	GCF_002355795.1	Complete Genome	CBA7123
+cperfringens	GCF_003203455.1	Complete Genome	EHE-NE18
+cperfringens	GCF_003350945.1	Complete Genome	JXJA17
+cperfringens	GCF_016026675.1	Complete Genome	FDAARGOS_931
+cperfringens	GCF_016026995.1	Complete Genome	FDAARGOS_905
+cperfringens	GCF_016027155.1	Complete Genome	FDAARGOS_904
+cperfringens	GCF_016117735.1	Chromosome	FDAARGOS_932
+cperfringens	GCF_018135545.1	Complete Genome	19TSBNCP
+mtuberculosis	GCF_000008585.1	Complete Genome	CDC1551
+mtuberculosis	GCF_000009445.1	Complete Genome	BCG Pasteur 1173P2
+mtuberculosis	GCF_000010685.1	Complete Genome	Tokyo 172
+mtuberculosis	GCF_000016145.1	Complete Genome	H37Ra; ATCC 25177
+mtuberculosis	GCF_000016925.1	Complete Genome	F11
+mtuberculosis	GCF_000023625.1	Complete Genome	KZN MDR
+mtuberculosis	GCF_000153685.2	Complete Genome	Haarlem
+mtuberculosis	GCF_000154585.2	Complete Genome	KZN 4207
+mtuberculosis	GCF_000154605.2	Complete Genome	KZN XDR
+mtuberculosis	GCF_000162975.1	Chromosome	KZN 4207
+mtuberculosis	GCF_000162995.1	Chromosome	KZN V2475
+mtuberculosis	GCF_000163015.1	Chromosome	KZN R506
+mtuberculosis	GCF_000184005.1	Chromosome	HN878
+mtuberculosis	GCF_000184025.1	Chromosome	X122
+mtuberculosis	GCF_000184045.1	Chromosome	R1207
+mtuberculosis	GCF_000193185.2	Complete Genome	W-148
+mtuberculosis	GCF_000195835.3	Complete Genome	-
+mtuberculosis	GCF_000220415.1	Chromosome	S96-129
+mtuberculosis	GCF_000220435.1	Chromosome	BTB05-552
+mtuberculosis	GCF_000220455.1	Chromosome	BTB05-559
+spyogenes	GCF_000006785.2	Complete Genome	SF370
+spyogenes	GCF_000007285.1	Complete Genome	MGAS8232
+spyogenes	GCF_000007425.1	Complete Genome	MGAS315
+spyogenes	GCF_000009385.1	Complete Genome	Manfredo
+spyogenes	GCF_000011285.1	Complete Genome	SSI-1
+spyogenes	GCF_000011665.1	Complete Genome	MGAS10394
+spyogenes	GCF_000011765.3	Complete Genome	MGAS5005
+spyogenes	GCF_000012165.2	Complete Genome	MGAS6180
+spyogenes	GCF_000013485.1	Complete Genome	MGAS9429
+spyogenes	GCF_000167435.2	Complete Genome	M49 591
+spyogenes	GCF_000230295.1	Complete Genome	Alab49
+spyogenes	GCF_000250905.1	Complete Genome	MGAS15252
+spyogenes	GCF_000250925.1	Complete Genome	MGAS1882
+spyogenes	GCF_000275625.1	Complete Genome	HKU QMH11M0907901
+spyogenes	GCF_000307535.1	Complete Genome	A20
+spyogenes	GCF_000349925.2	Complete Genome	M1 476
+spyogenes	GCF_000422045.1	Complete Genome	HSC5
+spyogenes	GCF_000732345.1	Chromosome	STAB1102
+spyogenes	GCF_000732425.1	Complete Genome	STAB902
+spyogenes	GCF_000743015.1	Complete Genome	ATCC 19615

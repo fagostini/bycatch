@@ -1,0 +1,5 @@
+# BBSplit (Addendum A). Solved versions: env_bbsplit.lock.yml
+name: bench_public_bbs
+channels: [conda-forge, bioconda]
+dependencies:
+  - bbmap=40.06

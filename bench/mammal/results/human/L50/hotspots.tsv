@@ -1,0 +1,6 @@
+tool_setting	call	pairs	per_million
+kraken2_c0	bsubtilis	1	0.2
+kunpeng_c0	efaecalis	2	0.4
+kunpeng_c0	mfermentans	2	0.4
+kunpeng_c0	kpneumoniae	1	0.2
+kunpeng_c0	sepidermidis	1	0.2

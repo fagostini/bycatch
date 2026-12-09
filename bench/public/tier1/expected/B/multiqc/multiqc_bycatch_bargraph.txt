@@ -1,0 +1,2 @@
+Sample	yeast	unmatched	conflict	senterica	weak	sparadoxus	phix	bsubtilis	human_mt	saureus	cacnes	efaecalis	ecoli	bthetaiotaomicron	lmono	adapter	shared
+tier1_B_w15	17498	376	237	200	190	189	155	153	152	147	147	145	110	109	91	86	15

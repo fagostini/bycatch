@@ -1,0 +1,3 @@
+Sample	saureus	senterica	lmono	ecoli	ehormaechei
+tier2b_B_w11	2.05	1.305	0.96	0.95	0.005
+tier2b_B_w15	1.895	1.155	0.72	0.72	0.005

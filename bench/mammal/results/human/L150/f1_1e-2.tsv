@@ -1,0 +1,9 @@
+tool_setting	pools	macro_f1
+bbsplit_m0.76	39	0.942628
+bycatch_default	39	0.921402
+bycatch_mf0	39	0.93579
+fqscreen_default	39	0.896283
+fqscreen_sens	39	0.848592
+kraken2_c0	39	0.94243
+kunpeng_c0.05	39	0.939092
+kunpeng_c0	39	0.944393

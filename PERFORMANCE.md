@@ -1,14 +1,31 @@
 # bycatch: performance, caveats, limits and ways to scale
 
-All numbers were measured on this workstation (16 cores, 61 GB RAM, NVMe disk)
+All numbers were measured on one laptop (8 cores / 16 threads, 61.9 GiB RAM, NVMe disk;
+full details in [HARDWARE.md](HARDWARE.md))
 with the current design: canonical 27-mers, window minimizers with w = 15, and a
 memory-mapped, sorted index with a prefix table (4-byte entries for large indexes,
 8-byte entries below). Rows marked *8-byte* were measured before the
 compact layout existed.
 
+The newest figures come from the mammalian-host benchmark (2026-12-08, bycatch 294d444,
+[bench/mammal/README.md](bench/mammal/README.md)). Older figures keep the date they were
+measured.
+
 ## 1. Measured performance
 
 ### Index build
+
+Mammalian-host benchmark indexes (2026-12-08; host plus 44 bacteria, phiX and EBV;
+`--jobs 4`; `bench/mammal/build_resources.tsv`):
+
+| Index | Total size | Index size | Build time | Peak RAM |
+|---|---|---|---|---|
+| GRCh38 + panel, w = 15 | ~3.3 Gb | **2.38 GB** | 77 s | 3.3 GB |
+| GRCh38 + panel, w = 11 | ~3.3 Gb | 2.81 GB | 83 s | 4.2 GB |
+| GRCm39 + panel, w = 15 | ~2.9 Gb | **2.23 GB** | 71 s | 3.0 GB |
+| GRCm39 + panel, w = 11 | ~2.9 Gb | 2.61 GB | 74 s | 3.7 GB |
+
+Earlier indexes:
 
 | Index | Genomes | Total size | Index size | Build time | Peak RAM |
 |---|---|---|---|---|---|
@@ -16,13 +33,15 @@ compact layout existed.
 | `real10` (8-byte) | 10 genomes, 3 mammals | ~9 Gb | 7.4 GB | 90 s | 8.1 GB (11.3 GB with the old build) |
 | `all23` (8-byte) | 23 genomes, 13 of them ≥ 1 Gb | 31.4 Gb | 22.2 GB | 324 s | 14.2 GB (the old build would have needed ~46 GB) |
 | `all23c` (compact) | same 23 genomes | 31.4 Gb | **15.4 GB** (11.1 GB entries + 4.3 GB table) | 333 s | 14.1 GB |
-| `count3` (compact, adapter-masked) | 95 organisms: 23 above, 50 from a run's organism list, 11 microbes, 16 class representatives, RefSeq viruses | ~119 Gb | **47.9 GB** (43.6 GB entries + 4.3 GB table) | 49 min (`--jobs 3`) | 13.6 GB |
+| `count3` (compact, adapter-masked) | 95 organisms: 23 above, 50 from a run's organism list, 11 microbes, 16 class representatives, RefSeq viruses (the lists overlap) | ~119 Gb | **47.9 GB** (43.6 GB entries + 4.3 GB table) | 49 min (`--jobs 3`) | 13.6 GB |
 | `count3r` (`count3` repacked, 7 id bits) | same 95 | ~119 Gb | **45.8 GB** (43.6 GB entries + 2.15 GB table) | 3.5 min (`repack`) | 46.8 GB RSS, mostly the mapped old index |
 
 - Index size grows **linearly** with total genome size: 0.06–0.12 minimizers per base.
   With 4-byte entries that is **0.35 bytes per base** plus a fixed table of 2ᴵ × 16.8 MB for
-  I id bits (2.15 GB for 65–127 organisms, 4.3 GB for 128 or more; `all23c` was built with
-  4.3 GB, 0.49 bytes per base overall); with 8-byte entries it was 0.71 bytes per base
+  I id bits, I being the bit length of the number of organisms plus groups (2.15 GB for
+  64–127, 4.3 GB for 128–255; above 255, and for small indexes, entries are 8 bytes with a
+  small table; `all23c` was built with 4.3 GB, 0.49 bytes per base overall); with 8-byte
+  entries it was 0.71 bytes per base
   (2.77 G entries for 31.4 Gb). `count3` measured 0.37 bytes per base of entries.
 - Repeat-rich genomes cost less per base, because a repeated k-mer is stored once:
   common toad 0.058 and nettle 0.064 minimizers per base, against about 0.10 for mammals.
@@ -37,6 +56,15 @@ compact layout existed.
 
 ### Scan
 
+Mammalian-host benchmark (2026-12-08): 20 M real 2×150 pairs (a human or mouse WGS run with a
+1e-3 bacterial spike), `--every 1`, warm cache, w = 15 index above; 16-thread values are
+medians of 3 (`bench/mammal/timing.tsv`). The other seven tools are in the same file.
+
+| Host | `-t 16`, 20 M pairs | `-t 4`, 2 M pairs | `-t 1`, 2 M pairs | Peak RSS |
+|---|---|---|---|---|
+| human | 36.3 s (550,000 pairs/s) | 6.1 s | 15.7 s | 2.4 GB |
+| mouse | 36.3 s | 5.8 s | 14.0 s | 2.2 GB |
+
 Rechecked on 2026-11-25 after `--min-frac`, groups and `--depleted-out`: lane A with the
 95-organism index, 16 threads, medians of 3. `--every 50` took 1.86 s before and 1.90 s
 after; `--every 1` took 7.9 s before and 6.3 s after (noisy). No slowdown.
@@ -49,8 +77,13 @@ index warm in page cache:
 | `all23` (8-byte, binary search over the whole array) | 7.2 s | 196 s | 21.9 GB |
 | `all23c` (compact, prefix table) | **3.5 s** | **53 s** | 15.2 GB |
 
+Both rows are from the first, single-threaded code. The 53 s and the 34.1 s "before" in
+Runtime come from different stages of that code; the run logs are not kept. Current
+figures are in Runtime.
+
 `count3` (47.9 GB), R1 only of lane A (2.22 M reads), `-t 8`, index in
-`/var/tmp`: **1.9 s** at `--every 50`, **37.6 s** at `--every 1`, 47.8 GB RSS. The same scans
+`/var/tmp`: **1.9 s** at `--every 50`, **37.6 s** at `--every 1` (not reproduced, see
+below), 47.8 GB RSS. The same scans
 with the index in the ecryptfs home took 43 s and 966 s (see Hard limits).
 
 Re-measured 2026-11-20 with the index and the FASTQs read into page cache (`cat`) before
@@ -87,19 +120,26 @@ The earlier runs below used the 8-byte index:
 - The first scan after a reboot reads the index from disk once. Later scans find it
   in page cache.
 
-### Accuracy on simulated data (10-genome index)
+### Accuracy
 
-- Short reads (150 bp, 0.5 % errors) and long reads: no read assigned to the wrong organism.
-- Spiked contamination: estimated 10.54 % against 10.55 % true for short reads; exact for long reads.
-- `--every 50` on 500,000 reads gave 10.35 %, within the expected sampling noise (±0.3 % at 10,000 sampled reads).
+From the mammalian-host benchmark (2026-12-08, [bench/mammal/README.md](bench/mammal/README.md)), at the default settings:
 
-Fraction of human reads classified, by read length (w = 15):
+- **Host reads wrongly called bacterial:** none in 5 M simulated pairs per host (95 % upper
+  bound 0.77 per million), at 2×150 and 2×50, and none in 6 M real human pairs.
+- **Host reads called host** (simulated reads from another individual or strain than the
+  index):
 
-| Read length | Classified |
-|---|---|
-| 150 nt | 99.8 % |
-| 100 nt | 99.3 % |
-| 50 nt | 65 % |
+  | Host | 2×150 | 2×50 | 2×50 with `--rescue` |
+  |---|---|---|---|
+  | human (HG002 reads, GRCh38 index) | 99.5 % | 96.2 % | 98.8 % |
+  | mouse (DBA/2J reads, GRCm39 index) | 99.5 % | 94.4 % | 97.9 % |
+
+- **Lowest level detected on real mixes,** in all 3 replicates with no uncontaminated mix
+  flagged: 1e-4 for human, 1e-5 for mouse.
+- **Fraction estimate (EM) at 1e-3:** within 2–20 % on clean isolates. It was 73 % low for a
+  divergent isolate (*L. murinus*, mouse), because exact 27-mers miss its reads (caveat 6).
+  On an isolate run that no tool could assign (*M. hyorhinis*), every per-read tool's
+  estimate was about 90 % low.
 
 ## 2. Caveats (how to read the results)
 
@@ -125,7 +165,10 @@ Fraction of human reads classified, by read length (w = 15):
 6. **Exact 27-mer matching needs close sequence identity.** A contaminant that is a different
    strain or species from the reference (more than a few % divergent) gives fewer hits and may
    end up as `weak` or `unmatched`. High-error long reads (ONT, ~5–10 %) also lose k-mers, but
-   their length usually makes up for it.
+   their length usually makes up for it. In the mammalian benchmark bycatch called a median
+   84 % of real isolate pairs bacterial, against 88–90 % for Kraken2 and the aligners, and only
+   2–26 % for two divergent isolates (*H. seropedicae*, *L. murinus*), where Kraken2 called
+   25–63 %.
 7. **Sampling noise.** With `--every N` the standard error of a fraction p is
    √(p(1−p)/n), where n is the number of sampled fragments. At n = 100,000 a 0.04 % contaminant
    is measured from ~40 reads (±16 %). Low-level results from small files need a smaller N.
@@ -164,10 +207,10 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
 |---|---|---|
 | Organisms per index | 1023 (organisms plus groups) | 10 id bits beside a 54-bit k-mer in 8-byte entries; up to 255, the compact 4-byte layout |
 | Index size | must fit in free RAM (page cache) | lookups are random; from disk the scan is orders of magnitude slower |
-| On this machine | ~55 GB free → ~145 Gb of genomes | 2.15 GB table (65–127 organisms) + 0.35 bytes per base; `count3r` (45.8 GB) uses most of it |
+| On this machine | ~55 GB free → ~145 Gb of genomes | 2.15 GB table (64–127 organisms plus groups) + 0.35 bytes per base; `count3r` (45.8 GB) uses most of it |
 | Encrypted home (ecryptfs) | index must live elsewhere | ecryptfs caches each page twice (encrypted and decrypted), so the index needs twice its size in RAM; `count3` scans were 25× slower from there |
 | Read length | ≥ 41 bp for at least one minimizer, ≥ ~100 bp for reliable calls | w = 15, k = 27, 2-hit rule |
-| k-mer length | fixed at 27 | `kmer << 8 \| id` must fit in 64 bits |
+| k-mer length | fixed at 27 | the 54-bit k-mer and up to 10 id bits must fit in a 64-bit entry |
 | Paired files | R1 and R2 must have the same number of records in the same order | checked; a mismatch is an error |
 | Classification threads | `--threads`, default 4 | plus one reader thread per input file; BGZF input is inflated on 1–4 more threads per file, other gzip on one |
 | Prefix-table offsets | < 2³² entries per block of 2¹⁶ prefixes | never reached in practice; `build` checks it |
@@ -185,9 +228,9 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
 | **Larger window, w = 31** | entries halve, table stays: ~15.4 → ~9.8 GB (−36 %) | 50 nt reads become unusable (~1.5 minimizers per read); 150 nt reads keep ~8 | Only for libraries ≥ 150 nt |
 | **Repeat masking** (RepeatMasker lowercase → N), measured on human | 306 M → 158 M minimizers (−48 %) | sensitivity 99.98 % → 52.3 %, uneven between species | Do not use |
 | **Low-complexity masking (sdust)** | small (not measured) | little; `build` already drops k-mers with < 8 distinct 3-mers | Not worth it |
-| **FracMinHash sketch** (sylph / sourmash style, s = 200) | 15.4 GB → ~1.3 GB (s = 1000: ~250 MB) | no per-read output; abundance estimates only | Best for hundreds of species or 50 nt reads |
+| **FracMinHash sketch** (sylph / sourmash style, s = 200) | 15.4 GB → ~1.3 GB (s = 1000: ~250 MB) | no per-read output; abundance estimates only; in the mammalian benchmark sylph and sourmash detected contaminants only at 1e-3, and sylph took over 1 h for 20 M pairs | For many microbial species; not for traces in a mammalian host |
 | **Two-stage screen**: FracMinHash over many genomes, then the current classifier on the few organisms found | small stage-2 index | two steps | Best long-term design if the reference list grows |
-| Alignment (FastQ Screen, BBSplit) | larger (Bowtie2 ~1.2 bytes per base) | 10–100× slower | Only as an independent cross-check |
+| Alignment (FastQ Screen, BBSplit) | larger (Bowtie2 ~1.5 bytes per base; BBSplit 14 GB for GRCh38 + panel) | about 200× slower against a human index (2.1–2.2 h against 36 s for 20 M pairs; BBSplit 45 GB RAM) | Only as an independent cross-check |
 
 ### Scan memory
 
@@ -212,14 +255,26 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
   - the `zlib-rs` backend is already in use.
 - **At `--every 1` index lookups set the speed** (53 s against 3.5 s per lane pair with the
   compact index and one thread; the prefix table already cut it from 196 s). Classification
-  now runs on `--threads` workers. Measured with the 10-genome index, `--every 1`, warm cache:
+  now runs on `--threads` workers. Measured before 2026-11-20 (before prefetch and LTO),
+  with the 10-genome index unless stated, `--every 1`, warm cache:
 
   | Input | before (1 thread) | `-t 1` | `-t 4` | `-t 16` |
   |---|---|---|---|---|
   | 500,000 simulated 150 nt reads | 35.9 s | 16.6 s | 4.3 s | 2.2 s |
   | 20,000 simulated long reads | 21.9 s | 21.0 s | 5.3 s | 2.8 s |
-
   | One real lane pair (lane A, 2.22 M pairs, `all23c`) | 34.1 s | 30.4 s | 9.3 s | 5.1 s (`-t 8`: 6.0 s) |
+
+  Current code, 10 M simulated pairs at 2×150, `--every 1` (16-thread values are medians
+  of 3):
+
+  | Index | `-t 1` | `-t 4` | `-t 16` |
+  |---|---|---|---|
+  | fair benchmark, cod + 9 (3.2 GB), 2026-11-24 | 78.6 s | 29.4 s | 20.0 s |
+  | public panel A, yeast + 9 (40 MB), 2026-12-01 | 65 s | 27 s | 17.4 s |
+
+  These gain about 4× from 1 to 16 threads, against 6× for lane A on the 15.4 GB
+  `all23c`, probably because lookups into a larger index miss the cache more often, and
+  that time spreads well over threads.
 
   `-t 1` is faster than before because decompression now runs on its own thread. Above
   8 threads the gain flattens: R1 decompression alone takes 2.7 s, and random lookups

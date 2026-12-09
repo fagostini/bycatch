@@ -132,6 +132,18 @@ fn mixed_sample() {
     let full = run(&["scan", "-i", &p("idx"), "--every", "10", &p("reads.fq")]);
     let capped = run(&["scan", "-i", &p("idx"), "--every", "10", "--max-reads", "5000", &p("reads.fq")]);
     assert_eq!(full, capped);
+    // a limit reached on the file's last sampled read did not stop anything early
+    let exact = run(&["scan", "-i", &p("idx"), "--every", "10", "--max-reads", "2100", &p("reads.fq")]);
+    assert_eq!(full, exact);
+
+    // run: when every sample fails, an error naming them, not a crash
+    std::fs::write(p("samples.tsv"), format!("s1\tL1\t{}\n", p("missing.fq"))).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_bycatch"))
+        .args(["run", "-i", &p("idx"), "-o", &p("run"), &p("samples.tsv")])
+        .output()
+        .unwrap();
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(!out.status.success() && err.contains("all 1 sample(s) failed: s1 L1") && !err.contains("panicked"), "{err}");
 
     // paired: the same file as R1 and R2 gives the same minimizers, so the same report
     let single = run(&["scan", "-i", &p("idx"), "--every", "7", &p("reads.fq")]);

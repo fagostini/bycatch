@@ -1,0 +1,33 @@
+# id: 'bycatch_stats'
+# plot_type: 'generalstats'
+# headers:
+#     contam_percent:
+#         title: 'Contam'
+#         description: 'Non-host fragments, % of sampled (bycatch)'
+#         suffix: '%'
+#         format: '{:,.3f}'
+#         min: 0
+#         scale: 'OrRd'
+#     contam_ci95_high:
+#         title: 'Contam CI high'
+#         description: 'Upper end of the 95 % CI of Contam'
+#         suffix: '%'
+#         format: '{:,.3f}'
+#         min: 0
+#         scale: 'OrRd'
+#     unmatched_percent:
+#         title: 'Unmatched'
+#         description: 'Fragments matching no reference, % of sampled'
+#         suffix: '%'
+#         format: '{:,.3f}'
+#         min: 0
+#         scale: 'Greys'
+#     adapter_percent:
+#         title: 'Adapter'
+#         description: 'Adapter dimers and read-through, % of sampled'
+#         suffix: '%'
+#         format: '{:,.3f}'
+#         min: 0
+#         scale: 'Greys'
+Sample	contam_percent	contam_ci95_high	unmatched_percent	adapter_percent
+tier2a_A_w15	5.1300	5.4445	4.4000	0.0000

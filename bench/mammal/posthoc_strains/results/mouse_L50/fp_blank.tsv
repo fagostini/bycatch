@@ -1,0 +1,11 @@
+tool_setting	pairs	bacterial_calls	per_million	ci95_low	ci95_high	not_host_per_million	footnote_calls
+bycatch_default	5000000	0	0	0	0.768319	55830	0
+bycatch_grp	5000000	0	0	0	0.768319	55830	0
+bycatch_mf0	5000000	0	0	0	0.768319	55830	0
+bycatch_pan	5000000	0	0	0	0.768319	55837.8	0
+bycatch_panc	5000000	0	0	0	0.768319	55832.2	0
+bycatch_pancgrp	5000000	0	0	0	0.768319	55832.2	0
+bycatch_pancrescue	5000000	0	0	0	0.768319	20840.8	0
+bycatch_panmf0	5000000	0	0	0	0.768319	55837.8	0
+bycatch_panrescue	5000000	0	0	0	0.768319	20846.6	0
+bycatch_rescue	5000000	0	0	0	0.768319	20839	0

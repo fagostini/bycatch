@@ -1,0 +1,4 @@
+tool_setting	call	pairs	per_million
+bycatch_pan	rpneumotropicus	1	0.2
+bycatch_panmf0	rpneumotropicus	9	1.8
+bycatch_panrescue	rpneumotropicus	1	0.2

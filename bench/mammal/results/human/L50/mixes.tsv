@@ -1,0 +1,145 @@
+tool_setting	mix	replicate	level	species	detected	any	species_ok	own_estimate	frac_err
+bbsplit_m0.76	mix_human_r1_0	1	0	-	-	0	0		
+bycatch_default	mix_human_r1_0	1	0	-	-	0	0	0	
+bycatch_rescue	mix_human_r1_0	1	0	-	-	0	0	0	
+deacon_a1	mix_human_r1_0	1	0	-	contaminant	1	0		
+deacon_a2	mix_human_r1_0	1	0	-	contaminant	1	0		
+fqscreen_default	mix_human_r1_0	1	0	-	amuciniphila,btheta,rpneumotropicus	1	0		
+fqscreen_sens	mix_human_r1_0	1	0	-	amuciniphila,btheta,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	mix_human_r1_0	1	0	-	-	0	0	0	
+kunpeng_c0	mix_human_r1_0	1	0	-	-	0	0	0	
+sourmash_th2000	mix_human_r1_0	1	0	-	-	0	0	0	
+sourmash_th50000	mix_human_r1_0	1	0	-	-	0	0	0	
+sylph_m95	mix_human_r1_0	1	0	-	-	0	0	0	
+bbsplit_m0.76	mix_human_r1_0.0001	1	0.0001	rpickettii	rpickettii	1	1		
+bycatch_default	mix_human_r1_0.0001	1	0.0001	rpickettii	Bacteria,cmetallidurans,rpickettii	1	1	6.6e-05	0.34
+bycatch_rescue	mix_human_r1_0.0001	1	0.0001	rpickettii	Bacteria,cmetallidurans,rpickettii	1	1	7.7e-05	0.23
+deacon_a1	mix_human_r1_0.0001	1	0.0001	rpickettii	contaminant	1	0		
+deacon_a2	mix_human_r1_0.0001	1	0.0001	rpickettii	contaminant	1	0		
+fqscreen_default	mix_human_r1_0.0001	1	0.0001	rpickettii	amuciniphila,btheta,rpickettii,rpneumotropicus	1	1		
+fqscreen_sens	mix_human_r1_0.0001	1	0.0001	rpickettii	amuciniphila,btheta,rpickettii,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	mix_human_r1_0.0001	1	0.0001	rpickettii	rpickettii	1	1	9e-05	0.1
+kunpeng_c0	mix_human_r1_0.0001	1	0.0001	rpickettii	rpickettii	1	1	9e-05	0.1
+sourmash_th2000	mix_human_r1_0.0001	1	0.0001	rpickettii	-	0	0	0	1
+sourmash_th50000	mix_human_r1_0.0001	1	0.0001	rpickettii	-	0	0	0	1
+sylph_m95	mix_human_r1_0.0001	1	0.0001	rpickettii	-	0	0	0	1
+bbsplit_m0.76	mix_human_r1_0.001	1	0.001	rpickettii	cmetallidurans,rpickettii	1	1		
+bycatch_default	mix_human_r1_0.001	1	0.001	rpickettii	Bacteria,cmetallidurans,rpickettii	1	1	0.00062	0.38
+bycatch_rescue	mix_human_r1_0.001	1	0.001	rpickettii	Bacteria,cmetallidurans,dacidovorans,rpickettii	1	1	0.000717	0.283
+deacon_a1	mix_human_r1_0.001	1	0.001	rpickettii	contaminant	1	0		
+deacon_a2	mix_human_r1_0.001	1	0.001	rpickettii	contaminant	1	0		
+fqscreen_default	mix_human_r1_0.001	1	0.001	rpickettii	amuciniphila,btheta,rpickettii,rpneumotropicus	1	1		
+fqscreen_sens	mix_human_r1_0.001	1	0.001	rpickettii	amuciniphila,btheta,rpickettii,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	mix_human_r1_0.001	1	0.001	rpickettii	cmetallidurans,rpickettii	1	1	0.0008	0.2
+kunpeng_c0	mix_human_r1_0.001	1	0.001	rpickettii	cmetallidurans,rpickettii	1	1	0.00083	0.17
+sourmash_th2000	mix_human_r1_0.001	1	0.001	rpickettii	rpickettii	1	1	0.000461714	0.538286
+sourmash_th50000	mix_human_r1_0.001	1	0.001	rpickettii	-	0	0	0	1
+sylph_m95	mix_human_r1_0.001	1	0.001	rpickettii	-	0	0	0	1
+bbsplit_m0.76	mix_human_r1_1e-05	1	1e-05	rpickettii	rpickettii	1	1		
+bycatch_default	mix_human_r1_1e-05	1	1e-05	rpickettii	Bacteria,rpickettii	1	1	5e-06	0.5
+bycatch_rescue	mix_human_r1_1e-05	1	1e-05	rpickettii	Bacteria,rpickettii	1	1	8e-06	0.2
+deacon_a1	mix_human_r1_1e-05	1	1e-05	rpickettii	contaminant	1	0		
+deacon_a2	mix_human_r1_1e-05	1	1e-05	rpickettii	contaminant	1	0		
+fqscreen_default	mix_human_r1_1e-05	1	1e-05	rpickettii	amuciniphila,btheta,rpneumotropicus	1	0		
+fqscreen_sens	mix_human_r1_1e-05	1	1e-05	rpickettii	amuciniphila,btheta,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	mix_human_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+kunpeng_c0	mix_human_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+sourmash_th2000	mix_human_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+sourmash_th50000	mix_human_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+sylph_m95	mix_human_r1_1e-05	1	1e-05	rpickettii	-	0	0	0	1
+bbsplit_m0.76	mix_human_r2_0	2	0	-	-	0	0		
+bycatch_default	mix_human_r2_0	2	0	-	-	0	0	0	
+bycatch_rescue	mix_human_r2_0	2	0	-	-	0	0	0	
+deacon_a1	mix_human_r2_0	2	0	-	contaminant	1	0		
+deacon_a2	mix_human_r2_0	2	0	-	contaminant	1	0		
+fqscreen_default	mix_human_r2_0	2	0	-	amuciniphila,btheta,rpneumotropicus	1	0		
+fqscreen_sens	mix_human_r2_0	2	0	-	amuciniphila,btheta,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	mix_human_r2_0	2	0	-	-	0	0	0	
+kunpeng_c0	mix_human_r2_0	2	0	-	-	0	0	0	
+sourmash_th2000	mix_human_r2_0	2	0	-	-	0	0	0	
+sourmash_th50000	mix_human_r2_0	2	0	-	-	0	0	0	
+sylph_m95	mix_human_r2_0	2	0	-	-	0	0	0	
+bbsplit_m0.76	mix_human_r2_0.0001	2	0.0001	cacnes	cacnes	1	1		
+bycatch_default	mix_human_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	9.2e-05	0.08
+bycatch_rescue	mix_human_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	9.5e-05	0.05
+deacon_a1	mix_human_r2_0.0001	2	0.0001	cacnes	contaminant	1	0		
+deacon_a2	mix_human_r2_0.0001	2	0.0001	cacnes	contaminant	1	0		
+fqscreen_default	mix_human_r2_0.0001	2	0.0001	cacnes	amuciniphila,btheta,cacnes,rpneumotropicus	1	1		
+fqscreen_sens	mix_human_r2_0.0001	2	0.0001	cacnes	amuciniphila,btheta,cacnes,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	mix_human_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	0.0001	0
+kunpeng_c0	mix_human_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	0.0001	0
+sourmash_th2000	mix_human_r2_0.0001	2	0.0001	cacnes	cacnes	1	1	9.6367e-05	0.0363303
+sourmash_th50000	mix_human_r2_0.0001	2	0.0001	cacnes	-	0	0	0	1
+sylph_m95	mix_human_r2_0.0001	2	0.0001	cacnes	-	0	0	0	1
+bbsplit_m0.76	mix_human_r2_0.001	2	0.001	cacnes	cacnes	1	1		
+bycatch_default	mix_human_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.000939	0.061
+bycatch_rescue	mix_human_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.000966	0.034
+deacon_a1	mix_human_r2_0.001	2	0.001	cacnes	contaminant	1	0		
+deacon_a2	mix_human_r2_0.001	2	0.001	cacnes	contaminant	1	0		
+fqscreen_default	mix_human_r2_0.001	2	0.001	cacnes	amuciniphila,btheta,cacnes,rpneumotropicus	1	1		
+fqscreen_sens	mix_human_r2_0.001	2	0.001	cacnes	amuciniphila,btheta,cacnes,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	mix_human_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.001	0
+kunpeng_c0	mix_human_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.001	0
+sourmash_th2000	mix_human_r2_0.001	2	0.001	cacnes	cacnes	1	1	0.000915817	0.0841829
+sourmash_th50000	mix_human_r2_0.001	2	0.001	cacnes	-	0	0	0	1
+sylph_m95	mix_human_r2_0.001	2	0.001	cacnes	-	0	0	0	1
+bbsplit_m0.76	mix_human_r2_1e-05	2	1e-05	cacnes	cacnes	1	1		
+bycatch_default	mix_human_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+bycatch_rescue	mix_human_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+deacon_a1	mix_human_r2_1e-05	2	1e-05	cacnes	contaminant	1	0		
+deacon_a2	mix_human_r2_1e-05	2	1e-05	cacnes	contaminant	1	0		
+fqscreen_default	mix_human_r2_1e-05	2	1e-05	cacnes	amuciniphila,btheta,rpneumotropicus	1	0		
+fqscreen_sens	mix_human_r2_1e-05	2	1e-05	cacnes	amuciniphila,btheta,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	mix_human_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+kunpeng_c0	mix_human_r2_1e-05	2	1e-05	cacnes	cacnes	1	1	1e-05	0
+sourmash_th2000	mix_human_r2_1e-05	2	1e-05	cacnes	-	0	0	0	1
+sourmash_th50000	mix_human_r2_1e-05	2	1e-05	cacnes	-	0	0	0	1
+sylph_m95	mix_human_r2_1e-05	2	1e-05	cacnes	-	0	0	0	1
+bbsplit_m0.76	mix_human_r3_0	3	0	-	-	0	0		
+bycatch_default	mix_human_r3_0	3	0	-	-	0	0	0	
+bycatch_rescue	mix_human_r3_0	3	0	-	-	0	0	0	
+deacon_a1	mix_human_r3_0	3	0	-	contaminant	1	0		
+deacon_a2	mix_human_r3_0	3	0	-	contaminant	1	0		
+fqscreen_default	mix_human_r3_0	3	0	-	amuciniphila,btheta,rpneumotropicus	1	0		
+fqscreen_sens	mix_human_r3_0	3	0	-	amuciniphila,btheta,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	mix_human_r3_0	3	0	-	-	0	0	0	
+kunpeng_c0	mix_human_r3_0	3	0	-	-	0	0	0	
+sourmash_th2000	mix_human_r3_0	3	0	-	-	0	0	0	
+sourmash_th50000	mix_human_r3_0	3	0	-	-	0	0	0	
+sylph_m95	mix_human_r3_0	3	0	-	-	0	0	0	
+bbsplit_m0.76	mix_human_r3_0.0001	3	0.0001	mhyorhinis	-	0	0		
+bycatch_default	mix_human_r3_0.0001	3	0.0001	mhyorhinis	mfermentans,mhyorhinis	1	1	9e-06	0.91
+bycatch_rescue	mix_human_r3_0.0001	3	0.0001	mhyorhinis	mfermentans,mhyorhinis	1	1	9e-06	0.91
+deacon_a1	mix_human_r3_0.0001	3	0.0001	mhyorhinis	contaminant	1	0		
+deacon_a2	mix_human_r3_0.0001	3	0.0001	mhyorhinis	contaminant	1	0		
+fqscreen_default	mix_human_r3_0.0001	3	0.0001	mhyorhinis	amuciniphila,btheta,rpneumotropicus	1	0		
+fqscreen_sens	mix_human_r3_0.0001	3	0.0001	mhyorhinis	amuciniphila,btheta,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	mix_human_r3_0.0001	3	0.0001	mhyorhinis	-	0	0	0	1
+kunpeng_c0	mix_human_r3_0.0001	3	0.0001	mhyorhinis	-	0	0	0	1
+sourmash_th2000	mix_human_r3_0.0001	3	0.0001	mhyorhinis	-	0	0	0	1
+sourmash_th50000	mix_human_r3_0.0001	3	0.0001	mhyorhinis	-	0	0	0	1
+sylph_m95	mix_human_r3_0.0001	3	0.0001	mhyorhinis	-	0	0	0	1
+bbsplit_m0.76	mix_human_r3_0.001	3	0.001	mhyorhinis	mfermentans,mhyorhinis	1	1		
+bycatch_default	mix_human_r3_0.001	3	0.001	mhyorhinis	mfermentans,mhyorhinis	1	1	9.3e-05	0.907
+bycatch_rescue	mix_human_r3_0.001	3	0.001	mhyorhinis	mfermentans,mhyorhinis	1	1	9.5e-05	0.905
+deacon_a1	mix_human_r3_0.001	3	0.001	mhyorhinis	contaminant	1	0		
+deacon_a2	mix_human_r3_0.001	3	0.001	mhyorhinis	contaminant	1	0		
+fqscreen_default	mix_human_r3_0.001	3	0.001	mhyorhinis	amuciniphila,btheta,mhyorhinis,rpneumotropicus	1	1		
+fqscreen_sens	mix_human_r3_0.001	3	0.001	mhyorhinis	amuciniphila,btheta,mhyorhinis,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	mix_human_r3_0.001	3	0.001	mhyorhinis	mfermentans,mhyorhinis	1	1	0.0001	0.9
+kunpeng_c0	mix_human_r3_0.001	3	0.001	mhyorhinis	mfermentans,mhyorhinis	1	1	0.0001	0.9
+sourmash_th2000	mix_human_r3_0.001	3	0.001	mhyorhinis	mhyorhinis	1	1	0.00012263	0.87737
+sourmash_th50000	mix_human_r3_0.001	3	0.001	mhyorhinis	-	0	0	0	1
+sylph_m95	mix_human_r3_0.001	3	0.001	mhyorhinis	-	0	0	0	1
+bbsplit_m0.76	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0		
+bycatch_default	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0	0	1
+bycatch_rescue	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0	0	1
+deacon_a1	mix_human_r3_1e-05	3	1e-05	mhyorhinis	contaminant	1	0		
+deacon_a2	mix_human_r3_1e-05	3	1e-05	mhyorhinis	contaminant	1	0		
+fqscreen_default	mix_human_r3_1e-05	3	1e-05	mhyorhinis	amuciniphila,btheta,rpneumotropicus	1	0		
+fqscreen_sens	mix_human_r3_1e-05	3	1e-05	mhyorhinis	amuciniphila,btheta,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0	0	1
+kunpeng_c0	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0	0	1
+sourmash_th2000	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0	0	1
+sourmash_th50000	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0	0	1
+sylph_m95	mix_human_r3_1e-05	3	1e-05	mhyorhinis	-	0	0	0	1

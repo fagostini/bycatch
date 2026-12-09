@@ -1,0 +1,5 @@
+tool	setting	estimates	median_frac_err	pick
+sylph	m95	6.90e-04,fail,fail	fail	*
+sylph	m90	fail,fail,8.36e-04	fail	
+sourmash	th50000	3.15e-04,8.00e-04,8.99e-04	0.1995	*
+sourmash	th2000	3.23e-04,8.00e-04,8.99e-04	0.1995	

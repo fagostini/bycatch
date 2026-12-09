@@ -1,0 +1,3 @@
+Sample	saureus	bthetaiotaomicron	ecoli	sparadoxus	ehormaechei	senterica
+tier2c_B_w11	2.195	1.665	1.385	0.54	0.465	0.005
+tier2c_B_w15	2.02	1.52	1.145	0.425	0.33	

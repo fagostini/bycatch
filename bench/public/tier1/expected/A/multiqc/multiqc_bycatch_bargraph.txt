@@ -1,0 +1,2 @@
+Sample	yeast	unmatched	weak	phix	bsubtilis	human_mt	saureus	cacnes	efaecalis	ecoli	adapter	bthetaiotaomicron	lmono
+tier1_A_w15	17791	641	241	155	153	152	147	147	145	116	112	109	91

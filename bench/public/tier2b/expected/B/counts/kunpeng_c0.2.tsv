@@ -1,0 +1,17 @@
+ecoli	ecoli	218
+ecoli	higher	7
+ecoli	senterica	1
+ecoli	unassigned	241
+lmono	lmono	213
+lmono	unassigned	253
+paeruginosa	unassigned	300
+saureus	saureus	379
+saureus	unassigned	88
+senterica	ecoli	1
+senterica	higher	7
+senterica	senterica	265
+senterica	unassigned	27
+yeast	higher	474
+yeast	sparadoxus	10
+yeast	unassigned	1136
+yeast	yeast	16380
