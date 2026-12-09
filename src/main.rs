@@ -119,6 +119,11 @@ struct Common {
     /// 1.2x the scan time. The evidence rule and --min-frac stay the same
     #[arg(long)]
     rescue: bool,
+    /// Assign a fragment that is still unassigned to a group when all its marker hits
+    /// (at least 2) are the group's or its members', with no shared k-mer.
+    /// Calls more reads of off-panel relatives at group level; never names an organism
+    #[arg(long)]
+    group_fallback: bool,
     /// Threads classifying reads (plus one reading R1 and one reading R2)
     #[arg(short = 't', long, default_value_t = 4, value_parser = clap::value_parser!(u64).range(1..))]
     threads: u64,
@@ -137,6 +142,7 @@ impl Common {
             min_frac: self.min_frac,
             depleted_out: None,
             rescue: self.rescue,
+            group_fallback: self.group_fallback,
         }
     }
 }

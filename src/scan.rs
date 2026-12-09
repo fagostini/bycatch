@@ -294,6 +294,16 @@ fn call(hits: &[(usize, u32, u32)], genomes: usize, group_of: &[Option<usize>], 
     best.filter(|&(_, sum)| ok(sum, sum))
 }
 
+/// `--group-fallback`: the group of a fragment whose marker hits all belong to it (its own
+/// markers or its members'), with at least 2 marker hits and no `shared` k-mer. No
+/// `--min-frac` and no 90 % test: a single group with no other evidence is the whole rule.
+fn group_only(hits: &[(usize, u32, u32)], shared: u32, genomes: usize, group_of: &[Option<usize>]) -> Option<(usize, u32)> {
+    let gr = |id: usize| if id < genomes { group_of[id] } else { Some(id) };
+    let g = gr(hits.first()?.0)?;
+    let n: u32 = hits.iter().map(|h| h.1).sum();
+    (shared == 0 && n >= 2 && hits.iter().all(|h| gr(h.0) == Some(g))).then_some((g, n))
+}
+
 /// Whether the hits are of one organism, its group, or both: an unassigned fragment
 /// is then `weak`, not `conflict`.
 fn one_lineage(hits: &[(usize, u32, u32)], genomes: usize, group_of: &[Option<usize>]) -> bool {
@@ -550,6 +560,8 @@ pub struct Opts {
     pub depleted_out: Option<String>,
     /// look up every k-mer of fragments the strict rule leaves unassigned
     pub rescue: bool,
+    /// call the group of a still-unassigned fragment whose hits are all in that group
+    pub group_fallback: bool,
 }
 
 /// Fragments sampled before --precision may stop the scan.
@@ -851,7 +863,9 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
                 distinct[g] += d as u64;
             }
             let strict = call(&c.hits, idx.genomes, &idx.group_of, c.minimizers, opts.min_frac);
-            let decision = strict.or(c.rescued);
+            let decision = strict.or(c.rescued).or_else(|| {
+                opts.group_fallback.then(|| group_only(&c.hits, c.shared, idx.genomes, &idx.group_of)).flatten()
+            });
             if let (Some(d), Some((raw1, raw2))) = (&mut depleted, &f.raw) {
                 if !decision.is_some_and(|(g, _)| Some(g) == host || Some(g) == host_group) {
                     raw1.fastq(&f.seq, &mut d.r1);
@@ -1031,6 +1045,18 @@ mod tests {
         assert!(!one(2, 2, 40, 0.1), "2 of 40 minimizers is below 10 %");
         assert!(one(4, 4, 40, 0.1));
         assert!(!one(1, 1, 5, 0.0) && !one(8, 10, 40, 0.0), "2-hit and 90 % rules still apply");
+    }
+
+    #[test]
+    fn group_only_needs_one_group() {
+        use super::group_only;
+        let go = [None, Some(3), Some(3)]; // 0 ungrouped (host), 1 and 2 in group 3
+        assert_eq!(group_only(&[(1, 1, 1), (3, 1, 1)], 0, 3, &go), Some((3, 2)));
+        assert_eq!(group_only(&[(1, 1, 1)], 0, 3, &go), None, "one hit");
+        assert_eq!(group_only(&[(1, 1, 1), (2, 1, 1)], 1, 3, &go), None, "a shared k-mer");
+        assert_eq!(group_only(&[(0, 1, 1), (1, 1, 1)], 0, 3, &go), None, "a host hit");
+        assert_eq!(group_only(&[(0, 3, 3)], 0, 3, &go), None, "ungrouped organism");
+        assert_eq!(group_only(&[], 0, 3, &go), None);
     }
 
     #[test]
