@@ -36,7 +36,7 @@ import numpy as np
 
 P = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, P)
-from insilico_mix import N, LEVELS, SEED, Pool, read_table, lod, sample_estimate  # noqa: E402
+from insilico_mix import N, LEVELS, SEED, BACTERIAL, Pool, read_table, lod, sample_estimate  # noqa: E402
 
 WORK = os.environ.get("WORK", "/var/tmp/bench_mammal")
 PERREAD = ("bycatch", "kraken2", "kunpeng", "deacon", "bbsplit", "fqscreen")
@@ -54,7 +54,7 @@ def wilson(k, n, z=1.96):
 
 
 def is_bac(call, bac):
-    return call in bac or call in ("bacterial", "contaminant")
+    return call in bac or call in BACTERIAL
 
 
 def tsv(path, header, rows):

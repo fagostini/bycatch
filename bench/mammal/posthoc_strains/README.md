@@ -302,3 +302,90 @@ Every other recall measure is within 0.004 of `pan`.
 - Draft assemblies should be left out, or screened for host sequence, before they are indexed.
 - `--rescue` on top adds about 0.01 recall and 0.015 F1 at 2×50, at the cost of 1 extra real-blank call on mouse 2×150.
 - All of this is post hoc on the benchmark's isolate runs. Confirm on fresh runs before changing any default.
+
+## Third test: a group fallback rule (planned 2026-12-08, before its runs)
+
+Also post hoc. It asks whether bycatch can report more reads of off-panel relatives as
+"bacterial, organism unknown" without new blank calls. The benchmark's widest gap to the other
+tools is here: the genus rung's median LoD is 1e-2 for bycatch and 3e-4 to 1e-3 for the others
+(human 2×150).
+
+**The rule (`--group-fallback`, branch `feat/group-fallback`, commit b911fbb on 294d444).** It
+applies after the strict rule (and `--rescue`, if given) leaves a fragment unassigned. The
+fragment is assigned to a group when:
+- it has at least 2 marker hits;
+- every hit is the group's own marker or a member's;
+- it has no `shared` k-mer (one held by genomes outside a single group, such as the host and a bacterium).
+
+There is no `--min-frac` test and no 90 % test. The rule never names an organism, and organism
+calls are unchanged. In this index the only group is `Bacteria` (every in-panel bacterium), so the
+host can never be called by this rule.
+
+**A scoring fault found while planning this test.** PROTOCOL.md ("Calls") makes a bycatch
+`Bacteria` group call `bacterial`. But `../../fair/calls.py` writes the group's name, and
+`score_mammal.is_bac` and `insilico_mix.Pool` count only `bacterial` and `contaminant`. So the
+benchmark scored bycatch's group calls as not bacterial in every count-based metric. Group calls
+made by `default` on the blanks: 0 in all cells, so the false-positive results do not change.
+The ladder, LoD and F1 results can change. This test is scored both ways:
+- `results/`: the scorer as committed before the fix below, as in the tests above (a rerun now gives `results_groups/` twice);
+- `results_groups/`: the count tables with `Bacteria` mapped to `bacterial`, as PROTOCOL.md says.
+Every arm, `default` included, is rescored in `results_groups/`, so arms are compared under one rule.
+
+**Arms:** `grp` (base index, `--group-fallback`) and `pancgrp` (`panc` index, `--group-fallback`),
+in all 4 cells. The earlier arms are reused from their count tables. The sets are rebuilt by the
+same script and checked against the benchmark's checksums (`sets_vs_benchmark.txt`).
+
+**Criterion (from `results_groups/`, each arm against `default` of its cell):** the rule is worth
+documenting if it lowers the genus or congener median LoD (any bacterial call) with no bacterial
+call on the simulated blank and no more real-blank calls than `default`. Species-level results
+(own-species share, species LoD) must not change, as the rule names no organism.
+
+## Third test results (run 2026-12-08)
+
+From `results_groups/summary_all.tsv` (group calls counted as bacterial). Simulated-blank calls are
+of 5 M pairs, real-blank calls of 6 M pairs (3 runs). LoDs are medians over pools, any bacterial call.
+
+| Cell | Arm | Simulated blank | Real blanks | Congener called bacterial | Genus called bacterial | Congener LoD | Genus LoD |
+|---|---|---|---|---|---|---|---|
+| human 2×150 | `default` | 0 | 0 | 0.048 | 0.010 | 3e-4 | 1e-3 |
+| | `grp` | 0 | 0 | 0.097 | 0.018 | 1e-4 | 1e-3 |
+| | `panc` | 0 | 0 | 0.069 | 0.012 | 1e-4 | 1e-3 |
+| | `pancgrp` | 0 | 0 | 0.141 | 0.020 | 1e-4 | 1e-3 |
+| human 2×50 | `default` | 0 | 0 | 0.031 | 0.006 | 3e-4 | 1e-2 |
+| | `grp` | same as `default` | | | | | |
+| | `panc` | 0 | 0 | 0.047 | 0.006 | 3e-4 | 1e-3 |
+| | `pancgrp` | same as `panc` | | | | | |
+| mouse 2×150 | `default` | 0 | 6 | 0.048 | 0.010 | 3e-4 | 1e-3 |
+| | `grp` | 0 | **11** | 0.097 | 0.018 | 1e-4 | 1e-3 |
+| | `panc` | 0 | 7 | 0.069 | 0.012 | 1e-4 | 1e-3 |
+| | `pancgrp` | 0 | **16** | 0.141 | 0.020 | 1e-4 | 1e-3 |
+| mouse 2×50 | `default` | 0 | 5 | 0.031 | 0.006 | 3e-4 | 1e-2 |
+| | `grp` | same as `default` | | | | | |
+| | `panc` | 0 | 6 | 0.047 | 0.006 | 3e-4 | 1e-3 |
+| | `pancgrp` | same as `panc` | | | | | |
+
+Species-level results (own-species share, F1) are the same with and without the rule, as planned.
+
+**Against the criterion: the rule fails.**
+- At 2×150 it doubles the congener reads called bacterial and lowers the congener LoD from 3e-4 to
+  1e-4. The genus LoD stays at 1e-3.
+- On mouse 2×150 it adds real-blank calls: 11 against 6 (`grp`), 16 (`pancgrp`). The extra calls
+  are all `Bacteria` group calls on one run (PRJNA577183, 5 and 10 calls; 1 more on PRJDB15772 for
+  `pancgrp`). That run is the one where `default` already calls several panel bacteria.
+- At 2×50 it changes nothing: a 2×50 pair has about 12 minimizers, so `--min-frac` never asks for
+  more than the 2 hits the strict group rule already needs. This is why `--min-frac 0` did nothing
+  at 2×50 either.
+
+**The scoring fault matters more than the rule.** Counting group calls as PROTOCOL.md says, with no
+change to bycatch:
+- `default`, genus LoD at 2×150: 1e-2 (committed scorer) to 1e-3. The other tools: 3e-4 to 1e-3.
+- `panc`, congener LoD at 2×150: 3e-4 to 1e-4; genus LoD at 2×50: 1e-2 to 1e-3.
+- No blank changes for `default` (0 group calls on every blank). `panc` gains 2 group calls on
+  the mouse run PRJNA577183 (7 against 6).
+
+**Conclusion:**
+- `--group-fallback` is not worth adding: its gain at 2×150 comes with new calls on a real mouse
+  blank, and at 2×50 it does nothing.
+- The benchmark's own results under-scored bycatch on off-panel relatives. The scorer is fixed
+  and `../results/` rescored (`../README.md`, "Deviations": group calls scored). That was a fault
+  in the scorer, not in the runs: the count tables already held the group calls.

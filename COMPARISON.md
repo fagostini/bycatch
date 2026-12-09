@@ -34,7 +34,7 @@ Bracken, Kun-peng, deacon, sylph, sourmash, FastQ Screen and BBSplit. In short:
   - Kraken2, Kun-peng and BBSplit detected 1e-3 on human.
   - sylph and sourmash detected only some contaminants at 1e-3.
 - **Relatives not in the panel.** bycatch is the most cautious tool. It rarely calls reads of
-  an off-panel species or genus bacterial (median LoD 1e-4 to 3e-4 for a congener, 1e-2 for
+  an off-panel species or genus bacterial (median LoD 1e-4 to 3e-4 for a congener, 1e-3 for
   another genus). Alignment tools and low-confidence Kraken2 and Kun-peng flag them
   at 3e-5 to 1e-3. Whether that is a strength depends on the question: bycatch reports what
   is in its panel, not "some bacterium".

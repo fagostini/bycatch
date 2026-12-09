@@ -1,8 +1,8 @@
 tool	setting	blank_per_million	f1_1e-3	pick
-bycatch	default	0.00	0.9236	
-bycatch	rescue	0.00	0.9288	
-bycatch	mf0	0.00	0.9373	*
-bycatch	mf0.3	0.00	0.8905	
+bycatch	default	0.00	0.9257	
+bycatch	rescue	0.00	0.9311	
+bycatch	mf0	0.00	0.9392	*
+bycatch	mf0.3	0.00	0.8932	
 kraken2	c0	1.60	0.9440	*
 kraken2	c0.05	0.80	0.9409	
 kraken2	c0.1	0.00	0.9356	

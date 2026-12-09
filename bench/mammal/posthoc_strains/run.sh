@@ -1,5 +1,6 @@
 #!/bin/bash
-# Post-hoc strain test (README.md): human and mouse hosts, 2x150 and 2x50, seed-2 sets, six bycatch arms.
+# Post-hoc tests (README.md): human and mouse hosts, 2x150 and 2x50, seed-2 sets, ten bycatch arms.
+# The *grp arms need the --group-fallback build (branch feat/group-fallback) at $GF.
 # Own work dir (WORK=/var/tmp/bench_mammal_ph) so the benchmark's stage markers stay untouched; the tool
 # environments and the frozen bycatch binary are symlinked from /var/tmp/bench_mammal.
 # Resumable: every step has a marker in $WORK/stages; a count table is skipped if it exists. Usage: run.sh
@@ -11,6 +12,7 @@ source "$(dirname "$0")/../common.sh"
 Q=$P/posthoc_strains
 R=$WORK/pools/real
 HOSTS="human mouse"
+GF=${GF:-/var/tmp/bycatch_gf/target/release/bycatch}
 mkdir -p "$R" "$WORK/sets/L150" "$WORK/sets/L50" "$WORK/genomes/extra" "$WORK/genomes/pan" "$WORK/genomes/panc" "$WORK/tmp"
 
 # 1. genomes: the benchmark's (download.sh) and the extra strains (extra_strains.tsv, use = 1)
@@ -114,11 +116,12 @@ for h in $HOSTS; do
   for L in 150 50; do
     for set in $sets; do
       C=$WORK/counts/L$L/$h/$set; mkdir -p "$C"
-      for arm in default rescue mf0 pan panrescue panmf0 panc pancrescue; do
+      for arm in default rescue mf0 pan panrescue panmf0 panc pancrescue grp pancgrp; do
         t=bycatch_$arm; [ -s "$C/$t.tsv" ] && continue
         ix=$X/base; [[ $arm == pan* ]] && ix=$X/pan; [[ $arm == panc* ]] && ix=$X/panc
         opt=(); [[ $arm == *rescue ]] && opt=(--rescue); [[ $arm == *mf0 ]] && opt=(--min-frac 0)
-        /usr/bin/time -v bycatch scan -i "$ix" --host "$h" --every 1 -t 16 "${opt[@]}" --reads "$WORK/tmp/$t.reads.tsv" \
+        bc=bycatch; [[ $arm == *grp ]] && { bc=$GF; opt=(--group-fallback); }
+        /usr/bin/time -v "$bc" scan -i "$ix" --host "$h" --every 1 -t 16 "${opt[@]}" --reads "$WORK/tmp/$t.reads.tsv" \
           "$S/L$L/${set}_R1.fq.gz" "$S/L$L/${set}_R2.fq.gz" > "$WORK/logs/scan_L${L}_${h}_${set}_$t.report" \
           2> "$WORK/logs/scan_L${L}_${h}_${set}_$t.time"
         python3 "$F/calls.py" bycatch "$WORK/tmp/$t.reads.tsv" > "$C/$t.tsv.part"; rm "$WORK/tmp/$t.reads.tsv"
@@ -131,4 +134,5 @@ done
 
 # 6. scores
 python3 "$Q/score.py" "$Q/results"
-done_stage posthoc_strains_ext2
+python3 "$Q/score.py" --groups "$Q/results_groups"
+done_stage posthoc_strains_ext3

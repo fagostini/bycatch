@@ -8,7 +8,7 @@ bycatch_default	genus	15	0.01
 bycatch_default	real	35	1e-05	1e-05
 bycatch_default	strain	39	1e-05	1e-05
 bycatch_rescue	congener	19	0.0003	
-bycatch_rescue	genus	15	0.01	
+bycatch_rescue	genus	15	0.001	
 bycatch_rescue	real	35	1e-05	1e-05
 bycatch_rescue	strain	39	1e-05	1e-05
 deacon_a1	congener	19	0.0003	

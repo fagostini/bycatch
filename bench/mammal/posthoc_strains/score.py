@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Post-hoc strain test: score the six arms with the benchmark's own scorer, then summarise.
 
-Usage: score.py OUTDIR     (WORK=/var/tmp/bench_mammal_ph unless set)
+Usage: score.py [--groups] OUTDIR     (WORK=/var/tmp/bench_mammal_ph unless set)
+--groups: score copies of the count tables with the bycatch group call `Bacteria` mapped to
+`bacterial`, as PROTOCOL.md ("Calls") says; the committed scorer counts it as not bacterial.
 Per cell (host, read length): OUTDIR/<host>_L<len>/{fp_blank,real_blanks,hotspots,lod_a,lod_a_summary,ladder,f1_1e-2}.tsv
 (score_mammal.score) and summary.tsv, one row per arm. OUTDIR/summary_all.tsv: all cells.
 """
-import os, statistics, sys
+import os, shutil, statistics, sys
 
 os.environ.setdefault("WORK", "/var/tmp/bench_mammal_ph")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import score_mammal as sm  # noqa: E402
 
-ARMS = ["bycatch_" + a for a in ("default", "rescue", "mf0", "pan", "panrescue", "panmf0", "panc", "pancrescue")]
+ARMS = ["bycatch_" + a for a in ("default", "rescue", "mf0", "pan", "panrescue", "panmf0", "panc", "pancrescue", "grp", "pancgrp")]
 CELLS = [("human", 150), ("human", 50), ("mouse", 150), ("mouse", 50)]
 
 
@@ -51,7 +53,28 @@ def cell(out, host, L):
     return hdr, lines
 
 
-def main(out):
+def group_tables(work, dst):
+    """Copy WORK's count tables to dst/counts with `Bacteria` -> `bacterial`; link idx, sets, stages."""
+    shutil.rmtree(dst, ignore_errors=True)
+    for d in ("idx", "sets", "stages"):
+        os.makedirs(dst, exist_ok=True)
+        os.symlink(f"{work}/{d}", f"{dst}/{d}")
+    for root, _, files in os.walk(f"{work}/counts"):
+        o = dst + root[len(work):]
+        os.makedirs(o, exist_ok=True)
+        for f in files:
+            with open(f"{root}/{f}") as i, open(f"{o}/{f}", "w") as w:
+                for line in i:
+                    t = line.split("\t")
+                    if len(t) == 3 and t[1] == "Bacteria":
+                        t[1] = "bacterial"
+                    w.write("\t".join(t))
+
+
+def main(out, groups=False):
+    if groups:
+        sm.WORK = sm.WORK + "/grp"
+        group_tables(os.path.dirname(sm.WORK), sm.WORK)
     allrows = []
     for host, L in CELLS:
         hdr, lines = cell(f"{out}/{host}_L{L}", host, L)
@@ -62,4 +85,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[-1], groups=sys.argv[1] == "--groups")

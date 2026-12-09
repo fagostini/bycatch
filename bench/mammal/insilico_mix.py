@@ -54,13 +54,18 @@ def read_table(path):
     return t
 
 
+# Bacterial calls that name no panel organism. "Bacteria" is bycatch's group call (PROTOCOL.md "Calls":
+# a read whose call is the Bacteria group is bacterial); missing before 2026-12-08, see README "Deviations".
+BACTERIAL = ("bacterial", "contaminant", "Bacteria")
+
+
 class Pool:
     """One organism's calls as arrays: per call, its count, and whether it is bacterial."""
 
     def __init__(self, counter, bacteria):
         self.calls = sorted(counter)
         self.n = np.array([counter[c] for c in self.calls], dtype=np.int64)
-        self.bac = np.array([c in bacteria or c in ("bacterial", "contaminant") for c in self.calls])
+        self.bac = np.array([c in bacteria or c in BACTERIAL for c in self.calls])
         self.total = int(self.n.sum())
 
     def merged(pools):
@@ -220,6 +225,7 @@ def main_lod(cdir, bacteria, seed):
 
 
 def selftest():
+    assert Pool(collections.Counter({"Bacteria": 3, "human": 1}), set()).bac.tolist() == [True, False]
     bac = {"ec"}
     blank = Pool(collections.Counter({"human": 2_500_000}), bac)
     half = Pool(collections.Counter({"ec": 10_000, "unassigned": 10_000}), bac)

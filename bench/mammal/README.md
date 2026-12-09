@@ -98,8 +98,8 @@ Median LoD over the pools of each rung (`lod_a_summary.tsv`, 2×150): "strain" i
 
 | Tool and setting | human strain / real / congener / genus | mouse strain / real / congener / genus |
 |---|---|---|
-| bycatch default | 1e-5 / 1e-5 / 3e-4 / 1e-2 | 1e-5 / 1e-5 / 3e-4 / 1e-2 |
-| bycatch `mf0` | 1e-5 / 1e-5 / 1e-4 / 1e-2 | 1e-5 / 1e-5 / 1e-4 / 1e-2 |
+| bycatch default | 1e-5 / 1e-5 / 3e-4 / 1e-3 | 1e-5 / 1e-5 / 3e-4 / 1e-3 |
+| bycatch `mf0` | 1e-5 / 1e-5 / 1e-4 / 1e-3 | 1e-5 / 1e-5 / 1e-4 / 1e-3 |
 | deacon `-a 2` | 1e-5 / 1e-5 / 1e-4 / 1e-3 | 1e-5 / 1e-5 / 1e-4 / 1e-3 |
 | BBSplit | 1e-5 / 1e-5 / 3e-5 / 3e-4 | 1e-5 / 1e-5 / 3e-5 / 3e-4 |
 | FastQ Screen default | 3e-5 / 3e-5 / 1e-4 / 1e-3 | 1e-5 / 1e-5 / 1e-4 / 1e-3 |
@@ -108,7 +108,7 @@ Median LoD over the pools of each rung (`lod_a_summary.tsv`, 2×150): "strain" i
 | Kraken2 `c0.5` | | 1e-5 / 1e-5 / 3e-4 / 1e-2 |
 | Kun-peng `c0` | 1e-5 / 1e-5 / 3e-5 / 3e-4 | 3e-5 / 3e-5 / 1e-4 / 1e-3 |
 
-Arm (a) sets each tool's threshold from its own blank draws, so a tool with blank calls needs more contaminant pairs. On the indexed species every tool reaches the 1e-5 floor or close to it. Off the panel, the k-mer and alignment tools that allow mismatches (BBSplit, FastQ Screen, Kraken2 and Kun-peng at low confidence) still flag congeners at 3e-5 to 1e-4. bycatch needs 1e-4 to 3e-4 for a congener and does not flag off-panel genera below 1e-2. Results flagged by the consistency check are listed under [Deviations](#deviations).
+Arm (a) sets each tool's threshold from its own blank draws, so a tool with blank calls needs more contaminant pairs. On the indexed species every tool reaches the 1e-5 floor or close to it. Off the panel, the k-mer and alignment tools that allow mismatches (BBSplit, FastQ Screen, Kraken2 and Kun-peng at low confidence) still flag congeners at 3e-5 to 1e-4. bycatch needs 1e-4 to 3e-4 for a congener and 1e-3 for an off-panel genus, mostly through its `Bacteria` group call. Results flagged by the consistency check are listed under [Deviations](#deviations).
 
 ### 5. Fraction estimates (real mixes)
 
@@ -164,6 +164,7 @@ All are dated in `PROTOCOL.md`:
   - Post hoc: no-hit reads are aligned to the host, since core_nt holds no human or mouse genome.
   - Post hoc: a category for mostly-unassigned pools (stage 7a).
 - **Timing:** Kun-peng has no 1-thread run. sylph hit the 3600 s limit on every 20 M-pair run. One mouse sylph run was repeated because the BLAST check overlapped it (stage 6).
+- **Group calls scored (2026-12-08, after B8):** PROTOCOL.md ("Calls") counts a bycatch `Bacteria` group call as bacterial, but the scorer counted only `bacterial` and `contaminant`, so bycatch's group calls were scored as not bacterial. Fixed in `insilico_mix.BACTERIAL`, then every count-based table was rescored from `counts/` with `rescore.py` (the real-mix tables are replayed, as their inputs are deleted; with the old rule it reproduces the committed tables). Changed: `ladder`, `lod_a`, `lod_a_summary`, `consistency` (all cells) and mouse 2×150 `real_blanks` (`mf0`, 10 to 11 calls on one run); the bycatch genus LoD falls from 1e-2 to 1e-3 for default and `mf0` at 2×150 and for `--rescue` at 2×50. No blank false-positive, F1, real-mix or consistency verdict changed. Tuning F1 rose by 0.002 to 0.005 for every bycatch setting; the picks are the same (`tuning/`). Found in the post-hoc group test (`posthoc_strains/README.md`).
 - **Consistency check (flagged arm (a) results):** human 2×150 Kraken2 `c0` and FastQ Screen `sens`; mouse 2×150 Kraken2 `c0`, Kun-peng `c0`, BBSplit, bycatch `mf0` and deacon `-a 2`. Each miss falls on a mix at level 0 to 1e-4, where a replicate's slice of real blank 1 had more or fewer calls than the whole blank. Arm (a) therefore understates the variation of blank calls (stage 7b).
 
 ## Known limits
