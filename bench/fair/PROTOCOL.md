@@ -20,7 +20,7 @@ bycatch is not changed after the sets are generated.
 
 ## Reference panel
 
-All tools index the same 10 genomes, `data/genomes_cod10.tsv`: cod (gadMor3.0), human (hg38), mouse (mm39), *L. sinapis* (ilLepSina1.1), *Drosophila* (dm6), *Arabidopsis* (TAIR10), yeast (sacCer3), *M. tuberculosis* (H37Rv), *E. coli* (K-12 MG1655), phiX. Cod is the host.
+All tools index the same 10 genomes (listed in a local `data/genomes_cod10.tsv`, never committed and deleted on 2026-12-10): cod (gadMor3.0), human (hg38), mouse (mm39), *L. sinapis* (ilLepSina1.1), *Drosophila* (dm6), *Arabidopsis* (TAIR10), yeast (sacCer3), *M. tuberculosis* (H37Rv), *E. coli* (K-12 MG1655), phiX. Cod is the host.
 
 ## Synthetic sets
 
@@ -40,7 +40,7 @@ Reads are simulated with ART (`-ss HS25`, paired, insert mean 250, sd 80) from a
 | phiX | the indexed sequence (no other exists) | in panel, best case: footnote only |
 | Pacific cod | GCF_031168955.1 | off panel, close relative of the host |
 | dog | `data/dog.fa.gz` | off panel |
-| common frog | `data/genomes/common_frog.fa.gz` | off panel |
+| common frog | `data/genomes/common_frog.fa.gz` (local copy, deleted on 2026-12-10) | off panel |
 
 `mix.py` draws exact pair counts from the ART pools:
 

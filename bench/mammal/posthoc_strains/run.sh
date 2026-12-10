@@ -1,6 +1,7 @@
 #!/bin/bash
 # Post-hoc tests (README.md): human and mouse hosts, 2x150 and 2x50, seed-2 sets, ten bycatch arms.
-# The *grp arms need the --group-fallback build (branch feat/group-fallback) at $GF.
+# The *grp arms need a build with --group-fallback at $GF: main from edfe166 on (same scan code as
+# b911fbb on 294d444). Default: this checkout's target/release/bycatch (cargo build --release).
 # Own work dir (WORK=/var/tmp/bench_mammal_ph) so the benchmark's stage markers stay untouched; the tool
 # environments and the frozen bycatch binary are symlinked from /var/tmp/bench_mammal.
 # Resumable: every step has a marker in $WORK/stages; a count table is skipped if it exists. Usage: run.sh
@@ -12,7 +13,7 @@ source "$(dirname "$0")/../common.sh"
 Q=$P/posthoc_strains
 R=$WORK/pools/real
 HOSTS="human mouse"
-GF=${GF:-/var/tmp/bycatch_gf/target/release/bycatch}
+GF=${GF:-$P/../../target/release/bycatch}
 mkdir -p "$R" "$WORK/sets/L150" "$WORK/sets/L50" "$WORK/genomes/extra" "$WORK/genomes/pan" "$WORK/genomes/panc" "$WORK/tmp"
 
 # 1. genomes: the benchmark's (download.sh) and the extra strains (extra_strains.tsv, use = 1)
