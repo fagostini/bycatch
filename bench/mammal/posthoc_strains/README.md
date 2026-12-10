@@ -310,7 +310,7 @@ Also post hoc. It asks whether bycatch can report more reads of off-panel relati
 tools is here: the genus rung's median LoD is 1e-2 for bycatch and 3e-4 to 1e-3 for the others
 (human 2×150).
 
-**The rule (`--group-fallback`, branch `feat/group-fallback`, commit b911fbb on 294d444).** It
+**The rule (`--group-fallback`, commit b911fbb on 294d444; merged into main on 2026-12-10, off by default).** It
 applies after the strict rule (and `--rescue`, if given) leaves a fragment unassigned. The
 fragment is assigned to a group when:
 - it has at least 2 marker hits;
@@ -384,8 +384,9 @@ change to bycatch:
   the mouse run PRJNA577183 (7 against 6).
 
 **Conclusion:**
-- `--group-fallback` is not worth adding: its gain at 2×150 comes with new calls on a real mouse
-  blank, and at 2×50 it does nothing.
+- `--group-fallback` is not worth turning on by default: its gain at 2×150 comes with new calls on
+  a real mouse blank, and at 2×50 it does nothing. It was merged into main later (2026-12-10) as an
+  opt-in flag; the default is unchanged.
 - The benchmark's own results under-scored bycatch on off-panel relatives. The scorer is fixed
   and `../results/` rescored (`../README.md`, "Deviations": group calls scored). That was a fault
   in the scorer, not in the runs: the count tables already held the group calls.
