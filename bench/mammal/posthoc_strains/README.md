@@ -303,6 +303,20 @@ Every other recall measure is within 0.004 of `pan`.
 - `--rescue` on top adds about 0.01 recall and 0.015 F1 at 2×50, at the cost of 1 extra real-blank call on mouse 2×150.
 - All of this is post hoc on the benchmark's isolate runs. Confirm on fresh runs before changing any default.
 
+**Correction (2026-12-14): rescored with group calls counted.** The numbers above use the scorer
+as committed before the third test, which scored bycatch's `Bacteria` group calls as not
+bacterial (see "A scoring fault" below). With group calls counted, as PROTOCOL.md says
+(`results_groups/summary_all.tsv`), `panc` against `default`:
+- Real isolates, median called bacterial: 0.84 to 0.95 at 2×150 and 0.70 to 0.92 at 2×50, on both hosts.
+- Real blanks: human 0 to 0 at both lengths; mouse 6 to 7 at 2×150 and 5 to 6 at 2×50. All mouse calls are on the one run that `default` already flags, and the extra calls are `Bacteria` group calls.
+- Simulated blanks: still 0 in every cell.
+- Congener LoD at 2×150: 3e-4 to 1e-4, the criterion's floor.
+- `pancrescue` on mouse 2×150: 9 real-blank calls, against 7 for `panc`.
+
+So "no new blank calls" holds only under the old scorer. Under the protocol's rule, `panc` passes
+on human and fails on mouse by 1 real-blank call per cell. The pangenome is still the change worth
+documenting, but it is not free of new calls on the mouse run.
+
 ## Third test: a group fallback rule (planned 2026-12-08, before its runs)
 
 Also post hoc. It asks whether bycatch can report more reads of off-panel relatives as
