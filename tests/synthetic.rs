@@ -461,5 +461,16 @@ fn bgzf_input() {
     assert_eq!(scan("r.fq.gz"), plain);
     assert_eq!(scan("r.bgzf.gz"), plain);
     assert!(parse(&plain)["b"] >= 3900.0, "{plain}");
+    // a named pipe is read once, from its first byte (process substitution, streamed input)
+    #[cfg(unix)]
+    for f in ["r.fq.gz", "r.bgzf.gz"] {
+        let fifo = p("in.fifo");
+        let _ = std::fs::remove_file(&fifo);
+        assert!(Command::new("mkfifo").arg(&fifo).status().unwrap().success());
+        let (src, dst) = (p(f), fifo.clone());
+        let w = std::thread::spawn(move || std::fs::write(dst, std::fs::read(src).unwrap()).unwrap());
+        assert_eq!(scan("in.fifo"), plain, "{f} through a pipe");
+        w.join().unwrap();
+    }
     std::fs::remove_dir_all(&dir).unwrap();
 }

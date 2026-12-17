@@ -34,6 +34,10 @@ fn block_size(head: &[u8]) -> Option<usize> {
 
 /// Whether the file starts with a BGZF block.
 pub fn is_bgzf(path: &str) -> bool {
+    // stat, not open: peeking at a named pipe would eat its first bytes, so it keeps the plain reader
+    if !std::fs::metadata(path).is_ok_and(|m| m.is_file()) {
+        return false;
+    }
     let mut head = [0u8; 64];
     let n = File::open(path).and_then(|mut f| f.read(&mut head)).unwrap_or(0);
     block_size(&head[..n]).is_some()
