@@ -454,7 +454,7 @@ fn rescue_call(idx: &Index, f: &Fragment, minimizers: usize, min_frac: f64, (all
 }
 
 /// 95 % Wilson score interval for a fraction p of n trials, in percent. Stays inside
-/// 0–100 and is usable at p = 0 (upper bound about 3/n, the "rule of three").
+/// 0–100 and is usable at p = 0 (upper bound z²/(n + z²), about 3.8/n).
 /// n may be fractional: the effective number of fragments after duplicates.
 fn wilson(p: f64, n: f64) -> (f64, f64) {
     if n <= 0.0 {
