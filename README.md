@@ -20,7 +20,9 @@ Performance figures, caveats, limits and ways to scale are in
 ## Quick start
 
 ```bash
-cargo build --release
+cargo install bycatch                                       # from crates.io, once published
+cargo install --git https://github.com/fagostini/bycatch    # latest main
+cargo build --release                                       # from a clone
 ```
 
 Write a genome list, one organism per line: `name<TAB>fasta_path`. FASTA files may
