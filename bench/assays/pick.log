@@ -181,3 +181,11 @@ mock	PRJNA762081	SRR16961581	Metagenome sample from synthetic metagenome: ZymoBI
 mock	PRJNA762081	SRR16961582	Metagenome sample from synthetic metagenome: ZymoBIOMICS Microbial Community Standard (cat. D6300)	OK
 mock	PRJNA762081	SRR16961583	Metagenome sample from synthetic metagenome: ZymoBIOMICS Microbial Community Standard (cat. D6300)	OK
 spike_phix	10847	ERR266411	OK
+mock_repick	PRJNA768350	SRR16185469	microbial mock community sample (“ZymoBIOMICS Microbial Community Standard”, Zymo Research, Germany), sample MCM	16S primer in 0% of R1
+mock_repick	PRJNA768350	SRR16185493	microbial mock community sample (“ZymoBIOMICS Microbial Community Standard”, Zymo Research, Germany), sample MCM	R2 length None
+mock_repick	PRJNA824056	SRR18716709	Positive control Zymobiomics Microbial Community Standard	16S primer in 0% of R1
+mock_repick	PRJNA824056	SRR18716795	Positive control Zymobiomics Microbial Community Standard	read error
+mock_repick	PRJNA1034814	SRR26637995	ZymoBIOMICS Microbial Community DNA Standard	read error
+mock_repick	PRJNA1034814	SRR26638022	ZymoBIOMICS Microbial Community DNA Standard	read error
+mock_repick	PRJNA1065643	SRR27587611	Positive control – PCR (Zymo D6305)	OK
+mock_repick	PRJNA1065643	SRR27587622	Positive control – sampling trip (Zymo D6305)	OK
