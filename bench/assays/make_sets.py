@@ -75,7 +75,7 @@ def split_rrna(out, src, s, ref):
         return
     hit = f"{out}/{src}.rrna.names"
     subprocess.run([f"{os.environ['WORK']}/env_bbs/bin/bbduk.sh", f"in={out}/{src}_R1.fq.gz", f"in2={out}/{src}_R2.fq.gz", f"ref={ref}", "k=31",
-                    f"outm={hit}.fq", "outm2=/dev/null", "out=/dev/null", "out2=/dev/null", "threads=16"],
+                    f"outm={hit}.fq", "threads=16"],  # outm alone: matched pairs, interleaved
                    check=True, stderr=open(f"{out}/{src}.bbduk.log", "w"))
     names = {l[1:].split()[0] for i, l in enumerate(open(f"{hit}.fq")) if i % 4 == 0}
     for m in (1, 2):
@@ -87,6 +87,7 @@ def split_rrna(out, src, s, ref):
     for m in (1, 2):
         os.replace(f"{out}/{s}_R{m}.fq.gz.part", f"{out}/{s}_R{m}.fq.gz")
         os.remove(f"{out}/{src}_R{m}.fq.gz")
+    os.remove(f"{out}/{src}.truth")
     os.remove(f"{hit}.fq")
     finish(out, s)
 
