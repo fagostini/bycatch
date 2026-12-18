@@ -1,0 +1,22 @@
+fit	tool	set	measure	points	slope_or_pairs_per_s	intercept_s	r2
+build_loglog	bycatch		wall_s	8	0.9776		0.9943
+build_loglog	bycatch		cpu_s	8	1.0225		0.9988
+build_loglog	bycatch		peak_rss_gb	8	0.7372		0.9435
+build_loglog	bycatch		index_gb	8	0.8139		0.9969
+build_loglog	bycatch		peak_disk_gb	7	0.9921		0.9971
+build_loglog	deacon		wall_s	5	1.3109		0.8435
+build_loglog	deacon		cpu_s	5	1.1697		0.8843
+build_loglog	deacon		peak_rss_gb	5	1.0277		0.9886
+build_loglog	deacon		index_gb	5	0.9617		0.9999
+build_loglog	deacon		peak_disk_gb	5	1.0852		0.9855
+build_loglog	kunpeng		wall_s	5	0.8072		0.9780
+build_loglog	kunpeng		cpu_s	5	0.9898		0.9970
+build_loglog	kunpeng		peak_rss_gb	5	0.6574		0.9193
+build_loglog	kunpeng		index_gb	5	0.9580		0.9998
+build_loglog	kunpeng		peak_disk_gb	5	0.9708		0.9890
+scan_linear	bycatch	16s	wall_s	5	479889.2303	-2.50	1.0000
+scan_linear	bycatch50	16s	wall_s	5	1218146.2685	-0.49	1.0000
+scan_linear	deacon	16s	wall_s	5	964731.6282	2.87	1.0000
+scan_linear	bycatch	rnaseq	wall_s	5	792263.0574	-1.91	1.0000
+scan_linear	bycatch50	rnaseq	wall_s	5	2922452.7993	-0.34	1.0000
+scan_linear	deacon	rnaseq	wall_s	5	1952983.4905	5.74	0.9999

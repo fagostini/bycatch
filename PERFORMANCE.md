@@ -120,6 +120,23 @@ The earlier runs below used the 8-byte index:
 - The first scan after a reboot reads the index from disk once. Later scans find it
   in page cache.
 
+### Scaling
+
+Measured in [bench/scaling](bench/scaling/README.md) on public data, against deacon and
+Kun-peng, 16 threads, every run capped at 56 GB of RAM.
+
+- **Build against genome size:** time grows in proportion to the bases (log-log slope 0.98).
+  0.16 Gb takes 2 s, 4.7 Gb 96 s, 31.5 Gb 7 min and 121.6 Gb 28 min (`--jobs 4`). Peak RAM
+  stays under 15 GB at every size. The index is 0.33 bytes per base plus the 2.15 GB table:
+  41.8 GB at 121.6 Gb. deacon ran out of memory at 31.5 Gb; Kun-peng would have needed
+  156 GB of disk at 31.5 Gb.
+- **Scan against read count:** wall time is linear in pairs from 10 M to 1 B (R² 1.000),
+  at constant memory (3 GB with the 4.7 Gb human index). 1 B pairs of human RNA-seq (2×151)
+  takes 5.7 min at the default `--every 50` and 21 min at `--every 1`; 1 B pairs of 16S
+  amplicon (2×301) takes 14 and 35 min.
+- **Scan against index size:** 10 M pairs take 12–17 s at `--every 1` whatever the index
+  size, from 0.16 to 121.6 Gb.
+
 ### Accuracy
 
 From the mammalian-host benchmark (2026-12-08, [bench/mammal/README.md](bench/mammal/README.md)), at the default settings:
@@ -207,7 +224,7 @@ the edge of the rule; a call seen in both lanes of a sample is the stronger sign
 |---|---|---|
 | Organisms per index | 1023 (organisms plus groups) | 10 id bits beside a 54-bit k-mer in 8-byte entries; up to 255, the compact 4-byte layout |
 | Index size | must fit in free RAM (page cache) | lookups are random; from disk the scan is orders of magnitude slower |
-| On this machine | ~55 GB free → ~145 Gb of genomes | 2.15 GB table (64–127 organisms plus groups) + 0.35 bytes per base; `count3r` (45.8 GB) uses most of it |
+| On this machine | ~55 GB free → ~160 Gb of genomes | 2.15 GB table (64–127 organisms plus groups) + 0.33 bytes per base; measured up to 121.6 Gb (41.8 GB index, built in 28 min with 15 GB peak RAM, scanned at full speed: [bench/scaling](bench/scaling/README.md)); `count3r` (45.8 GB) uses most of it |
 | Encrypted home (ecryptfs) | index must live elsewhere | ecryptfs caches each page twice (encrypted and decrypted), so the index needs twice its size in RAM; `count3` scans were 25× slower from there |
 | Read length | ≥ 41 bp for at least one minimizer, ≥ ~100 bp for reliable calls | w = 15, k = 27, 2-hit rule |
 | k-mer length | fixed at 27 | the 54-bit k-mer and up to 10 id bits must fit in a 64-bit entry |

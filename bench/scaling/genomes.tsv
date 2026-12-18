@@ -1,0 +1,94 @@
+name	step	accession	taxid	organism	bp
+rpickettii	S0	GCF_016466415.2	329	Ralstonia pickettii	0
+bdiazoefficiens	S0	GCF_001642675.1	1355477	Bradyrhizobium diazoefficiens	0
+dacidovorans	S0	GCF_000018665.1	80866	Delftia acidovorans	0
+spaucimobilis	S0	GCF_016027095.1	13689	Sphingomonas paucimobilis	0
+mextorquens	S0	GCF_000083545.1	408	Methylorubrum extorquens	0
+bcepacia	S0	GCF_009586235.1	292	Burkholderia cepacia	0
+abaumannii	S0	GCF_009035845.1	470	Acinetobacter baumannii	0
+paeruginosa	S0	GCF_000006765.1	287	Pseudomonas aeruginosa	0
+smaltophilia	S0	GCF_020641395.2	40324	Stenotrophomonas maltophilia	0
+axylosoxidans	S0	GCF_016728825.1	85698	Achromobacter xylosoxidans	0
+cmetallidurans	S0	GCF_000196015.1	119219	Cupriavidus metallidurans	0
+bdiminuta	S0	GCF_004102925.1	293	Brevundimonas diminuta	0
+cvibrioides	S0	GCF_000022005.1	155892	Caulobacter vibrioides	0
+hseropedicae	S0	GCF_001040945.1	964	Herbaspirillum seropedicae	0
+cacnes	S0	GCF_006739385.1	1747	Cutibacterium acnes	0
+sepidermidis	S0	GCF_006094375.1	1282	Staphylococcus epidermidis	0
+camycolatum	S0	GCF_016889425.1	43765	Corynebacterium amycolatum	0
+mluteus	S0	GCF_013426035.1	1270	Micrococcus luteus	0
+smitis	S0	GCF_018603625.2	28037	Streptococcus mitis	0
+mosloensis	S0	GCF_001553955.1	34062	Faucicola osloensis	0
+mhyorhinis	S0	GCF_900476065.1	2100	Mesomycoplasma hyorhinis	0
+mfermentans	S0	GCF_000186005.1	2115	Mycoplasmopsis fermentans	0
+morale	S0	GCF_900660435.1	2121	Metamycoplasma orale	0
+marginini	S0	GCF_001547975.1	2094	Mycoplasmopsis arginini	0
+alaidlawii	S0	GCF_000018785.1	2148	Acholeplasma laidlawii	0
+mhominis	S0	GCF_000767725.1	2098	Metamycoplasma hominis	0
+hhepaticus	S0	GCF_000007905.1	32025	Helicobacter hepaticus	0
+lmurinus	S0	GCF_003288115.1	1622	Ligilactobacillus murinus	0
+mintestinale	S0	GCF_001688845.2	1796646	Muribaculum intestinale	0
+lreuteri	S0	GCF_000439275.1	1598	Limosilactobacillus reuteri	0
+ljohnsonii	S0	GCF_014058685.1	33959	Lactobacillus johnsonii	0
+rpneumotropicus	S0	GCF_000730685.1	758	Rodentibacter pneumotropicus	0
+cbovis	S0	GCF_016128075.1	36808	Corynebacterium bovis	0
+btheta	S0	GCF_014131755.1	818	Bacteroides thetaiotaomicron	0
+amuciniphila	S0	GCF_009731575.1	239935	Akkermansia muciniphila	0
+ecoli	S0	GCF_000005845.2	562	Escherichia coli	0
+saureus	S0	GCF_000013425.1	1280	Staphylococcus aureus	0
+kpneumoniae	S0	GCF_000240185.1	573	Klebsiella pneumoniae	0
+efaecalis	S0	GCF_000007785.1	1351	Enterococcus faecalis	0
+bsubtilis	S0	GCF_000009045.1	1423	Bacillus subtilis	0
+hinfluenzae	S0	GCF_020736045.1	727	Haemophilus influenzae	0
+cperfringens	S0	GCF_016027375.1	1502	Clostridium perfringens	0
+mtuberculosis	S0	GCF_000195955.2	1773	Mycobacterium tuberculosis	0
+spyogenes	S0	GCF_900475035.1	1314	Streptococcus pyogenes	0
+phix	S0	NC_001422.1	10847	Escherichia virus phiX174	0
+ebv	S0	NC_007605.1	10376	Human gammaherpesvirus 4	0
+scerevisiae	S1	GCF_000146045.2	559292	Saccharomyces cerevisiae S288C	12071326
+calbicans	S1	GCF_000182965.3	237561	Candida albicans SC5314	14282666
+afumigatus	S1	GCF_000002655.1	330879	Aspergillus fumigatus Af293	29384958
+mrestricta	S1	GCF_003290485.1	76775	Malassezia restricta	7330907
+celegans	S1	GCF_000002985.6	6239	Caenorhabditis elegans	100272607
+athaliana	S1	GCF_000001735.4	3702	Arabidopsis thaliana	119146348
+dmelanogaster	S2	GCF_000001215.4	7227	Drosophila melanogaster	143706478
+ggallus	S2	GCF_016699485.2	9031	Gallus gallus	1053315467
+hsapiens	S3	GCF_000001405.40	9606	Homo sapiens	3099441038
+mmusculus	S4	GCF_000001635.27	10090	Mus musculus	2728206152
+clupus	S4	GCF_011100685.1	9615	Canis lupus familiaris	2481983352
+btaurus	S4	GCF_002263795.3	9913	Bos taurus	2770669782
+gtippelskirchi	S5	GCF_054371585.1	439328	Giraffa tippelskirchi	2578316437
+epustulosus	S5	GCF_040894005.1	76066	Engystomops pustulosus	2158203323
+mnigripes	S5	GCF_022355385.1	77151	Mustela nigripes	2498532951
+emacularius	S5	GCF_028583425.1	481883	Eublepharis macularius	2237379946
+rbivittatum	S5	GCF_901001135.2	194408	Rhinatrema bivittatum	5319222779
+hocellatum	S5	GCF_020745735.1	170820	Hemiscyllium ocellatum	3983466396
+itridecemlineatus	S6	GCF_052094955.1	43179	Ictidomys tridecemlineatus	3144977123
+mterrapin	S6	GCF_027887155.1	2991368	Malaclemys terrapin pileata	2211221380
+pphocoena	S6	GCF_963924675.1	9742	Phocoena phocoena	2512713112
+cdromedarius	S6	GCF_036321535.1	9838	Camelus dromedarius	2306603094
+hfrancisci	S6	GCF_036365525.1	7792	Heterodontus francisci	6013048672
+uamericanus	S6	GCF_024610735.1	9643	Ursus americanus	2524249997
+lcanadensis	S6	GCF_007474595.2	61383	Lynx canadensis	2407810255
+storazame	S6	GCF_047496885.1	75743	Scyliorhinus torazame	6451259511
+ppaniscus	S6	GCF_029289425.2	9597	Pan paniscus	3244888708
+gflavomarginatus	S7	GCF_025201925.1	286002	Gopherus flavomarginatus	2460542086
+sscrofa	S7	GCF_054392235.1	9823	Sus scrofa	2656429699
+otshawytscha	S7	GCF_018296145.1	74940	Oncorhynchus tshawytscha	2294842546
+mlagotis	S7	GCF_037893015.1	92651	Macrotis lagotis	3655715178
+pjaponicus	S7	GCF_044704955.1	55135	Pristiophorus japonicus	5923050865
+ccaretta	S7	GCF_965140235.1	8467	Caretta caretta	2217236305
+aniloticus	S7	GCF_011762505.2	61156	Arvicanthis niloticus	2496761438
+drotundus	S7	GCF_022682495.2	9430	Desmodus rotundus	2119704833
+plessonae	S7	GCF_965119305.1	45623	Pelophylax lessonae	5811227458
+camblyrhynchos	S7	GCF_965287045.1	263684	Carcharhinus amblyrhynchos	2923561432
+stigrinum	S7	GCF_030684315.1	3053191	Stegostoma tigrinum	3198515386
+mthibetana	S7	GCF_024542745.1	257877	Macaca thibetana thibetana	2822383045
+mhypostoma	S7	GCF_963921235.1	723540	Mobula hypostoma	3475679493
+panubis	S7	GCF_008728515.1	9555	Papio anubis	2869804647
+okisutch	S7	GCF_002021735.2	8019	Oncorhynchus kisutch	2375894934
+vpacos	S7	GCF_048564905.1	30538	Vicugna pacos	2572244716
+pmaniculatus	S7	GCF_049852395.1	230844	Peromyscus maniculatus bairdii	2587065283
+eorbicularis	S7	GCF_028017835.1	82168	Emys orbicularis	2309740635
+mnattereri	S7	GCF_964212035.1	109481	Myotis nattereri	2138575456
+zcalifornianus	S7	GCF_009762305.2	9704	Zalophus californianus	2409668595
