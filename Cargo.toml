@@ -3,6 +3,13 @@ name = "bycatch"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+description = "k-mer contamination screen for FASTQ runs"
+repository = "https://github.com/fagostini/bycatch"
+readme = "README.md"
+keywords = ["bioinformatics", "fastq", "contamination", "kmer"]
+categories = ["science", "command-line-utilities"]
+# Benchmark data alone is over the 10 MB crates.io limit.
+exclude = ["bench/"]
 
 [dependencies]
 needletail = "0.6"

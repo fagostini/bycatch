@@ -173,9 +173,9 @@ pub const SPECIAL: [&str; 6] = ["shared", "weak", "conflict", "adapter", "low_co
 const C_SHARED: usize = 0;
 const C_WEAK: usize = 1;
 const C_CONFLICT: usize = 2;
-const C_ADAPTER: usize = 3;
+pub const C_ADAPTER: usize = 3;
 const C_LOW: usize = 4;
-const C_UNMATCHED: usize = 5;
+pub const C_UNMATCHED: usize = 5;
 
 /// Id and qualities of a record, kept only to write the reads out again.
 struct Raw {
@@ -336,6 +336,7 @@ struct Call {
     minimizers: usize,
     adapter: bool, // only looked for when nothing else matched
     key: Option<u64>, // start of the fragment, to find PCR and optical duplicates
+    strict: Option<(usize, u32)>, // the strict rule's decision
     rescued: Option<(usize, u32)>, // --rescue decision, when the strict rule assigned nothing
 }
 
@@ -363,8 +364,8 @@ fn dup_key(f: &Fragment) -> Option<u64> {
 type Scratch = (Vec<u64>, Vec<(usize, usize)>);
 type Scratch2<'a> = (&'a mut Vec<u64>, &'a mut Vec<(usize, usize)>);
 
-/// Index hits of one fragment. `rescue` is `Some(min_frac)` with `--rescue`.
-fn classify(idx: &Index, seen: &[AtomicU64], f: &Fragment, (mins, ranges): &mut Scratch, rescue: Option<f64>) -> Call {
+/// Index hits of one fragment, the strict rule's decision, and with `rescue` the second look.
+fn classify(idx: &Index, seen: &[AtomicU64], f: &Fragment, (mins, ranges): &mut Scratch, min_frac: f64, rescue: bool) -> Call {
     mins.clear();
     minimizers(&f.seq, idx.w, mins);
     if let Some(m) = &f.mate {
@@ -395,17 +396,14 @@ fn classify(idx: &Index, seen: &[AtomicU64], f: &Fragment, (mins, ranges): &mut 
         }
     }
     let minimizers = mins.len();
-    let rescued = match rescue {
-        // a `shared` fragment matches only k-mers of several genomes: nothing to rescue
-        Some(min_frac) if !(hits.is_empty() && shared > 0) => {
-            match call(&hits, idx.genomes, &idx.group_of, minimizers, min_frac) {
-                None => rescue_call(idx, f, minimizers, min_frac, (mins, ranges)),
-                Some(_) => None,
-            }
-        }
-        _ => None,
+    let strict = call(&hits, idx.genomes, &idx.group_of, minimizers, min_frac);
+    // a `shared` fragment matches only k-mers of several genomes: nothing to rescue
+    let rescued = if rescue && strict.is_none() && !(hits.is_empty() && shared > 0) {
+        rescue_call(idx, f, minimizers, min_frac, (mins, ranges))
+    } else {
+        None
     };
-    Call { hits, shared, minimizers, adapter, key: dup_key(f), rescued }
+    Call { hits, shared, minimizers, adapter, key: dup_key(f), strict, rescued }
 }
 
 /// Looks up canonical k-mers and calls `hit(position, id)` for each one in the index.
@@ -599,7 +597,7 @@ impl Report {
 
     /// Whether fragments of organism or group `g` count as host.
     pub fn is_host(&self, g: usize) -> bool {
-        self.host == Some(g) || self.host_group == Some(g)
+        is_host(g, self.host, self.host_group)
     }
 
     /// Non-host fragments assigned by the strict rule (needs a host).
@@ -671,6 +669,11 @@ impl Report {
         }
         Ok(())
     }
+}
+
+/// Whether organism or group `g` counts as host: the host itself or the host's group.
+pub fn is_host(g: usize, host: Option<usize>, host_group: Option<usize>) -> bool {
+    host == Some(g) || host_group == Some(g)
 }
 
 pub fn host_id(idx: &Index, host: Option<&str>) -> Res<Option<usize>> {
@@ -765,35 +768,51 @@ impl GzThread {
 }
 
 /// `--depleted-out`: the FASTQ of each batch is built in order, then handed to the writers.
+/// Dropped before `finish` (the scan failed), it deletes the files it created, so a partial
+/// FASTQ never passes for a complete one.
 struct Depleted {
     r1: Vec<u8>,
     r2: Vec<u8>,
-    w1: GzThread,
-    w2: Option<GzThread>,
+    writers: Vec<GzThread>, // R1, then R2 when paired
+    paths: Vec<String>,     // files created; deleted on drop unless finished
 }
 
 impl Depleted {
     fn start(prefix: &str, paired: bool) -> Res<Depleted> {
-        let (w1, w2) = if paired {
-            (GzThread::start(format!("{prefix}_R1.fastq.gz"))?, Some(GzThread::start(format!("{prefix}_R2.fastq.gz"))?))
-        } else {
-            (GzThread::start(format!("{prefix}.fastq.gz"))?, None)
+        let paths = match paired {
+            true => vec![format!("{prefix}_R1.fastq.gz"), format!("{prefix}_R2.fastq.gz")],
+            false => vec![format!("{prefix}.fastq.gz")],
         };
-        Ok(Depleted { r1: Vec::new(), r2: Vec::new(), w1, w2 })
+        let mut d = Depleted { r1: Vec::new(), r2: Vec::new(), writers: Vec::new(), paths: Vec::new() };
+        for p in paths {
+            d.writers.push(GzThread::start(p.clone())?);
+            d.paths.push(p); // only once created: a file that failed to open is not ours to delete
+        }
+        Ok(d)
     }
 
     fn flush_batch(&mut self) -> Res<()> {
-        self.w1.send(std::mem::take(&mut self.r1))?;
-        if let Some(w2) = &self.w2 {
-            w2.send(std::mem::take(&mut self.r2))?;
+        for (w, buf) in self.writers.iter().zip([&mut self.r1, &mut self.r2]) {
+            w.send(std::mem::take(buf))?;
         }
         Ok(())
     }
 
     fn finish(mut self) -> Res<()> {
         self.flush_batch()?;
-        self.w1.finish()?;
-        self.w2.map_or(Ok(()), GzThread::finish)
+        for w in std::mem::take(&mut self.writers) {
+            w.finish()?;
+        }
+        self.paths.clear();
+        Ok(())
+    }
+}
+
+impl Drop for Depleted {
+    fn drop(&mut self) {
+        for p in &self.paths {
+            let _ = std::fs::remove_file(p);
+        }
     }
 }
 
@@ -845,10 +864,10 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
     let sampling = Sampling { every, max_reads, keep_ids, keep_raw, decoders: decoders(opts.threads) };
     let reader = std::thread::spawn(move || read_fragments(&r1s, r2s.as_deref(), sampling, tx));
     let pool = rayon::ThreadPoolBuilder::new().num_threads(opts.threads).build()?;
-    let rescue = opts.rescue.then_some(opts.min_frac);
+    let (min_frac, rescue) = (opts.min_frac, opts.rescue);
     for batch in rx {
         let calls: Vec<Call> =
-            pool.install(|| batch.par_iter().map_init(Scratch::default, |s, f| classify(idx, &seen, f, s, rescue)).collect());
+            pool.install(|| batch.par_iter().map_init(Scratch::default, |s, f| classify(idx, &seen, f, s, min_frac, rescue)).collect());
         // fold in input order, so reports and --reads are the same with any number of threads
         for (f, c) in batch.iter().zip(&calls) {
             sampled += 1;
@@ -862,12 +881,12 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
                 hits[g] += h as u64;
                 distinct[g] += d as u64;
             }
-            let strict = call(&c.hits, idx.genomes, &idx.group_of, c.minimizers, opts.min_frac);
+            let strict = c.strict;
             let decision = strict.or(c.rescued).or_else(|| {
                 opts.group_fallback.then(|| group_only(&c.hits, c.shared, idx.genomes, &idx.group_of)).flatten()
             });
             if let (Some(d), Some((raw1, raw2))) = (&mut depleted, &f.raw) {
-                if !decision.is_some_and(|(g, _)| Some(g) == host || Some(g) == host_group) {
+                if !decision.is_some_and(|(g, _)| is_host(g, host, host_group)) {
                     raw1.fastq(&f.seq, &mut d.r1);
                     if let (Some(raw2), Some(seq2)) = (raw2, &f.mate) {
                         raw2.fastq(seq2, &mut d.r2);
@@ -930,8 +949,8 @@ pub fn scan_sample(idx: &Index, opts: &Opts, host: Option<usize>, r1: &str, r2: 
         if let Some(d) = &mut depleted {
             d.flush_batch()?;
         }
-        if let (Some(p), Some(h)) = (opts.precision, host) {
-            let contam: u64 = (0..n_org).filter(|&g| g != h && Some(g) != host_group).map(|g| reads[g]).sum();
+        if let (Some(p), Some(_)) = (opts.precision, host) {
+            let contam: u64 = (0..n_org).filter(|&g| !is_host(g, host, host_group)).map(|g| reads[g]).sum();
             let (lo, hi) = wilson(contam as f64 / sampled as f64, sampled as f64 / dups.design_effect());
             if sampled >= MIN_FOR_PRECISION && (hi - lo) / 2.0 <= p {
                 precision_stop = true;
@@ -1160,15 +1179,16 @@ mod tests {
                 i += 20 + (next() % 40) as usize;
             }
             let f = Fragment { rec: 0, id: vec![], seq: frag[..100].to_vec(), mate: Some(frag[200..].to_vec()), raw: None };
-            let c = classify(&idx, &seen, &f, &mut Scratch::default(), Some(0.15));
-            match (call(&c.hits, idx.genomes, &idx.group_of, c.minimizers, 0.15), c.rescued) {
+            let c = classify(&idx, &seen, &f, &mut Scratch::default(), 0.15, true);
+            assert_eq!(c.strict, call(&c.hits, idx.genomes, &idx.group_of, c.minimizers, 0.15));
+            match (c.strict, c.rescued) {
                 (Some(_), Some(_)) => panic!("rescue runs only on unassigned fragments"),
                 (Some((g, _)), None) => (strict += 1, wrong += (g != 0) as i32),
                 (None, Some((g, _))) => (rescued += 1, wrong += (g != 0) as i32),
                 (None, None) => ((), ()),
             };
             // without --rescue nothing is rescued
-            assert!(classify(&idx, &seen, &f, &mut Scratch::default(), None).rescued.is_none());
+            assert!(classify(&idx, &seen, &f, &mut Scratch::default(), 0.15, false).rescued.is_none());
         }
         assert_eq!(wrong, 0);
         assert!(strict > 0 && rescued > 0, "strict {strict}, rescued {rescued}");

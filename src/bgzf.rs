@@ -52,6 +52,10 @@ fn inflate(block: &[u8]) -> Res<Vec<u8>> {
     }
     let crc = u32::from_le_bytes(block[n - 8..n - 4].try_into().unwrap());
     let isize = u32::from_le_bytes(block[n - 4..].try_into().unwrap()) as usize;
+    // BGZF blocks hold at most 64 KB: a larger size is corruption, not a reason to allocate it
+    if isize > 1 << 16 {
+        return Err("corrupt BGZF block (input size over 64 KB)".into());
+    }
     let mut out = Vec::with_capacity(isize);
     let mut d = Decompress::new(false);
     let status = d.decompress_vec(&block[12 + xlen..n - 8], &mut out, FlushDecompress::Finish)?;
@@ -191,6 +195,13 @@ pub mod tests {
         bad[second + 30] ^= 0x55;
         std::fs::write(&path, &bad).unwrap();
         assert!(BgzfReader::open(&path, 2).unwrap().read_to_end(&mut Vec::new()).is_err());
+        // an input size over 64 KB is refused, not allocated
+        let mut big = file.clone();
+        let end = u16::from_le_bytes([file[16], file[17]]) as usize + 1;
+        big[end - 4..end].copy_from_slice(&u32::MAX.to_le_bytes());
+        std::fs::write(&path, &big).unwrap();
+        let err = BgzfReader::open(&path, 2).unwrap().read_to_end(&mut Vec::new()).unwrap_err();
+        assert!(err.to_string().contains("over 64 KB"), "{err}");
         // plain gzip is not BGZF
         let mut e = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
         e.write_all(&data[..1000]).unwrap();

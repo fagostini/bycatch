@@ -12,7 +12,8 @@ The reference set may mix genomes from a few kb (phiX, mitochondria) to 3 Gb.
 Sequence that two or more genomes have in common is recognised and never counts as evidence.
 
 Performance figures, caveats, limits and ways to scale are in
-[PERFORMANCE.md](PERFORMANCE.md).
+[PERFORMANCE.md](PERFORMANCE.md). How build and scan costs grow, up to 121.6 Gb of genomes
+and 1 B read pairs, is in [bench/scaling](bench/scaling/README.md).
 
 **Contents:** [Quick start](#quick-start) · [Code layout](#code-layout) ·
 [How it works](METHOD.md) · [Output files](OUTPUT.md)
@@ -20,7 +21,9 @@ Performance figures, caveats, limits and ways to scale are in
 ## Quick start
 
 ```bash
-cargo build --release
+cargo install bycatch                                       # from crates.io, once published
+cargo install --git https://github.com/fagostini/bycatch    # latest main
+cargo build --release                                       # from a clone
 ```
 
 Write a genome list, one organism per line: `name<TAB>fasta_path`. FASTA files may

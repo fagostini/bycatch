@@ -1,0 +1,25 @@
+tool	step	genome_gb	repeats	wall_s	peak_rss_gb	pairs_per_s	note
+bycatch	S0	0.16	3	15.98	0.28	625782.23	
+bycatch	S1	0.44	3	15.77	0.54	634115.41	
+bycatch	S2	1.64	3	17.29	1.63	578369.00	
+bycatch	S3	4.74	3	13.21	3.04	757002.27	
+bycatch	S4	12.72	3	12.01	6.11	832639.47	
+bycatch	S5	31.50	3	13.76	13.49	726744.19	
+bycatch	S6	62.31	3	14.02	22.33	713266.76	
+bycatch	S7	121.63	3	14.80	40.03	675675.68	
+deacon	S0	0.16	3	5.48	0.31	1824817.52	
+deacon	S1	0.44	3	5.89	0.59	1697792.87	
+deacon	S2	1.64	3	7.44	2.28	1344086.02	
+deacon	S3	4.74	3	10.49	9.04	953288.85	
+deacon	S4	12.72	3	17.40	18.04	574712.64	
+deacon	S5	31.50	0	None	None	None	out of memory (56 GB cap, exit 143)
+deacon	S6	62.31	0	None	None	None	stopped at an earlier step
+deacon	S7	121.63	0	None	None	None	stopped at an earlier step
+kunpeng	S0	0.16	3	12.64	0.95	791139.24	
+kunpeng	S1	0.44	3	12.39	0.96	807102.50	
+kunpeng	S2	1.64	3	15.60	2.77	641025.64	
+kunpeng	S3	4.74	3	22.79	10.63	438788.94	
+kunpeng	S4	12.72	3	21.25	10.69	470588.24	
+kunpeng	S5	31.50	0	None	None	None	projected disk 156 GB, free 171 GB
+kunpeng	S6	62.31	0	None	None	None	stopped at an earlier step
+kunpeng	S7	121.63	0	None	None	None	stopped at an earlier step
