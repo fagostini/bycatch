@@ -366,7 +366,23 @@ fn build_runs(genomes: &[Genome], tmp: &[String], jobs: usize, w: usize) -> Res<
 /// k-mer coming from two sources is in two genomes and becomes `SHARED`, or their
 /// group's id if both are in one group; one from a single source keeps its id.
 /// `totals`: minimizers per organism genome.
-fn merge(mut runs: Vec<Box<dyn Source + '_>>, labels: &Labels, totals: &[u64], window: usize, out: &str) -> Res<()> {
+/// Writes `<out>.part.*`, then renames them over `<out>.*`: an index being read (by `add`,
+/// `repack` or a running scan, through its memory map) keeps its old files until it closes.
+fn merge(runs: Vec<Box<dyn Source + '_>>, labels: &Labels, totals: &[u64], window: usize, out: &str) -> Res<()> {
+    let part = format!("{out}.part");
+    let result = write_index(runs, labels, totals, window, &part);
+    for ext in ["kmers", "table", "meta"] {
+        let (from, to) = (format!("{part}.{ext}"), format!("{out}.{ext}"));
+        if result.is_ok() {
+            fs::rename(&from, &to).map_err(|e| format!("{to}: {e}"))?;
+        } else {
+            let _ = fs::remove_file(&from);
+        }
+    }
+    result
+}
+
+fn write_index(mut runs: Vec<Box<dyn Source + '_>>, labels: &Labels, totals: &[u64], window: usize, out: &str) -> Res<()> {
     let names = &labels.names;
     let mut heap = BinaryHeap::new();
     let mut ids = vec![0u16; runs.len()];
