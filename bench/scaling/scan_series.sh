@@ -11,7 +11,7 @@
 source "$(dirname "$0")/common.sh"
 SET=${1:?usage: scan_series.sh rnaseq|16s}
 X=$WORK/idx; SC=$WORK/scratch; D=$WORK/reads/$SET
-stage build_S3 && ! stage build_S4 || { log "ERROR: $X must hold the S3 indexes"; exit 1; }
+[ "$(cat "$X/step" 2>/dev/null)" = S3 ] || { log "ERROR: $X must hold the S3 indexes"; exit 1; }
 B=$(awk -F'\t' -v s="$SET" '$1==s{print $3}' "$P/reads.tsv")
 [ -s "$TM/hwinfo_scan.tsv" ] || bash "$P/../hwinfo.sh" > "$TM/hwinfo_scan.tsv"
 host=hsapiens
@@ -49,9 +49,13 @@ run() {  # tool n src threads rep
     IN=$(for i in $(seq $(( n / B ))); do echo "$D/base_R1.fastq.gz $D/base_R2.fastq.gz"; done)
     [ $(( n % B )) = 0 ] || IN="$IN $D/cut$(( n % B ))_R1.fastq.gz $D/cut$(( n % B ))_R2.fastq.gz"
   fi
-  if [ "$tool" = kunpeng ] && [ "$n" -gt 100000000 ]; then  # its chunk files grow with N: project from 100 M
-    local p100; p100=$(cat "$TM/scan_kunpeng_${SET}_100000000_"*_t16_r1.peakdisk 2>/dev/null | head -1)
-    local need=$(( ${p100:-0} / 1073741824 * n / 100000000 + 1 ))
+  if [ "$tool" = kunpeng ] && [ "$n" -gt 10000000 ]; then  # its chunk files grow with N: project from the largest N run so far
+    local f m=0 pk=0 k
+    for f in "$TM"/scan_kunpeng_${SET}_*_t16_r1.peakdisk; do
+      [ -e "$f" ] || continue; k=${f#*_kunpeng_${SET}_}; k=${k%%_*}
+      [ "$k" -lt "$n" ] && [ "$k" -gt "$m" ] && { m=$k; pk=$(cat "$f"); }
+    done
+    local need=$(( m > 0 ? pk / 1073741824 * n / m + 1 : 0 ))
     if [ $(( $(free_gb) - need )) -lt 20 ]; then
       echo "projected disk $need GB, free $(free_gb) GB" > "$TM/$name.skipped"; touch "$TM/stop_scan_kunpeng_$SET"; return 0
     fi
@@ -78,12 +82,13 @@ for n in 1000 10000000 30000000 100000000 300000000 1000000000; do
   [ $n -le 100000000 ] && reps="1 2 3" || reps=1
   [ $n -le "$B" ] && src=file || src=fifo
   for tool in bycatch bycatch50 deacon kunpeng; do
+    want $tool || continue
     for r in $reps; do [ $n = 1000 ] && [ $r != 1 ] && continue; run $tool $n $src 16 $r; done
   done
   if [ "$SET" = rnaseq ] && { [ $n = 10000000 ] || [ $n = 100000000 ]; }; then
-    for tool in bycatch bycatch50 deacon; do run $tool $n fifo 16 1; done   # pipe vs file control
+    for tool in bycatch bycatch50 deacon; do want $tool && run $tool $n fifo 16 1; done   # pipe vs file control
   fi
 done
-for t in 1 4 8; do run bycatch 10000000 file $t 1; done
+want bycatch && for t in 1 4 8; do run bycatch 10000000 file $t 1; done
 rm -rf "$SC"
 done_stage "scan_$SET"

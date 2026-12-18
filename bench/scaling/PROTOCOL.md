@@ -105,7 +105,7 @@ Notes:
 
 - Every build and scan runs under `systemd-run --user --scope -p MemoryMax=56G -p MemorySwapMax=0`, so a run that outgrows RAM is killed (exit 137) instead of swapping.
 - A build is skipped when its projected peak disk would leave less than 20 GB free. The projection is the tool's peak disk at its last step, scaled by genome bases.
-- A Kun-peng scan above 100 M pairs is skipped on the same rule, scaled from its peak at 100 M. Its chunk files and per-read output grow with N.
+- A Kun-peng scan above 100 M pairs is skipped on the same rule, scaled from its peak at 100 M. Its chunk files and per-read output grow with N. (Changed: see deviation 3.)
 - A skip, an out-of-memory kill or any failure is a result. It is reported as "did not fit" with its cause, and that tool is not run at larger steps or larger N.
 
 ## Outputs
@@ -131,4 +131,8 @@ Raw `.time` files, indexes and reads stay in `WORK` and are deleted after stage 
 
 ## Deviations
 
-None yet.
+1. **Kun-peng builds were empty; Kun-peng rerun (2026-12-17/18).** `common.sh` did not export `WORK`, so inside the timed `bash -c build_kp` the taxonomy path was `/taxdump`. `kun_peng build-db` panicked ("names.dmp not found"), and the function's final `rm` returned 0, so every Kun-peng index held only `seqid2taxid.map` and every Kun-peng scan failed in 0.02 s. Fixes: `WORK` is exported, both build functions run with `set -e`, and a `TOOLS=` variable reruns one tool without touching the others' times. `scan_series.sh` checks a `step` file in the index folder instead of the stage markers, so it can run again after S7. All Kun-peng builds and scans were rerun; bycatch and deacon results are from the first run and were not touched.
+2. **Kun-peng index size (2026-12-17).** The size leaves out `taxonomy/`, hard links to the NCBI dump that `build-db` reads; it counts the `*.k2d` files and `seqid2taxid.map`. Peak disk still counts them.
+3. **Kun-peng scan disk projection (2026-12-18).** The rule projected from 100 M pairs only, so the 100 M runs started unchecked. The RNA-seq run failed after 4 min (exit 1) and the 16S run filled the disk and aborted. Kun-peng's chunk files take about 1.4 GB per million RNA-seq pairs and 2.9 GB per million 16S pairs. Now every Kun-peng scan above 10 M pairs is projected from the largest N already run, with the same 20 GB margin. Both failed runs were discarded and the 100 M runs were then skipped on the projection: 141 GB (RNA-seq) and 287 GB (16S), with 138 GB free.
+4. **Out of memory is exit 137 or 143 (2026-12-18).** Under `systemd-run --scope` the kernel kills the largest process (SIGKILL) and systemd then stops the scope with SIGTERM, so `/usr/bin/time` can report either. deacon's S5 build ended with 143; the kernel log shows the cgroup at its 56 GB limit. The summary reports both codes as out of memory.
+5. **Checks not done as written.** Reports were written to the scratch folder and replaced by the next run, so "identical across repeats" was checked only through the fragment count, which equals N in every bycatch run. bycatch's S0 builds (2 s) ended before the first 5 s disk poll, so S0 has no peak disk.

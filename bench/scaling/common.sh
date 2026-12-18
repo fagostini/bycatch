@@ -2,11 +2,14 @@
 set -euo pipefail
 export LC_ALL=C   # decimal points in printf/awk/sort, whatever the user's locale
 P=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)        # bench/scaling
-WORK=${WORK:-/var/tmp/bench_scaling}
+export WORK=${WORK:-/var/tmp/bench_scaling}   # exported: guard() runs bash -c functions that use it
 mkdir -p "$WORK"/{stages,logs}
 export PATH="$WORK/bin:$WORK/env/bin:$PATH"
 G=$P/genomes.tsv
 STEPS="S0 S1 S2 S3 S4 S5 S6 S7"
+# TOOLS: the tools to run (default all); a rerun of one tool keeps the others' times
+TOOLS=${TOOLS:-bycatch deacon kunpeng}
+want() { [[ " $TOOLS " == *" ${1%50} "* ]]; }   # bycatch50 is bycatch
 log() { echo "$(date +%T) $*"; }
 # A step is done only when its marker exists; the marker is written last
 stage() { [ -e "$WORK/stages/$1.done" ]; }

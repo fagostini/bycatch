@@ -50,7 +50,8 @@ def why(times, stem):
             return open(p).read().strip()
     for p in sorted(glob.glob(os.path.join(times, f"{stem}_r*.failed"))):
         e = open(p).read().strip()
-        return "out of memory (56 GB cap)" if e == "exit 137" else f"failed ({e})"
+        # the OOM killer sends SIGKILL (137); systemd then stops the rest of the scope with SIGTERM (143)
+        return f"out of memory (56 GB cap, {e})" if e in ("exit 137", "exit 143") else f"failed ({e})"
     return ""
 
 
@@ -210,13 +211,13 @@ def svg(build, scan, path):
             ax.spines[s].set_visible(False)
         ax.set_xlabel(xl); ax.set_ylabel(yl); ax.set_title(title, loc="left", color=INK, fontsize=10)
 
-    def series(ax, pts, t, dashed=False):
+    def series(ax, pts, t, dashed=False, label=None):
         if not pts:
             return
         xs, ys = zip(*sorted(pts))
         ax.plot(xs, ys, color=COLOR[t], linewidth=2, linestyle="--" if dashed else "-", marker="o", markersize=4,
                 markeredgecolor="white", markeredgewidth=1)
-        ax.annotate(LABEL[t], (xs[-1], ys[-1]), xytext=(4, 0), textcoords="offset points", va="center",
+        ax.annotate(label or LABEL[t], (xs[-1], ys[-1]), xytext=(4, 0), textcoords="offset points", va="center",
                     color=INK2, fontsize=8)
 
     ax = axes[0]
@@ -225,7 +226,8 @@ def svg(build, scan, path):
     style(ax, "genome size (Gb)", "build wall time (s)", "Index build")
     for ax, st in zip(axes[1:], sets):
         for t in SCAN_TOOLS:
-            series(ax, list(main_series(scan, st, t).items()), t, dashed=t == "bycatch50")
+            series(ax, list(main_series(scan, st, t).items()), t, dashed=t == "bycatch50",
+                   label="bycatch --every 1" if t == "bycatch" else None)
         style(ax, "read pairs", "scan wall time (s)", f"Scan, {'16S amplicon' if st == '16s' else 'human RNA-seq'}")
     fig.tight_layout()
     fig.savefig(path)
@@ -280,7 +282,7 @@ def selftest():
     b = rows("build_scaling.tsv")
     assert b[1][:5] == ["bycatch", "S0", "1.00", "3", "10.00"], b[1]
     assert b[4][-1] == "projected disk 900 GB, free 200 GB", b[4]
-    assert b[5][-1] == "out of memory (56 GB cap)", b[5]
+    assert b[5][-1] == "out of memory (56 GB cap, exit 137)", b[5]
     sc = {(r[1], r[2], r[3]): r for r in rows("scan_scaling.tsv")[1:]}
     assert sc[("bycatch", "10000000", "file")][11] == "1000000.00", sc[("bycatch", "10000000", "file")]
     assert sc[("bycatch", "1000000000", "fifo")][-1] == "read [999] pairs, expected 1000000000"

@@ -15,8 +15,9 @@ X=$WORK/idx; SC=$WORK/scratch
 R1=$WORK/reads/rnaseq/cut10000000_R1.fastq.gz; R2=${R1/_R1/_R2}
 [ -s "$R2" ] || { log "ERROR: $R2 missing: run fetch_reads.sh first"; exit 1; }
 rm -rf "$X" "$SC"; mkdir -p "$X" "$SC"
-rm -f "$TM"/*_${S}_r* "$TM"/*_${S}.skipped "$TM"/info_*_$S.txt
+for t in $TOOLS; do rm -f "$TM"/*_${t}_${S}_r* "$TM"/*_${t}_${S}.skipped "$TM"/info_${t}_$S.txt; done
 upto "$S" > "$X/genomes.list"
+echo "$S" > "$X/step"   # scan_series.sh checks that $X holds S3
 BP=$(awk -F'\t' 'NR==FNR{b[$1]=$3; next} {s+=b[$1]} END{printf "%.0f", s}' "$P/genome_sizes.tsv" "$X/genomes.list")
 log "$S: $(wc -l < "$X/genomes.list") genomes, $BP bp"
 case $S in S0|S1|S2|S3) REPS=3 ;; *) REPS=1 ;; esac
@@ -36,7 +37,7 @@ fits() {  # tool: false (and the tool stopped) when it stopped earlier or the pr
 }
 
 # --- bycatch -----------------------------------------------------------------------------------------
-if fits bycatch; then
+if want bycatch && fits bycatch; then
   for r in $(seq $REPS); do
     rm -f "$X"/bc.*
     guard "build_bycatch_${S}_r$r" bycatch "$X/bc.*" bycatch build "$X/genomes.list" --out "$X/bc" --jobs 4
@@ -48,6 +49,7 @@ fi
 
 # --- deacon: one index, the union of every genome's index --------------------------------------------
 build_dc() {
+  set -e   # a failed step must fail the run, not hide behind the final rm
   local d=$X/dc name fa
   rm -rf "$d"; mkdir -p "$d"
   while IFS=$'\t' read -r name fa; do deacon index build -q -t 16 -o "$d/$name.idx" "$fa"; done < "$X/genomes.list"
@@ -55,7 +57,7 @@ build_dc() {
   rm -rf "$d"
 }
 export -f build_dc; export X
-if fits deacon; then
+if want deacon && fits deacon; then
   for r in $(seq $REPS); do
     guard "build_deacon_${S}_r$r" deacon "$X/dc $X/dc.idx" bash -c build_dc
     [ -e "$TM/stop_deacon" ] && break
@@ -66,6 +68,7 @@ fi
 # --- Kun-peng: native build (add-library + build-db) ---------------------------------------------------
 # Untimed preparation: Kraken-style headers (>name_k|kraken:taxid|T) in a gz copy of each genome.
 build_kp() {
+  set -e   # a failed step must fail the run, not hide behind the final rm
   rm -rf "$X/kp"; mkdir -p "$X/kp/library" "$X/kp/taxonomy"
   cp -l "$WORK"/taxdump/{nodes,names}.dmp "$X/kp/taxonomy/"
   kun_peng add-library --db "$X/kp" -i "$X/kp_in" > "$X/kp_build.log" 2>&1
@@ -73,7 +76,7 @@ build_kp() {
   rm -rf "$X/kp/library"
 }
 export -f build_kp
-if fits kunpeng; then
+if want kunpeng && fits kunpeng; then
   mkdir -p "$X/kp_in"
   while IFS=$'\t' read -r name fa; do
     t=$(awk -F'\t' -v n="$name" '$1==n{print $4}' "$G")
@@ -82,13 +85,13 @@ if fits kunpeng; then
   for r in $(seq $REPS); do
     guard "build_kunpeng_${S}_r$r" kunpeng "$X/kp $X/kp_in" bash -c build_kp
     [ -e "$TM/stop_kunpeng" ] && break
-    du -cb "$X/kp" | tail -1 | cut -f1 > "$TM/build_kunpeng_${S}_r$r.size"
+    du -cb --exclude=taxonomy "$X/kp" | tail -1 | cut -f1 > "$TM/build_kunpeng_${S}_r$r.size"   # taxonomy/: hard links to the NCBI dump, not index
   done
   rm -rf "$X/kp_in"
 fi
 
 # --- scan vs index size: the 10 M-pair RNA-seq cut, 16 threads, warm cache ------------------------------
-for tool in bycatch deacon kunpeng; do
+for tool in $TOOLS; do
   [ -e "$TM/build_${tool}_${S}_r1.failed" ] || [ -e "$TM/build_${tool}_${S}.skipped" ] || [ ! -e "$TM/build_${tool}_${S}_r1.time" ] && continue
   for r in 1 2 3; do
     rm -rf "$SC"; mkdir -p "$SC"
