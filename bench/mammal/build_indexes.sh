@@ -18,7 +18,8 @@ awk -F'\t' -v h="$H" -v w="$WORK" '/^#/ || $1=="name"{next} ($3=="host" && $1==h
 awk -F'\t' '{print $1 "\t" $3 ($4=="in_panel" ? "\tBacteria" : "")}' "$X/panel.tsv" > "$X/genomes.list"  # bycatch
 cut -f1,2 "$X/panel.tsv" > "$X/panel_taxids.tsv"
 awk -F'\t' '$4=="in_panel"{print $1}' "$X/panel.tsv" > "$X/bacteria.txt"   # converters' --bacteria
-[ "$(wc -l < "$X/panel.tsv")" -eq 47 ] || { log "ERROR: panel has $(wc -l < "$X/panel.tsv") rows, expected 47"; exit 1; }
+n=$(awk -F'\t' '/^#/ || $1=="name"{next} $3=="in_panel" || $3=="footnote"{k++} END{print k+1}' "$G")   # 47 for genomes.tsv
+[ "$(wc -l < "$X/panel.tsv")" -eq "$n" ] || { log "ERROR: panel has $(wc -l < "$X/panel.tsv") rows, expected $n"; exit 1; }
 
 T() {  # name paths cmd...: time one build, poll the peak total size of paths (a space-separated glob list)
   local name=$1 dir=$2; shift 2

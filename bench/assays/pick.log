@@ -1,0 +1,183 @@
+blank	PRJNA785930	SRR17119296	OK
+blank	PRJNA1163403	SRR30751795	OK
+blank	PRJNA1022793	SRR26499253	modal length 101
+blank	PRJNA1022793	SRR26499254	modal length 101
+blank	PRJNA1022793	SRR26499255	modal length 101
+blank	PRJNA1022793	SRR26499256	modal length 101
+blank	PRJNA1022793	SRR26499257	modal length 101
+blank	PRJNA1064226	SRR27537819	OK
+rna_pool	rpickettii	SRR13132132	OK
+rna_pool	bdiazoefficiens	SRR8955127	OK
+rna_pool	dacidovorans	SRR8529673	OK
+rna_pool	spaucimobilis	-	none
+rna_pool	mextorquens	ERR2822809	OK
+rna_pool	bcepacia	SRR18290884	modal length 65
+rna_pool	bcepacia	SRR18290885	modal length 65
+rna_pool	bcepacia	SRR18290886	modal length 65
+rna_pool	bcepacia	SRR18290887	modal length 65
+rna_pool	bcepacia	SRR18290888	modal length 65
+rna_pool	bcepacia	SRR18290889	modal length 65
+rna_pool	bcepacia	SRR35900972	OK
+rna_pool	abaumannii	DRR317626	OK
+rna_pool	paeruginosa	DRR623698	OK
+rna_pool	smaltophilia	DRR1057443	OK
+rna_pool	axylosoxidans	SRR11997689	modal length 93
+rna_pool	axylosoxidans	SRR11997690	R2 length 93
+rna_pool	axylosoxidans	SRR11997691	R2 length 93
+rna_pool	axylosoxidans	SRR11997692	R2 length 93
+rna_pool	axylosoxidans	SRR11997693	R2 length 93
+rna_pool	axylosoxidans	SRR11997694	R2 length 93
+rna_pool	axylosoxidans	SRR11997695	R2 length 93
+rna_pool	axylosoxidans	SRR11997696	modal length 93
+rna_pool	axylosoxidans	SRR11997697	modal length 93
+rna_pool	axylosoxidans	SRR11997698	modal length 93
+rna_pool	axylosoxidans	SRR11997699	R2 length 93
+rna_pool	axylosoxidans	SRR11997700	modal length 93
+rna_pool	axylosoxidans	SRR11997701	R2 length 93
+rna_pool	axylosoxidans	SRR11997702	modal length 93
+rna_pool	axylosoxidans	SRR11997703	modal length 93
+rna_pool	axylosoxidans	-	none
+rna_pool	cmetallidurans	SRR11696410	OK
+rna_pool	bdiminuta	SRR22033453	OK
+rna_pool	cvibrioides	SRR4076701	modal length 75
+rna_pool	cvibrioides	SRR4076702	modal length 75
+rna_pool	cvibrioides	SRR4076703	modal length 75
+rna_pool	cvibrioides	SRR4076704	modal length 75
+rna_pool	cvibrioides	SRR6914603	OK
+rna_pool	hseropedicae	ERR2259356	OK
+rna_pool	cacnes	ERR10787787	OK
+rna_pool	sepidermidis	DRR286259	modal length 76
+rna_pool	sepidermidis	DRR286260	modal length 76
+rna_pool	sepidermidis	ERR1337995	OK
+rna_pool	camycolatum	-	none
+rna_pool	mluteus	SRR5307603	OK
+rna_pool	smitis	SRR7769049	OK
+rna_pool	mosloensis	-	none
+rna_pool	mhyorhinis	SRR24962510	modal length 38
+rna_pool	mhyorhinis	SRR24962511	modal length 38
+rna_pool	mhyorhinis	SRR24962512	modal length 38
+rna_pool	mhyorhinis	SRR24962515	modal length 38
+rna_pool	mhyorhinis	SRR24962516	modal length 38
+rna_pool	mhyorhinis	SRR24962518	modal length 38
+rna_pool	mhyorhinis	SRR24962520	modal length 38
+rna_pool	mhyorhinis	-	none
+rna_pool	mfermentans	-	none
+rna_pool	morale	-	none
+rna_pool	marginini	-	none
+rna_pool	alaidlawii	-	none
+rna_pool	mhominis	-	none
+rna_pool	hhepaticus	-	none
+rna_pool	lmurinus	SRR26713012	OK
+rna_pool	mintestinale	-	none
+rna_pool	lreuteri	SRR3218562	OK
+rna_pool	ljohnsonii	SRR9001435	OK
+rna_pool	rpneumotropicus	-	none
+rna_pool	cbovis	-	none
+rna_pool	btheta	ERR6366637	modal length 50
+rna_pool	btheta	ERR6366640	modal length 50
+rna_pool	btheta	ERR6366768	modal length 50
+rna_pool	btheta	ERR6367012	read error
+rna_pool	btheta	ERR6367014	read error
+rna_pool	btheta	ERR6367015	read error
+rna_pool	btheta	ERR6377057	read error
+rna_pool	btheta	ERR6377061	read error
+rna_pool	btheta	ERR6377140	read error
+rna_pool	btheta	ERR6377146	read error
+rna_pool	btheta	ERR6379263	modal length 50
+rna_pool	btheta	SRR5973480	not two mate files
+rna_pool	btheta	SRR5973481	not two mate files
+rna_pool	btheta	SRR5973482	not two mate files
+rna_pool	btheta	SRR5973483	not two mate files
+rna_pool	btheta	-	none
+rna_pool	amuciniphila	ERR6366294	modal length 50
+rna_pool	amuciniphila	ERR6366295	modal length 50
+rna_pool	amuciniphila	ERR6366389	modal length 50
+rna_pool	amuciniphila	ERR6366391	read error
+rna_pool	amuciniphila	ERR6366392	modal length 50
+rna_pool	amuciniphila	ERR6377042	OK
+rna_pool	ecoli	DRR023050	OK
+rna_pool	saureus	DRR213609	OK
+rna_pool	kpneumoniae	DRR532171	OK
+rna_pool	efaecalis	DRR1237396	read error
+rna_pool	efaecalis	DRR1237397	OK
+rna_pool	bsubtilis	DRR139003	OK
+rna_pool	hinfluenzae	ERR752901	OK
+rna_pool	cperfringens	DRR541709	modal length 51
+rna_pool	cperfringens	DRR541710	modal length 51
+rna_pool	cperfringens	DRR541712	modal length 51
+rna_pool	cperfringens	DRR541714	modal length 51
+rna_pool	cperfringens	DRR541716	modal length 51
+rna_pool	cperfringens	DRR541717	modal length 51
+rna_pool	cperfringens	DRR541722	modal length 51
+rna_pool	cperfringens	DRR541724	modal length 51
+rna_pool	cperfringens	DRR541730	modal length 51
+rna_pool	cperfringens	DRR541731	modal length 51
+rna_pool	cperfringens	DRR541732	modal length 51
+rna_pool	cperfringens	DRR541737	modal length 51
+rna_pool	cperfringens	DRR541740	modal length 51
+rna_pool	cperfringens	DRR541742	modal length 51
+rna_pool	cperfringens	SRR2096526	OK
+rna_pool	mtuberculosis	DRR138919	OK
+rna_pool	spyogenes	DRR035419	OK
+myco	PRJNA1166329	SRR30825886	BPH-1, Mh5	OK
+myco	PRJNA1166329	SRR30825887	BPH-1, Mh4	OK
+myco	PRJNA1166329	SRR30825888	BPH-1, Mh3	OK
+myco	PRJNA1166329	SRR30825889	BPH-1, Mh2	OK
+myco	PRJNA1166329	SRR30825890	BPH-1, Mh1	OK
+myco	PRJNA1166329	SRR30825891	BPH-1, Mock5	OK
+myco	PRJNA1166329	SRR30825892	BPH-1, Mock4	OK
+myco	PRJNA1166329	SRR30825893	BPH-1, Mock3	OK
+myco	PRJNA1166329	SRR30825894	BPH-1, Mock2	OK
+myco	PRJNA1166329	SRR30825895	BPH-1, Mock1	OK
+myco	PRJNA742024	SRR14931013	HeLaMp rep 1	OK
+myco	PRJNA742024	SRR14931014	HeLaMp rep 2	OK
+myco	PRJNA742024	SRR14931011	HeLaG371 rep 1	OK
+myco	PRJNA742024	SRR14931012	HeLaG372 rep 2	OK
+myco	PRJNA742024	SRR14931015	HeLaPBS rep 1	OK
+myco	PRJNA742024	SRR14931016	HeLaPBS rep 2	OK
+16s_blank	PRJNA596776	SRR12542252	read error
+16s_blank	PRJNA596776	SRR12542254	read error
+16s_blank	PRJNA596776	SRR12542257	read error
+16s_blank	PRJNA596776	SRR12542260	read error
+16s_blank	PRJNA596776	SRR12542261	read error
+16s_blank	PRJNA596776	SRR12542267	read error
+16s_blank	PRJNA596776	SRR12542268	read error
+16s_blank	PRJNA596776	SRR12542271	OK
+16s_blank	PRJNA596776	SRR12542272	OK
+16s_blank	PRJNA596776	SRR12542273	OK
+mock	PRJEB51496	ERR9453539	ZymoBIOMICS Microbial Community Standard 1	16S primer in 1% of R1
+mock	PRJEB51496	ERR9454311	ZymoBIOMICS Microbial Community Standard 1	16S primer in 1% of R1
+mock	PRJEB51496	ERR9454409	ZymoBIOMICS Microbial Community Standard 2	16S primer in 2% of R1
+mock	PRJEB51496	ERR9454410	ZymoBIOMICS Microbial Community Standard 2	16S primer in 3% of R1
+mock	PRJEB51496	ERR9454412	ZymoBIOMICS Microbial Community Standard 3	16S primer in 1% of R1
+mock	PRJEB51496	ERR9454413	ZymoBIOMICS Microbial Community Standard 3	read error
+mock	PRJEB51496	ERR9454415	ZymoBIOMICS Microbial Community Standard 4	read error
+mock	PRJEB51496	ERR9454417	ZymoBIOMICS Microbial Community Standard 4	read error
+mock	PRJEB64217	ERR11685738	ZymoBIOMICS_Microbial_Community	read error
+mock	PRJEB64217	ERR11685742	ZymoBIOMICS_Microbial_Community	read error
+mock	PRJEB64217	ERR11685744	ZymoBIOMICS_Microbial_Community	read error
+mock	PRJEB64217	ERR11685965	ZymoBIOMICS_Microbial_Community	read error
+mock	PRJEB64217	ERR11685971	ZymoBIOMICS_Microbial_Community	16S primer in 0% of R1
+mock	PRJEB64217	ERR11685973	ZymoBIOMICS_Microbial_Community	16S primer in 0% of R1
+mock	PRJEB64217	ERR11686100	ZymoBIOMICS_Microbial_Community	OK
+mock	PRJEB64217	ERR11686127	ZymoBIOMICS_Microbial_Community	16S primer in 0% of R1
+mock	PRJEB64217	ERR11686210	ZymoBIOMICS_Microbial_Community	16S primer in 0% of R1
+mock	PRJEB64217	ERR11686212	ZymoBIOMICS_Microbial_Community	16S primer in 0% of R1
+mock	PRJEB67827	ERR14121472	472-BiomPsy-901, ZymoBiomics mock D6300, 10^8�cells, Z_S_z	OK
+mock	PRJEB67827	ERR14121475	475-BiomPsy-904, ZymoBiomics mock D6300, 10^8�cells, Q_T_z	OK
+mock	PRJEB67827	ERR14121476	476-BiomPsy-905, ZymoBiomics mock D6300, 10^8�cells, Z_S_q	OK
+mock	PRJEB73593	ERR12736122	ZymoBIOMICS_D6300	16S primer in 0% of R1
+mock	PRJEB73593	ERR12736123	ZymoBIOMICS_D6300	OK
+mock	PRJEB73593	ERR12736124	ZymoBIOMICS_D6300	16S primer in 0% of R1
+mock	PRJEB73593	ERR12736125	ZymoBIOMICS_D6300	read error
+mock	PRJEB73593	ERR14847100	ZymoBIOMICS_D6300	OK
+mock	PRJEB73593	ERR14847101	ZymoBIOMICS_D6300	R2 length None
+mock	PRJNA542488	SRR9045332	Zymo_microbial_community_standard_2	16S primer in 0% of R1
+mock	PRJNA542488	SRR9045358	Zymo_microbial_community_standard_3	read error
+mock	PRJNA542488	SRR9045467	Zymo_microbial_community_standard_7	read error
+mock	PRJNA658576	SRR14421020	ZymoBIOMICS Microbial Community Standard	read error
+mock	PRJNA658576	SRR14421022	ZymoBIOMICS Microbial Community Standard	read error
+mock	PRJNA762081	SRR16961581	Metagenome sample from synthetic metagenome: ZymoBIOMICS Microbial Community Standard (cat. D6300)	read error
+mock	PRJNA762081	SRR16961582	Metagenome sample from synthetic metagenome: ZymoBIOMICS Microbial Community Standard (cat. D6300)	OK
+mock	PRJNA762081	SRR16961583	Metagenome sample from synthetic metagenome: ZymoBIOMICS Microbial Community Standard (cat. D6300)	OK
+spike_phix	10847	ERR266411	OK
