@@ -1,7 +1,7 @@
 //! Many samples of one sequencing run: a report per sample, a samples × organisms
 //! matrix, flags that compare each sample with the rest of the run, and MultiQC files.
 use crate::index::Index;
-use crate::scan::{host_id, scan_sample, Opts, Report, SPECIAL};
+use crate::scan::{host_id, is_host, scan_sample, Opts, Report, C_ADAPTER, C_UNMATCHED, SPECIAL};
 use crate::Res;
 use std::fs;
 use std::io::{BufWriter, Write};
@@ -23,6 +23,10 @@ fn read_list(path: &str) -> Res<Vec<Sample>> {
         let f: Vec<&str> = line.split('\t').map(str::trim).collect();
         if !(3..=4).contains(&f.len()) || f[..3].iter().any(|x| x.is_empty()) {
             return Err(format!("{path}: expected sample<TAB>lane<TAB>R1[<TAB>R2], got '{line}'").into());
+        }
+        // checked before any scan: they name the output file <out>.<sample>.<lane>.tsv
+        if f[..2].iter().any(|x| x.contains('/')) {
+            return Err(format!("{path}: '/' in sample or lane name: '{line}'").into());
         }
         if samples.iter().any(|s| s.name == f[0] && s.lane == f[1]) {
             return Err(format!("{path}: sample '{}' lane '{}' listed twice", f[0], f[1]).into());
@@ -142,12 +146,17 @@ fn top_columns(rows: &[(String, &Report)], cols: Vec<Column>, other: &str) -> Ve
     out
 }
 
+/// Text inside a single-quoted YAML string: a quote is written twice.
+fn yaml(s: &str) -> String {
+    s.replace('\'', "''")
+}
+
 /// `# categories:` block. Every category gets a name: MultiQC 1.35 crashes on an empty one.
 fn write_categories(w: &mut impl Write, cats: &[(Column, &str)]) -> Res<()> {
     writeln!(w, "# categories:")?;
     for ((key, name, _), color) in cats {
-        writeln!(w, "#     {key}:")?;
-        writeln!(w, "#         name: '{name}'")?;
+        writeln!(w, "#     '{}':", yaml(key))?;
+        writeln!(w, "#         name: '{}'", yaml(name))?;
         writeln!(w, "#         color: '{color}'")?;
     }
     Ok(())
@@ -206,7 +215,7 @@ pub fn write_mqc(prefix: &str, idx: &Index, rows: &[(String, &Report)]) -> Res<(
 
     // MultiQC orders custom sections by id: bycatch, bycatch_contaminants, bycatch_flags
     let contaminants: Vec<Column> =
-        (0..idx.names.len()).filter(|&g| Some(g) != host && Some(g) != host_group).map(|g| organism(g, label(g))).collect();
+        (0..idx.names.len()).filter(|&g| !is_host(g, host, host_group)).map(|g| organism(g, label(g))).collect();
     let cats = top_columns(rows, contaminants, "other organisms");
     let mut w = create(&format!("{prefix}_bycatch_contaminants_mqc.tsv"))?;
     writeln!(w, "# id: 'bycatch_contaminants'")?;
@@ -250,8 +259,8 @@ pub fn write_mqc(prefix: &str, idx: &Index, rows: &[(String, &Report)]) -> Res<(
             Some(c) => (format!("{:.4}", r.pct(c as f64)), format!("{:.4}", r.ci(c).1)),
             None => (String::new(), String::new()),
         };
-        let um = r.pct(r.special[5] as f64);
-        writeln!(w, "{name}\t{c}\t{hi}\t{um:.4}\t{:.4}", r.pct(r.special[3] as f64))?;
+        let um = r.pct(r.special[C_UNMATCHED] as f64);
+        writeln!(w, "{name}\t{c}\t{hi}\t{um:.4}\t{:.4}", r.pct(r.special[C_ADAPTER] as f64))?;
     }
     w.flush()?;
     Ok(())
@@ -269,7 +278,7 @@ fn write_mqc_flags(prefix: &str, idx: &Index, samples: &[Sample], reports: &[&Re
         }
     }
     let background: Vec<String> =
-        background.iter().map(|(g, n)| format!("{} ({n} of {})", idx.names[*g], samples.len())).collect();
+        background.iter().map(|(g, n)| format!("{} ({n} of {})", yaml(&idx.names[*g]), samples.len())).collect();
     let background = if background.is_empty() { "none".to_string() } else { background.join(", ") };
     let mut w = create(&format!("{prefix}_bycatch_flags_mqc.tsv"))?;
     writeln!(w, "# id: 'bycatch_flags'")?;
@@ -457,6 +466,18 @@ mod tests {
         assert_eq!(cats[19].0 .2, vec![81 + 80 + 79, 0]);
         let colors: std::collections::HashSet<&str> = cats.iter().map(|c| c.1).collect();
         assert_eq!(colors.len(), 20, "no colour repeats");
+    }
+
+    #[test]
+    fn names_checked() {
+        assert_eq!(yaml("O'Hara"), "O''Hara");
+        let list = std::env::temp_dir().join(format!("bycatch_list_{}.tsv", std::process::id()));
+        let list = list.to_str().unwrap();
+        fs::write(list, "a/b\tL1\tr1.fq\n").unwrap();
+        assert!(read_list(list).is_err(), "'/' in a sample name");
+        fs::write(list, "a\tL1\tdir/r1.fq\n").unwrap();
+        assert_eq!(read_list(list).unwrap()[0].r1, "dir/r1.fq", "'/' in a path is fine");
+        fs::remove_file(list).unwrap();
     }
 
     #[test]

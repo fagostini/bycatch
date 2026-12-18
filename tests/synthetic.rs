@@ -379,6 +379,21 @@ fn depleted_out() {
     };
     assert_eq!(gunzip("dep_R1.fastq.gz"), expect1, "{report}");
     assert_eq!(gunzip("dep_R2.fastq.gz"), expect2);
+    // a scan that fails partway (R2 shorter than R1) leaves no partial depleted FASTQ
+    let r2: String = std::fs::read_to_string(p("r2.fq")).unwrap().lines().take(4 * 300).map(|l| format!("{l}\n")).collect();
+    std::fs::write(p("r2short.fq"), r2).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_bycatch"))
+        .args(["scan", "-i", &p("idx"), "--host", "host", "--every", "1", "--depleted-out", &p("part"), &p("r1.fq"), &p("r2short.fq")])
+        .output()
+        .unwrap();
+    assert!(!out.status.success());
+    assert!(!dir.join("part_R1.fastq.gz").exists() && !dir.join("part_R2.fastq.gz").exists());
+    // repack onto the index it reads, spelled another way: renamed over it, not truncated under it
+    let same = dir.join(".").join("idx").to_str().unwrap().to_string();
+    run(&["repack", "-i", &p("idx"), "--out", &same]);
+    assert!(!dir.join("idx.part.kmers").exists());
+    let again = run(&["scan", "-i", &p("idx"), "--host", "host", "--every", "1", &p("r1.fq"), &p("r2.fq")]);
+    assert_eq!(again, report);
     // refused without --every 1
     let out = Command::new(env!("CARGO_BIN_EXE_bycatch"))
         .args(["scan", "-i", &p("idx"), "--host", "host", "--depleted-out", &p("x"), &p("r1.fq"), &p("r2.fq")])

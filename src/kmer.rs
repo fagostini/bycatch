@@ -2,7 +2,7 @@
 //! same function, or the index and the reads would disagree on which k-mers exist.
 use std::collections::VecDeque;
 
-/// 27 bases = 54 bits, which leaves 8 bits of a u64 for the organism id.
+/// 27 bases = 54 bits, which leaves 10 bits of a u64 for the organism id.
 pub const K: usize = 27;
 /// Default window of 15 k-mers: about 1 k-mer in 8 kept, at least one per 41 bp.
 /// `bycatch build --window` sets another; the index records it.
