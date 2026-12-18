@@ -22,5 +22,6 @@ done
 n=$(ls "$DATA"/sets/L150/*.truth | wc -l)
 d=$(for s in "$DATA"/sets/L150/*.truth; do b=$(basename "$s" .truth); W=$WORK; [[ $b == mock_* ]] && W=$WORK/w16
       ls "$W"/counts/L150/human/$b/*.tsv 2>/dev/null | wc -l; done | awk '{s+=$1} END{print s}')
-log "count tables: $d (16 per set expected, $n sets)"
-[ "$d" -eq $((16 * n)) ] && done_stage runs
+k=$(for tool in $TOOLS; do settings $tool | tr , '\n'; done | wc -l)   # tables per set: one per tool setting
+log "count tables: $d ($k per set expected, $n sets)"
+[ "$d" -eq $((k * n)) ] && done_stage runs
