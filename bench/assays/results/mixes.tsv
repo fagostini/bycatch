@@ -1,0 +1,232 @@
+tool_setting	mix	pool	replicate	level	species	detected	any	species_ok	own_estimate	frac_err
+bbsplit_m0.76	rnamix_r1_0	-	1	0	-	ecoli,kpneumoniae,paeruginosa,rpickettii	1	0		
+bycatch_default	rnamix_r1_0	-	1	0	-	Bacteria,abaumannii,alaidlawii,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	0	0.003138	
+bycatch_mf0	rnamix_r1_0	-	1	0	-	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hinfluenzae,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	0	0.003175	
+deacon_a2	rnamix_r1_0	-	1	0	-	-	0	0		
+fqscreen_default	rnamix_r1_0	-	1	0	-	btheta,ecoli,mextorquens,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_r1_0	-	1	0	-	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_r1_0	-	1	0	-	ecoli,kpneumoniae	1	0	0.00314	
+kunpeng_c0.05	rnamix_r1_0	-	1	0	-	ecoli,kpneumoniae	1	0		
+kunpeng_c0	rnamix_r1_0	-	1	0	-	ecoli,kpneumoniae,paeruginosa	1	0		
+sourmash_th50000	rnamix_r1_0	-	1	0	-	ecoli	1	0	0.00257318	
+sylph_m95	rnamix_r1_0	-	1	0	-	ecoli	1	0	1	
+bbsplit_m0.76	rnamix_r2_0	-	2	0	-	bdiazoefficiens,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	0		
+bycatch_default	rnamix_r2_0	-	2	0	-	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,dacidovorans,ecoli,kpneumoniae,mluteus,paeruginosa,rpickettii,smaltophilia	1	0	0.003123	
+bycatch_mf0	rnamix_r2_0	-	2	0	-	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,dacidovorans,ecoli,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	0	0.003173	
+deacon_a2	rnamix_r2_0	-	2	0	-	-	0	0		
+fqscreen_default	rnamix_r2_0	-	2	0	-	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_r2_0	-	2	0	-	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_r2_0	-	2	0	-	dacidovorans,ecoli,kpneumoniae,paeruginosa	1	0	0.00315	
+kunpeng_c0.05	rnamix_r2_0	-	2	0	-	ecoli,kpneumoniae	1	0		
+kunpeng_c0	rnamix_r2_0	-	2	0	-	bdiazoefficiens,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	0		
+sourmash_th50000	rnamix_r2_0	-	2	0	-	ecoli	1	0	0.00246206	
+sylph_m95	rnamix_r2_0	-	2	0	-	ecoli	1	0	1	
+bbsplit_m0.76	rnamix_r3_0	-	3	0	-	ecoli,kpneumoniae,paeruginosa	1	0		
+bycatch_default	rnamix_r3_0	-	3	0	-	Bacteria,abaumannii,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	0	0.003231	
+bycatch_mf0	rnamix_r3_0	-	3	0	-	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	0	0.003267	
+deacon_a2	rnamix_r3_0	-	3	0	-	-	0	0		
+fqscreen_default	rnamix_r3_0	-	3	0	-	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_r3_0	-	3	0	-	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_r3_0	-	3	0	-	ecoli,hseropedicae,kpneumoniae,mluteus,paeruginosa	1	0	0.00324	
+kunpeng_c0.05	rnamix_r3_0	-	3	0	-	ecoli,kpneumoniae	1	0		
+kunpeng_c0	rnamix_r3_0	-	3	0	-	ecoli,hseropedicae,kpneumoniae,paeruginosa	1	0		
+sourmash_th50000	rnamix_r3_0	-	3	0	-	ecoli	1	0	0.002671	
+sylph_m95	rnamix_r3_0	-	3	0	-	ecoli	1	0	1	
+bbsplit_m0.76	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+bycatch_default	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	Bacteria,abaumannii,alaidlawii,axylosoxidans,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003207	31.07
+bycatch_mf0	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	Bacteria,abaumannii,alaidlawii,axylosoxidans,bdiazoefficiens,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,hinfluenzae,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003248	31.48
+deacon_a2	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	-	0	0		
+fqscreen_default	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	btheta,ecoli,mextorquens,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	ecoli,kpneumoniae,rpickettii	1	1	0.00323	31.3
+kunpeng_c0.05	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	ecoli,kpneumoniae,rpickettii	1	1		
+kunpeng_c0	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	dacidovorans,ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+sourmash_th50000	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	ecoli	1	0	0.00257323	24.7323
+sylph_m95	rnamix_rna_r1_0.0001	rna	1	0.0001	rpickettii	ecoli	1	0	1	9999
+bbsplit_m0.76	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	axylosoxidans,cmetallidurans,dacidovorans,ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+bycatch_default	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	abaumannii,alaidlawii,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,sepidermidis,smaltophilia	1	1	0.003866	2.866
+bycatch_mf0	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,hinfluenzae,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,sepidermidis,smaltophilia	1	1	0.003918	2.918
+deacon_a2	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	contaminant	1	0		
+fqscreen_default	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	btheta,ecoli,mextorquens,rpickettii,rpneumotropicus,spyogenes	1	1		
+fqscreen_sens	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	btheta,ecoli,rpickettii,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	axylosoxidans,ecoli,kpneumoniae,paeruginosa,rpickettii	1	1	0.00393	2.93
+kunpeng_c0.05	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	axylosoxidans,ecoli,kpneumoniae,rpickettii	1	1		
+kunpeng_c0	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	axylosoxidans,dacidovorans,ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+sourmash_th50000	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	ecoli	1	0	0.00257481	1.57481
+sylph_m95	rnamix_rna_r1_0.001	rna	1	0.001	rpickettii	ecoli	1	0	1	999
+bbsplit_m0.76	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+bycatch_default	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	Bacteria,abaumannii,alaidlawii,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003145	313.5
+bycatch_mf0	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hinfluenzae,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003182	317.2
+deacon_a2	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	-	0	0		
+fqscreen_default	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	btheta,ecoli,mextorquens,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	ecoli,kpneumoniae,rpickettii	1	1	0.00316	315
+kunpeng_c0.05	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	ecoli,kpneumoniae,rpickettii	1	1		
+kunpeng_c0	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+sourmash_th50000	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	ecoli	1	0	0.00257319	256.319
+sylph_m95	rnamix_rna_r1_1e-05	rna	1	1e-05	rpickettii	ecoli	1	0	1	99999
+bbsplit_m0.76	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,paeruginosa,rpickettii,smaltophilia	1	1	0.00322	31.2
+bycatch_mf0	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003271	31.71
+deacon_a2	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	contaminant	1	0		
+fqscreen_default	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	btheta,cacnes,ecoli,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1	0.00325	31.5
+kunpeng_c0.05	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	cacnes,ecoli,kpneumoniae	1	1		
+kunpeng_c0	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	ecoli	1	0	0.00246221	23.6221
+sylph_m95	rnamix_rna_r2_0.0001	rna	2	0.0001	cacnes	ecoli	1	0	1	9999
+bbsplit_m0.76	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,dacidovorans,ecoli,kpneumoniae,mluteus,paeruginosa,rpickettii,smaltophilia	1	0	0.004108	3.108
+bycatch_mf0	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,dacidovorans,ecoli,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	0	0.004164	3.164
+deacon_a2	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	contaminant	1	0		
+fqscreen_default	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	btheta,cacnes,cbovis,ecoli,mtuberculosis,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	btheta,cacnes,ecoli,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1	0.00415	3.15
+kunpeng_c0.05	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	cacnes,ecoli,kpneumoniae	1	1		
+kunpeng_c0	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	ecoli	1	0	0.00245102	1.45102
+sylph_m95	rnamix_rna_r2_0.001	rna	2	0.001	cacnes	ecoli	1	0	1	999
+bbsplit_m0.76	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,paeruginosa,rpickettii,smaltophilia	1	1	0.003133	312.3
+bycatch_mf0	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003183	317.3
+deacon_a2	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	-	0	0		
+fqscreen_default	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1	0.00316	315
+kunpeng_c0.05	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	cacnes,ecoli,kpneumoniae	1	1		
+kunpeng_c0	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	ecoli	1	0	0.0024621	245.21
+sylph_m95	rnamix_rna_r2_1e-05	rna	2	1e-05	cacnes	ecoli	1	0	1	99999
+bbsplit_m0.76	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	bdiazoefficiens,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003281	31.81
+bycatch_mf0	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003317	32.17
+deacon_a2	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	contaminant	1	0		
+fqscreen_default	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	bdiazoefficiens,ecoli,hseropedicae,kpneumoniae,mluteus,paeruginosa	1	1	0.0033	32
+kunpeng_c0.05	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	bdiazoefficiens,ecoli,kpneumoniae	1	1		
+kunpeng_c0	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	bdiazoefficiens,ecoli,hseropedicae,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	ecoli	1	0	0.00267108	25.7108
+sylph_m95	rnamix_rna_r3_0.0001	rna	3	0.0001	bdiazoefficiens	ecoli	1	0	1	9999
+bbsplit_m0.76	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	bdiazoefficiens,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003821	2.821
+bycatch_mf0	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003857	2.857
+deacon_a2	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	contaminant	1	0		
+fqscreen_default	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	bdiazoefficiens,btheta,ecoli,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	bdiazoefficiens,btheta,ecoli,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	bdiazoefficiens,ecoli,hseropedicae,kpneumoniae,mluteus,paeruginosa	1	1	0.00384	2.84
+kunpeng_c0.05	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	bdiazoefficiens,ecoli,kpneumoniae	1	1		
+kunpeng_c0	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	bdiazoefficiens,ecoli,hseropedicae,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	bdiazoefficiens,ecoli	1	1	0.00294512	1.94512
+sylph_m95	rnamix_rna_r3_0.001	rna	3	0.001	bdiazoefficiens	ecoli	1	0	1	999
+bbsplit_m0.76	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	bdiazoefficiens,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003236	322.6
+bycatch_mf0	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003272	326.2
+deacon_a2	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	-	0	0		
+fqscreen_default	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	bdiazoefficiens,ecoli,hseropedicae,kpneumoniae,mluteus,paeruginosa	1	1	0.00325	324
+kunpeng_c0.05	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	ecoli,kpneumoniae	1	0		
+kunpeng_c0	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	bdiazoefficiens,ecoli,hseropedicae,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	ecoli	1	0	0.00267107	266.107
+sylph_m95	rnamix_rna_r3_1e-05	rna	3	1e-05	bdiazoefficiens	ecoli	1	0	1	99999
+bbsplit_m0.76	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+bycatch_default	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	Bacteria,abaumannii,alaidlawii,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003221	31.21
+bycatch_mf0	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,hinfluenzae,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003262	31.62
+deacon_a2	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	-	0	0		
+fqscreen_default	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	btheta,ecoli,mextorquens,rpickettii,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	btheta,ecoli,rpickettii,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	ecoli,kpneumoniae,rpickettii	1	1	0.00324	31.4
+kunpeng_c0.05	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	ecoli,kpneumoniae,rpickettii	1	1		
+kunpeng_c0	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+sourmash_th50000	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	ecoli	1	0	0.00257299	24.7299
+sylph_m95	rnamix_wgs_r1_0.0001	wgs	1	0.0001	rpickettii	ecoli	1	0	1	9999
+bbsplit_m0.76	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	cmetallidurans,ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+bycatch_default	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	Bacteria,abaumannii,alaidlawii,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003921	2.921
+bycatch_mf0	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,cmetallidurans,dacidovorans,ecoli,hinfluenzae,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003998	2.998
+deacon_a2	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	contaminant	1	0		
+fqscreen_default	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	btheta,ecoli,mextorquens,rpickettii,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	btheta,ecoli,rpickettii,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1	0.00401	3.01
+kunpeng_c0.05	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	ecoli,kpneumoniae,rpickettii	1	1		
+kunpeng_c0	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	cmetallidurans,ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+sourmash_th50000	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	ecoli,rpickettii	1	1	0.00313655	2.13655
+sylph_m95	rnamix_wgs_r1_0.001	wgs	1	0.001	rpickettii	ecoli,rpickettii	1	1	1	999
+bbsplit_m0.76	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+bycatch_default	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	Bacteria,abaumannii,alaidlawii,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003147	313.7
+bycatch_mf0	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hinfluenzae,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003184	317.4
+deacon_a2	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	-	0	0		
+fqscreen_default	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	btheta,ecoli,mextorquens,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	ecoli,kpneumoniae,rpickettii	1	1	0.00316	315
+kunpeng_c0.05	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	ecoli,kpneumoniae,rpickettii	1	1		
+kunpeng_c0	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	ecoli,kpneumoniae,paeruginosa,rpickettii	1	1		
+sourmash_th50000	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	ecoli	1	0	0.00257318	256.318
+sylph_m95	rnamix_wgs_r1_1e-05	wgs	1	1e-05	rpickettii	ecoli	1	0	1	99999
+bbsplit_m0.76	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,paeruginosa,rpickettii,smaltophilia	1	1	0.003222	31.22
+bycatch_mf0	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003272	31.72
+deacon_a2	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	contaminant	1	0		
+fqscreen_default	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	btheta,cacnes,ecoli,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	btheta,cacnes,ecoli,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1	0.00325	31.5
+kunpeng_c0.05	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	cacnes,ecoli,kpneumoniae	1	1		
+kunpeng_c0	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	ecoli	1	0	0.00246213	23.6213
+sylph_m95	rnamix_wgs_r2_0.0001	wgs	2	0.0001	cacnes	ecoli	1	0	1	9999
+bbsplit_m0.76	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+bycatch_default	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,paeruginosa,rpickettii,smaltophilia	1	1	0.0041	3.1
+bycatch_mf0	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	Bacteria,abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.004154	3.154
+deacon_a2	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	contaminant	1	0		
+fqscreen_default	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	btheta,cacnes,ecoli,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	btheta,cacnes,ecoli,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1	0.00414	3.14
+kunpeng_c0.05	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	cacnes,ecoli,kpneumoniae	1	1		
+kunpeng_c0	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	bdiazoefficiens,cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1		
+sourmash_th50000	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	cacnes,ecoli	1	1	0.00327364	2.27364
+sylph_m95	rnamix_wgs_r2_0.001	wgs	2	0.001	cacnes	cacnes,ecoli	1	1	1	999
+bbsplit_m0.76	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	bdiazoefficiens,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	0		
+bycatch_default	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,kpneumoniae,mluteus,paeruginosa,rpickettii,smaltophilia	1	1	0.003132	312.2
+bycatch_mf0	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	abaumannii,alaidlawii,bdiazoefficiens,bdiminuta,cacnes,dacidovorans,ecoli,hseropedicae,kpneumoniae,mluteus,mtuberculosis,paeruginosa,rpickettii,smaltophilia	1	1	0.003182	317.2
+deacon_a2	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	-	0	0		
+fqscreen_default	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	cacnes,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	1	0.00316	315
+kunpeng_c0.05	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	ecoli,kpneumoniae	1	0		
+kunpeng_c0	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	bdiazoefficiens,dacidovorans,ecoli,kpneumoniae,paeruginosa	1	0		
+sourmash_th50000	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	ecoli	1	0	0.00246207	245.207
+sylph_m95	rnamix_wgs_r2_1e-05	wgs	2	1e-05	cacnes	ecoli	1	0	1	99999
+bbsplit_m0.76	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	ecoli,kpneumoniae,mhyorhinis,paeruginosa	1	1		
+bycatch_default	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	Bacteria,abaumannii,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mfermentans,mhyorhinis,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003241	31.41
+bycatch_mf0	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mfermentans,mhyorhinis,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003277	31.77
+deacon_a2	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	contaminant	1	0		
+fqscreen_default	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	ecoli,hseropedicae,kpneumoniae,mluteus,paeruginosa	1	0	0.00324	31.4
+kunpeng_c0.05	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	ecoli,kpneumoniae	1	0		
+kunpeng_c0	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	ecoli,hseropedicae,kpneumoniae,paeruginosa	1	0		
+sourmash_th50000	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	ecoli	1	0	0.00267104	25.7104
+sylph_m95	rnamix_wgs_r3_0.0001	wgs	3	0.0001	mhyorhinis	ecoli	1	0	1	9999
+bbsplit_m0.76	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	ecoli,kpneumoniae,mfermentans,mhyorhinis,paeruginosa	1	1		
+bycatch_default	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	Bacteria,abaumannii,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mfermentans,mhyorhinis,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003323	2.323
+bycatch_mf0	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mfermentans,mhyorhinis,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003361	2.361
+deacon_a2	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	contaminant	1	0		
+fqscreen_default	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	btheta,ecoli,mhyorhinis,rpneumotropicus	1	1		
+fqscreen_sens	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	btheta,ecoli,mhyorhinis,rpneumotropicus,spyogenes	1	1		
+kraken2_c0	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	ecoli,hseropedicae,kpneumoniae,mfermentans,mhyorhinis,mluteus,paeruginosa	1	1	0.00333	2.33
+kunpeng_c0.05	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	ecoli,kpneumoniae,mfermentans,mhyorhinis	1	1		
+kunpeng_c0	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	ecoli,hseropedicae,kpneumoniae,mfermentans,mhyorhinis,paeruginosa	1	1		
+sourmash_th50000	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	ecoli	1	0	0.00266271	1.66271
+sylph_m95	rnamix_wgs_r3_0.001	wgs	3	0.001	mhyorhinis	ecoli	1	0	1	999
+bbsplit_m0.76	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	ecoli,kpneumoniae,paeruginosa	1	0		
+bycatch_default	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	Bacteria,abaumannii,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mhyorhinis,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003232	322.2
+bycatch_mf0	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	Bacteria,abaumannii,bdiazoefficiens,bdiminuta,cacnes,cvibrioides,dacidovorans,ecoli,hseropedicae,kpneumoniae,mextorquens,mhyorhinis,mluteus,mtuberculosis,paeruginosa,rpickettii	1	1	0.003268	325.8
+deacon_a2	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	-	0	0		
+fqscreen_default	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	btheta,ecoli,rpneumotropicus	1	0		
+fqscreen_sens	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	btheta,ecoli,rpneumotropicus,spyogenes	1	0		
+kraken2_c0	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	ecoli,hseropedicae,kpneumoniae,mluteus,paeruginosa	1	0	0.00324	323
+kunpeng_c0.05	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	ecoli,kpneumoniae	1	0		
+kunpeng_c0	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	ecoli,hseropedicae,kpneumoniae,paeruginosa	1	0		
+sourmash_th50000	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	ecoli	1	0	0.00267103	266.103
+sylph_m95	rnamix_wgs_r3_1e-05	wgs	3	1e-05	mhyorhinis	ecoli	1	0	1	99999

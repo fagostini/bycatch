@@ -1,0 +1,61 @@
+tool_setting	run	genus_recall	genus_precision	l1_to_zymo	genera_called	called	bacterial_share	unassigned_share
+bbsplit_m0.76	mock_ERR12736123	1	1	0.329516	8	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999287	0.00055
+bycatch_default	mock_ERR12736123	1	1	0.509245	8	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.990507	0.0094
+bycatch_mf0	mock_ERR12736123	1	0.888889	0.337261	9	Bacillus,Enterococcus,Escherichia,Klebsiella,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.99723	0.00266333
+fqscreen_default	mock_ERR12736123	1	0.421053	0.823066	19	Bacillus,Bacteroides,Clostridium,Corynebacterium,Cutibacterium,Enterococcus,Escherichia,Herbaspirillum,Klebsiella,Lactobacillus,Ligilactobacillus,Limosilactobacillus,Listeria,Micrococcus,Mycoplasmopsis,Pseudomonas,Salmonella,Staphylococcus,Streptococcus	0.997397	0.00246
+fqscreen_sens	mock_ERR12736123	0.875	0.583333	0.766632	12	Bacillus,Clostridium,Escherichia,Helicobacter,Ligilactobacillus,Limosilactobacillus,Listeria,Muribaculum,Mycoplasmopsis,Pseudomonas,Salmonella,Staphylococcus	0.999233	0.00039
+kraken2_c0	mock_ERR12736123	1	0.8	0.288214	10	Bacillus,Corynebacterium,Enterococcus,Escherichia,Klebsiella,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999063	0.00081
+kunpeng_c0.05	mock_ERR12736123	1	0.888889	0.290217	9	Bacillus,Enterococcus,Escherichia,Klebsiella,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.99857	0.00130667
+kunpeng_c0	mock_ERR12736123	1	0.8	0.294627	10	Bacillus,Corynebacterium,Enterococcus,Escherichia,Klebsiella,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.99932	0.000503333
+sourmash_th50000	mock_ERR12736123	0	nan	nan	0	-		
+sylph_m95	mock_ERR12736123	0	nan	nan	0	-		
+bbsplit_m0.76	mock_ERR14847100	1	0.888889	0.333268	9	Bacillus,Corynebacterium,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.99856	0.00041
+bycatch_default	mock_ERR14847100	1	1	0.565908	8	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.9838	0.0152667
+bycatch_mf0	mock_ERR14847100	1	0.888889	0.363944	9	Bacillus,Enterococcus,Escherichia,Klebsiella,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.995313	0.00373333
+fqscreen_default	mock_ERR14847100	1	0.347826	0.820977	23	Bacillus,Bacteroides,Clostridium,Corynebacterium,Cutibacterium,Delftia,Enterococcus,Escherichia,Faucicola,Herbaspirillum,Klebsiella,Lactobacillus,Ligilactobacillus,Limosilactobacillus,Listeria,Metamycoplasma,Micrococcus,Mycoplasmopsis,Pseudomonas,Salmonella,Sphingomonas,Staphylococcus,Streptococcus	0.99542	0.00361667
+fqscreen_sens	mock_ERR14847100	0.875	0.538462	0.726779	13	Bacillus,Bacteroides,Clostridium,Corynebacterium,Escherichia,Lactobacillus,Ligilactobacillus,Limosilactobacillus,Listeria,Mycoplasmopsis,Pseudomonas,Salmonella,Staphylococcus	0.998507	0.0005
+kraken2_c0	mock_ERR14847100	1	0.727273	0.34611	11	Bacillus,Corynebacterium,Enterococcus,Escherichia,Klebsiella,Ligilactobacillus,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.99828	0.000733333
+kunpeng_c0.05	mock_ERR14847100	1	0.888889	0.338466	9	Bacillus,Enterococcus,Escherichia,Klebsiella,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.997457	0.00156333
+kunpeng_c0	mock_ERR14847100	1	0.8	0.339334	10	Bacillus,Corynebacterium,Enterococcus,Escherichia,Klebsiella,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.99857	0.000433333
+sourmash_th50000	mock_ERR14847100	0	nan	nan	0	-		
+sylph_m95	mock_ERR14847100	0	nan	nan	0	-		
+bbsplit_m0.76	mock_SRR16961582	1	1	0.420459	8	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.987288	0.00539653
+bycatch_default	mock_SRR16961582	0.875	1	0.554626	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.979119	0.0190396
+bycatch_mf0	mock_SRR16961582	0.875	1	0.57703	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.984618	0.00689357
+fqscreen_default	mock_SRR16961582	0.75	0.285714	0.987162	21	Akkermansia,Bacillus,Brevundimonas,Cutibacterium,Delftia,Escherichia,Haemophilus,Helicobacter,Herbaspirillum,Ligilactobacillus,Limosilactobacillus,Listeria,Methylorubrum,Micrococcus,Mycoplasmopsis,Pseudomonas,Ralstonia,Rodentibacter,Salmonella,Sphingomonas,Stenotrophomonas	0.985554	0.0053811
+fqscreen_sens	mock_SRR16961582	0.625	0.555556	1.10262	9	Bacillus,Bacteroides,Cutibacterium,Enterococcus,Escherichia,Faucicola,Listeria,Mycoplasmopsis,Salmonella	0.986969	0.00253622
+kraken2_c0	mock_SRR16961582	0.875	1	0.560382	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.987226	0.000607046
+kunpeng_c0.05	mock_SRR16961582	0.875	1	0.552521	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.986552	0.00167195
+kunpeng_c0	mock_SRR16961582	0.875	1	0.559226	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.987396	0.000267512
+sourmash_th50000	mock_SRR16961582	0	nan	nan	0	-		
+sylph_m95	mock_SRR16961582	0	nan	nan	0	-		
+bbsplit_m0.76	mock_SRR16961583	1	1	0.410117	8	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.983478	0.00678483
+bycatch_default	mock_SRR16961583	0.875	1	0.531292	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.97507	0.0221269
+bycatch_mf0	mock_SRR16961583	0.875	1	0.552428	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.980946	0.00813719
+fqscreen_default	mock_SRR16961583	0.75	0.25	0.978658	24	Acinetobacter,Akkermansia,Bacillus,Bradyrhizobium,Brevundimonas,Burkholderia,Cutibacterium,Delftia,Escherichia,Haemophilus,Helicobacter,Lactobacillus,Ligilactobacillus,Limosilactobacillus,Listeria,Methylorubrum,Micrococcus,Muribaculum,Mycoplasmopsis,Pseudomonas,Salmonella,Sphingomonas,Stenotrophomonas,Streptococcus	0.981896	0.00647407
+fqscreen_sens	mock_SRR16961583	0.5	0.363636	1.56306	11	Akkermansia,Bacillus,Bacteroides,Brevundimonas,Cutibacterium,Limosilactobacillus,Listeria,Micrococcus,Muribaculum,Pseudomonas,Sphingomonas	0.983162	0.00296944
+kraken2_c0	mock_SRR16961583	0.875	0.875	0.538816	8	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella,Sphingomonas	0.983438	0.00065604
+kunpeng_c0.05	mock_SRR16961583	0.875	1	0.530768	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.982678	0.00185302
+kunpeng_c0	mock_SRR16961583	0.875	1	0.537575	7	Bacillus,Enterococcus,Escherichia,Limosilactobacillus,Listeria,Pseudomonas,Salmonella	0.983662	0.000253208
+sourmash_th50000	mock_SRR16961583	0	nan	nan	0	-		
+sylph_m95	mock_SRR16961583	0	nan	nan	0	-		
+bbsplit_m0.76	mock_SRR27587611	0.875	1	0.445437	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999916	6.68885e-05
+bycatch_default	mock_SRR27587611	0.875	1	0.750943	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999222	0.000777579
+bycatch_mf0	mock_SRR27587611	0.875	1	0.450945	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999783	0.000217388
+fqscreen_default	mock_SRR27587611	0.625	0.625	1.12	8	Bacillus,Enterococcus,Escherichia,Klebsiella,Lactobacillus,Ligilactobacillus,Listeria,Staphylococcus	0.999833	0.000167221
+fqscreen_sens	mock_SRR27587611	0	nan	nan	0	-	0.999891	0.000108694
+kraken2_c0	mock_SRR27587611	0.875	1	0.438883	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999933	6.68885e-05
+kunpeng_c0.05	mock_SRR27587611	0.875	1	0.438107	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999883	0.000117055
+kunpeng_c0	mock_SRR27587611	0.875	1	0.438279	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.999941	5.85274e-05
+sourmash_th50000	mock_SRR27587611	0	nan	nan	0	-		
+sylph_m95	mock_SRR27587611	0	nan	nan	0	-		
+bbsplit_m0.76	mock_SRR27587622	0.875	1	0.400926	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.995852	0.00411532
+bycatch_default	mock_SRR27587622	0.875	1	0.675608	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.995343	0.0046568
+bycatch_mf0	mock_SRR27587622	0.875	1	0.379275	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.995874	0.00397453
+fqscreen_default	mock_SRR27587622	0.625	0.714286	1.14104	7	Enterococcus,Escherichia,Lactobacillus,Listeria,Micrococcus,Pseudomonas,Salmonella	0.995831	0.00409366
+fqscreen_sens	mock_SRR27587622	0.125	0.5	1.792	2	Micrococcus,Salmonella	0.995863	0.00357383
+kraken2_c0	mock_SRR27587622	0.875	1	0.373615	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.995885	0.00411532
+kunpeng_c0.05	mock_SRR27587622	0.875	1	0.3705	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.995885	0.00411532
+kunpeng_c0	mock_SRR27587622	0.875	1	0.371382	7	Bacillus,Enterococcus,Escherichia,Listeria,Pseudomonas,Salmonella,Staphylococcus	0.995928	0.00402868
+sourmash_th50000	mock_SRR27587622	0	nan	nan	0	-		
+sylph_m95	mock_SRR27587622	0	nan	nan	0	-		

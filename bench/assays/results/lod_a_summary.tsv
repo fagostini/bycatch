@@ -1,0 +1,19 @@
+tool_setting	pool	species	median_lod_any	median_lod_species
+bbsplit_m0.76	rna	29	0.0003	0.0003
+bbsplit_m0.76	wgs	35	0.0003	0.0003
+bycatch_default	rna	29	0.0003	0.0003
+bycatch_default	wgs	35	0.0003	0.0003
+bycatch_mf0	rna	29	0.0003	0.0003
+bycatch_mf0	wgs	35	0.0003	0.0003
+deacon_a2	rna	29	0.0003	
+deacon_a2	wgs	35	0.0003	
+fqscreen_default	rna	29	0.0003	0.0003
+fqscreen_default	wgs	35	0.0003	0.0003
+fqscreen_sens	rna	29	0.0003	0.0003
+fqscreen_sens	wgs	35	0.0003	0.0003
+kraken2_c0	rna	29	0.0003	0.0003
+kraken2_c0	wgs	35	0.0003	0.0003
+kunpeng_c0	rna	29	0.0003	0.0003
+kunpeng_c0	wgs	35	0.0003	0.0003
+kunpeng_c0.05	rna	29	0.0003	0.0003
+kunpeng_c0.05	wgs	35	0.0003	0.0003

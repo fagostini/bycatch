@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Stage 4: scores (PROTOCOL.md "Metrics"). Reuses bench/mammal's metric code unchanged.
 
-Usage: score_assays.py OUTDIR       (WORK, DATA from the environment)
+Usage: score_assays.py OUTDIR [BLANK]   (WORK, DATA from the environment)
+       BLANK (post hoc, README): take arm (a)'s host pool and T from this RNA-seq blank run, not blank 1
        score_assays.py --selftest
 Blinding: refuses to write unless $WORK/stages/runs.done exists (every tool on every set).
 Count tables: $WORK/counts/L150/human/<set>/<tool>_<setting>.tsv ($WORK/w16/... for mock_* sets).
@@ -142,7 +143,7 @@ def mock_scores(est, truth):
     return rec, prec, l1, called
 
 
-def score(out):
+def score(out, tblank=None):
     if not os.path.exists(f"{WORK}/stages/runs.done"):
         sys.exit("blinding: runs.done missing, nothing written")
     os.makedirs(out, exist_ok=True)
@@ -168,7 +169,7 @@ def score(out):
                                   "ci95_high", "sample_tool_detected", "sample_tool_fraction"], rows)
     tsv(f"{out}/rna_hotspots.tsv", ["tool_setting", "blank", "call", "pairs", "per_million"], hot)
     # 2. arm (a): blank 1 + RNA pools (both halves merged) or WGS pools
-    b1 = f"human__blank_{blanks[0]}"; bt = tables(b1)
+    b1 = f"human__blank_{tblank or blanks[0]}"; bt = tables(b1)
     ctr = {"rna": tables("contam_rna"), "wgs": tables("contam_wgs")}
     rows, by, T = [], collections.defaultdict(list), {}
     for t in sorted(bt):
@@ -246,6 +247,8 @@ def score(out):
     rows = []
     for kind, ct in ctr.items():
         for t, p in ct.items():
+            if tool(t) not in PERREAD:   # sylph/sourmash tables are sample profiles, not per-read counts
+                continue
             for o, cc in sorted(read_table(p).items()):
                 sp, typ = o.split("__")[0], {"rna": "rna_other", "rrna": "rna_rrna", "real": "wgs"}[o.split("__")[1]]
                 n = sum(cc.values())
@@ -380,4 +383,4 @@ def selftest():
 
 
 if __name__ == "__main__":
-    selftest() if sys.argv[1:] == ["--selftest"] else score(sys.argv[1])
+    selftest() if sys.argv[1:] == ["--selftest"] else score(*sys.argv[1:3])
