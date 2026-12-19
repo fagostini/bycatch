@@ -164,6 +164,32 @@ bycatch is our own tool; read the results with that in mind.
   (about 91 %). A BLAST check of such reads finds many that are low-complexity or not
   bacterial, so all tools' recall on that run is capped.
 
+## RNA-seq and 16S amplicon benchmark (2026-12-19)
+
+Full results, design and deviations: [bench/assays/README.md](bench/assays/README.md). The
+protocol was committed before any tool ran ([bench/assays/PROTOCOL.md](bench/assays/PROTOCOL.md)).
+Same 8 tools, index (GRCh38 + 44 bacteria + phiX + EBV) and settings as the mammalian-host
+benchmark; nothing was re-tuned. bycatch is our own tool; read the results with that in mind.
+
+- **Real blanks are not clean.** One whole-blood RNA-seq blank carries real *E. coli* at
+  about 3,200 calls per million for every tool, and the 16S blanks are 16–51 % human. The
+  pre-registered thresholds come from that blank, so the tools cannot be told apart on the
+  uniform-rule LoD (all 3e-4, post hoc 1e-4 on a cleaner blank) or on fraction error.
+- **Naming a spiked species in real RNA-seq mixes at 1e-5** (6 mixes, RNA and WGS spikes):
+  bycatch 6, Kraken2 5, Kun-peng c0 and BBSplit 4, FastQ Screen, sylph and sourmash 0.
+  FastQ Screen needs 1e-3.
+- **rRNA reads:** bycatch default names the species for 75 % of bacterial rRNA pairs, against
+  82 % for Kraken2 and Kun-peng and under 20 % for FastQ Screen.
+- ***Mycoplasma*-infected cells:** on a clean threshold (post hoc) every per-read tool finds
+  the 3 *M. hominis* runs and no control. Kraken2, Kun-peng and BBSplit name *M. hominis*;
+  bycatch finds about 2,200 pairs per run but marks them `low_diversity` and does not report
+  them, because RNA reads pile onto few genes.
+- **16S mock community (genus level):** bycatch default has precision 1.00 and recall 0.88,
+  like Kraken2 (0.94 / 0.88) and Kun-peng; its composition is further off (L1 0.56 against
+  0.40–0.42) unless `--min-frac 0`. sylph and sourmash find nothing in amplicons.
+- **phiX in 16S:** every per-read tool but deacon detects 1e-4. bycatch's own rule misses
+  phiX in 3 of 12 mixes, where it marks it `low_diversity`, though its estimate is right.
+
 ## Public benchmark sets (2026-12-01)
 
 [bench/public/](bench/public/README.md) holds four small sets (20,000 pairs each, yeast
