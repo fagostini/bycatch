@@ -10,7 +10,7 @@ All numbers are from `results/` (pre-registered) unless marked post hoc. Per-rea
 
 ### Two properties of the data shape every RNA-seq result
 
-- **Blank 1 carries real *E. coli*.** Every per-read tool calls 3,149–3,256 bacterial pairs per million on it (`rna_blanks.tsv`), nearly all *E. coli*; sylph also names *E. coli*. The other two blanks give 231–459 (SRR30751795) and 796–1,538 (SRR27537819) per million. The protocol takes T and the real-mix host from blank 1, so:
+- **Blank 1 carries real *E. coli*.** Every per-read tool calls 3,149–3,256 bacterial pairs per million on it (`rna_blanks.tsv`), nearly all *E. coli* (confirmed by BLAST, below); sylph also names *E. coli*. The other two blanks give 231–459 (SRR30751795) and 796–1,538 (SRR27537819) per million. The protocol takes T and the real-mix host from blank 1, so:
   - T is about 3,300 per million for every tool, and every arm (a) LoD sits at the same 3e-4 rung (`lod_a_summary.tsv`).
   - Every own rule that fires on any bacterial call fires on the level-0 mixes (3 of 3 for all tools but deacon; `lod_b.tsv`), so the "any call" LoD of arm (b) is 1e-5 for all of them and says nothing.
   - Fraction estimates are dominated by the blank: bycatch and Kraken2 estimate about 0.0031–0.0032 bacterial at every level, so the fraction error is about 313× at 1e-5, 31× at 1e-4 and 2.9× at 1e-3 for both (`mixes.tsv`).
@@ -87,7 +87,25 @@ bycatch default never names a genus outside the mock; bycatch mf0 adds *Klebsiel
 ### Secondary
 
 - **Consistency:** arm (a) in-silico draws agree with the real mixes for all 189 tool × mix pairs (99 % binomial interval; `consistency.tsv`).
-- **Not done:** the BLAST check of blank calls (PROTOCOL.md). Blank call rates are upper bounds.
+- **BLAST check of blank calls** (`results/blast/`): see below.
+
+### BLAST check of the RNA-seq blank calls
+
+`blast_check.sh` (bench/mammal's script and rules, unchanged): up to 50 bacterial calls per per-read tool at its default, pooled over the 3 blanks, plus reads that every naming tool names as one non-human organism (`disputed_blank`); 300 rows, 296 reads; R1 sent to NCBI `blastn -remote`, megablast, `core_nt`; the top hit's kingdom decides. Only the blank categories apply: per-read calls were kept only for the blanks.
+
+| Tool | Bacterial calls per million (3 blanks) | Checked | Bacterium by BLAST | Adjusted per million |
+|---|---|---|---|---|
+| bycatch default | 1,211 | 43 | 43 | 1,211 |
+| deacon a2 | 1,458 | 43 | 43 | 1,458 |
+| Kraken2 c0 | 1,508 | 43 | 43 | 1,508 |
+| BBSplit m0.76 | 1,548 | 42 | 41 | 1,511 |
+| FastQ Screen default | 1,566 | 43 | 41 | 1,493 |
+| Kun-peng c0 | 1,591 | 43 | 41 | 1,517 |
+
+- 290 of 300 checked rows hit a bacterium, none a human sequence; 39 of 43 disputed reads are bacterial, 4 have no hit (`blast_summary.tsv`).
+- On blank 1, 203 of 210 checked reads hit *E. coli* (taxid 562): the contamination is real. The calls on the other two blanks hit other bacteria.
+- So the blank calls are real bacterial reads, not false calls, for every tool; the blanks are not clean enough to measure a false-call rate. bycatch makes the fewest calls on them.
+- Kun-peng's and deacon's per-read files hold 5.77–5.78 M of the 6 M pairs; their rates use those counts, as in bench/mammal.
 
 ## Deviations
 

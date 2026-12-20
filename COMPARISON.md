@@ -175,6 +175,10 @@ benchmark; nothing was re-tuned. bycatch is our own tool; read the results with 
   about 3,200 calls per million for every tool, and the 16S blanks are 16–51 % human. The
   pre-registered thresholds come from that blank, so the tools cannot be told apart on the
   uniform-rule LoD (all 3e-4, post hoc 1e-4 on a cleaner blank) or on fraction error.
+- **Blank calls are real bacteria (BLAST-checked).** 290 of 300 checked calls on the three
+  RNA-seq blanks hit a bacterium, none human; blank 1's are *E. coli*. So these blanks measure
+  real contamination, not false calls. bycatch makes the fewest calls on them (1,211 per
+  million, against 1,458–1,591 for the other per-read tools).
 - **Naming a spiked species in real RNA-seq mixes at 1e-5** (6 mixes, RNA and WGS spikes):
   bycatch 6, Kraken2 5, Kun-peng c0 and BBSplit 4, FastQ Screen, sylph and sourmash 0.
   FastQ Screen needs 1e-3.
