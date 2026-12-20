@@ -19,7 +19,7 @@ contamination. The EM estimate splits `conflict` reads among organisms only.
 | `distinct_markers` | different markers hit |
 | `index_markers` | unique markers of the organism in the index |
 | `diversity` | see [METHOD.md](METHOD.md#4-distinct-markers-and-the-low_diversity-flag) |
-| `note` | `host`, `group`, `host_group` and/or `low_diversity` |
+| `note` | `host`, `group`, `host_group` and/or `low_diversity` (never set when the sample has `# skewed_coverage`) |
 | `ci95_low`, `ci95_high` | 95 % Wilson score interval of `percent` (all rows) |
 | `em_percent` | `percent` after the [EM step](METHOD.md#5-adapters-duplicates-and-the-em-step) (organisms; on group rows it equals `percent`, as EM does not move reads to groups) |
 | `marker_density` | marker hits per minimizer in the organism's assigned fragments, divided by its unique fraction (what reads copied from its reference would give): about 1 for reads of the reference, lower for a diverged strain or relative (organisms with ≥ 20 such hits) |
@@ -40,6 +40,9 @@ Trailing lines:
   with none is below this share; it is the smallest level a zero rules out, set by the
   number of fragments sampled and D;
 - `# em_marker_error`: the ε used by the EM step;
+- `# skewed_coverage`: only when the organism with the most fragments has a diversity below
+  0.25 (RNA-seq, amplicons); its diversity. No row then gets `low_diversity`, see
+  [METHOD.md](METHOD.md#4-distinct-markers-and-the-low_diversity-flag);
 - `# contamination_percent`: only with `--host`; non-host assigned fragments divided by
   sampled fragments. The special categories are not counted as contamination;
 - `# contamination_ci95`: only with `--host`; its 95 % Wilson interval, low and high;

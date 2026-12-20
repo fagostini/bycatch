@@ -276,6 +276,15 @@ fell uniformly over the organism's markers. Real genomes measured 0.59–1.0; 16
 note `low_diversity`. Heavy PCR duplication can also cause it, so the note means
 "check this", not "false".
 
+**Skewed samples.** In RNA-seq (expression) and amplicon data, real organisms pile up on few
+markers too, so the note would mark them as well. If the organism with the most fragments
+(usually the host) is itself below 0.25, the whole sample has skewed coverage: no row gets
+`low_diversity`, and the report gets the trailing line `# skewed_coverage` with that
+organism's diversity. Measured on public data: RNA-seq hosts 0.07–0.22, 16S amplicon samples
+0.000–0.06, a human WGS sample 0.85. There, judge a call by its share and by a blank, not by
+the note. `identity_est` does not separate the two cases: on conserved genes it is low for
+real organisms too (0.935–0.985 for the ZymoBIOMICS members on 16S, 0.937–0.976 for off-mock calls).
+
 ### 5. Adapters, duplicates and the EM step
 
 `adapter` looks for every 17-mer (not only minimizers) of reads with no other hit in a

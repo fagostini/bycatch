@@ -168,6 +168,8 @@ From the mammalian-host benchmark (2026-12-08, [bench/mammal/README.md](bench/ma
    markers and get the `low_diversity` note (real genomes measured 0.59–1.0, 16S amplicons 0.005–0.16).
 3. **`low_diversity` can also flag a real contaminant** with heavy PCR duplication or very few
    reads, because duplicates hit the same markers again. The note means "check this", not "artefact".
+   In RNA-seq and amplicon data every organism has skewed coverage: there the report says
+   `# skewed_coverage` and gives no `low_diversity` notes (METHOD.md §4).
 4. **Gaps in the host assembly look like contamination or `unmatched`.** For example, a trace
    of a second organism (0.03–0.04 %) found in every sample of one run may be real DNA
    of that organism or host sequence missing from the host assembly; the reads alone
