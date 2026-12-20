@@ -193,6 +193,11 @@ benchmark; nothing was re-tuned. bycatch is our own tool; read the results with 
   0.40–0.42) unless `--min-frac 0`. sylph and sourmash find nothing in amplicons.
 - **phiX in 16S:** every per-read tool but deacon detects 1e-4. bycatch's own rule misses
   phiX in 3 of 12 mixes, where it marks it `low_diversity`, though its estimate is right.
+- **Fixed after this benchmark (2026-12-20):** bycatch now detects skewed samples. When the
+  organism with the most fragments is itself low-diversity, it writes `# skewed_coverage` and
+  no `low_diversity` notes. Re-run on the 34 *Mycoplasma*, RNA-seq blank, 16S and mock sets,
+  every one is marked skewed and no row is flagged, *M. hominis* and phiX included; a human
+  WGS sample (diversity 0.85) is unchanged. The results above are from before the fix.
 
 ## Public benchmark sets (2026-12-01)
 

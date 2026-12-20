@@ -609,7 +609,19 @@ impl Report {
         self.host.map(|_| (0..self.est.len()).filter(|&g| !self.is_host(g)).map(|g| self.est[g]).sum())
     }
 
+    /// Diversity of the organism with the most fragments, when it is itself below
+    /// LOW_DIVERSITY: the whole sample has skewed coverage (RNA-seq expression, amplicons),
+    /// so a low diversity no longer marks an artefact and no row is flagged.
+    pub fn skewed(&self, idx: &Index) -> Option<f64> {
+        let top = (0..idx.genomes).max_by_key(|&g| self.reads[g])?;
+        if self.reads[top] == 0 || self.hits[top] < MIN_HITS_FOR_FLAG {
+            return None;
+        }
+        diversity(self.hits[top], self.distinct[top], idx.markers[top]).filter(|&d| d < LOW_DIVERSITY)
+    }
+
     pub fn write_tsv(&self, idx: &Index, out: &mut impl Write) -> Res<()> {
+        let skewed = self.skewed(idx);
         let ci = |x: u64| {
             let (lo, hi) = self.ci(x);
             format!("{lo:.4}\t{hi:.4}")
@@ -627,7 +639,7 @@ impl Report {
             if g >= idx.genomes {
                 note.push(if self.host_group == Some(g) { "group,host_group" } else { "group" });
             }
-            if self.hits[g] >= MIN_HITS_FOR_FLAG && div.is_some_and(|d| d < LOW_DIVERSITY) {
+            if skewed.is_none() && self.hits[g] >= MIN_HITS_FOR_FLAG && div.is_some_and(|d| d < LOW_DIVERSITY) {
                 note.push("low_diversity");
             }
             let dv = (g < idx.genomes)
@@ -662,6 +674,9 @@ impl Report {
         // an organism with no fragment is below this, at 95 % (the CI's upper end for 0)
         writeln!(out, "# absent_below_percent\t{:.4}", self.ci(0).1)?;
         writeln!(out, "# em_marker_error\t{:.6}", self.eps)?;
+        if let Some(d) = skewed {
+            writeln!(out, "# skewed_coverage\t{d:.3}")?;
+        }
         if let (Some(c), Some(e)) = (self.contamination(), self.em_contamination()) {
             writeln!(out, "# contamination_percent\t{:.4}", self.pct(c as f64))?;
             writeln!(out, "# contamination_ci95\t{}", ci(c))?;

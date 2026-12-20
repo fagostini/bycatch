@@ -88,6 +88,7 @@ fn mixed_sample() {
     assert!((500.0..=560.0).contains(&r["shared"]));
     assert_eq!(r["unmatched"], 500.0);
     assert!(!report.contains("low_diversity"), "random reads over whole genomes must not be flagged");
+    assert!(!report.contains("skewed_coverage"));
     assert!(r["conflict"] <= 5.0);
     assert_eq!(r["# sampled_fragments"], 21_000.0);
     let contam = 100.0 * (r["mid"] + r["small"]) / 21_000.0;
@@ -486,6 +487,34 @@ fn bgzf_input() {
         let w = std::thread::spawn(move || std::fs::write(dst, std::fs::read(src).unwrap()).unwrap());
         assert_eq!(scan("in.fifo"), plain, "{f} through a pipe");
         w.join().unwrap();
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// Reads of an organism piled on one region are flagged `low_diversity`, unless the
+/// organism with the most reads is piled up too (RNA-seq, amplicons): then the sample
+/// gets `# skewed_coverage` and no row is flagged.
+#[test]
+fn skewed_sample() {
+    let dir = std::env::temp_dir().join(format!("bycatch_skew_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let p = |name: &str| dir.join(name).to_str().unwrap().to_string();
+    let mut rng = Rng(0xD1B54A32D192ED03);
+    let (a, b) = (rng.seq(200_000), rng.seq(200_000));
+    std::fs::write(p("list.tsv"), write_genomes(&dir, &[("a", &a, None), ("b", &b, None)])).unwrap();
+    run(&["build", &p("list.tsv"), "--out", &p("idx")]);
+    let mut draw = |g: &[u8], span: usize, n: usize| -> Vec<Vec<u8>> {
+        (0..n).map(|_| { let s = 50_000 + rng.next() as usize % (span - 100); g[s..s + 100].to_vec() }).collect()
+    };
+    let stacked_b = draw(&b, 1_000, 200);
+    for (name, host_span, skewed) in [("wgs", 150_000, false), ("rna", 2_000, true)] {
+        let mut reads = draw(&a, host_span, 2_000);
+        reads.extend(stacked_b.iter().cloned());
+        std::fs::write(p(name), reads_fq(&reads)).unwrap();
+        let report = run(&["scan", "-i", &p("idx"), "--host", "a", "--every", "1", &p(name)]);
+        assert_eq!(report.contains("# skewed_coverage"), skewed, "{name}: {report}");
+        assert_eq!(report.contains("low_diversity"), !skewed, "{name}: {report}");
+        assert!(parse(&report)["b"] >= 190.0, "{name}: {report}");
     }
     std::fs::remove_dir_all(&dir).unwrap();
 }
