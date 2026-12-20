@@ -1,0 +1,11 @@
+tool_setting	runs	median_recall	median_precision	median_l1
+bbsplit_m0.76	6	1	1	0.405522
+bycatch_default	6	0.875	1	0.560267
+bycatch_mf0	6	0.875	1	0.41511
+fqscreen_default	6	0.75	0.384439	0.98291
+fqscreen_sens	6	0.5625	0.538462	1.10262
+kraken2_c0	6	0.875	0.9375	0.406249
+kunpeng_c0	6	0.875	1	0.40483
+kunpeng_c0.05	6	0.875	1	0.404303
+sourmash_th50000	6	0	nan	nan
+sylph_m95	6	0	nan	nan

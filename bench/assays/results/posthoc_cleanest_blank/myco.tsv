@@ -1,0 +1,133 @@
+tool_setting	run	study	label	species	bacterial_per_million	uniform_positive	own_positive	mhominis_per_million	own_names_mhominis	top_bacterial_calls
+bbsplit_m0.76	myco_SRR30825886	PRJNA1166329	infected	mhominis	1344	1	1	1179	1	mhominis,bacterial,bcepacia
+bycatch_default	myco_SRR30825886	PRJNA1166329	infected	mhominis	1315.5	1	1	1102.5	0	mhominis,Bacteria,bcepacia
+bycatch_mf0	myco_SRR30825886	PRJNA1166329	infected	mhominis	1321	1	1	1205.5	0	mhominis,Bacteria,bcepacia
+deacon_a2	myco_SRR30825886	PRJNA1166329	infected	mhominis	1319.5	1	1	0	0	contaminant
+fqscreen_default	myco_SRR30825886	PRJNA1166329	infected	mhominis	1343	1	1	14.5	1	bacterial,cvibrioides,mhominis
+fqscreen_sens	myco_SRR30825886	PRJNA1166329	infected	mhominis	1463	1	1	8.5	0	bacterial,cvibrioides,smaltophilia
+kraken2_c0	myco_SRR30825886	PRJNA1166329	infected	mhominis	1381.5	1	1	1273	1	mhominis,bacterial,cvibrioides
+kunpeng_c0.05	myco_SRR30825886	PRJNA1166329	infected	mhominis	1371.5	1	1	1251	1	mhominis,bacterial,bcepacia
+kunpeng_c0	myco_SRR30825886	PRJNA1166329	infected	mhominis	1486.5	1	1	1274.5	1	mhominis,cvibrioides,bacterial
+sourmash_th50000	myco_SRR30825886	PRJNA1166329	infected	mhominis			0		0	
+sylph_m95	myco_SRR30825886	PRJNA1166329	infected	mhominis			0		0	
+bbsplit_m0.76	myco_SRR30825887	PRJNA1166329	infected	mhominis	1311.5	1	1	1137.5	1	mhominis,bacterial,bdiazoefficiens
+bycatch_default	myco_SRR30825887	PRJNA1166329	infected	mhominis	1277	1	1	1064.5	0	mhominis,Bacteria,bdiazoefficiens
+bycatch_mf0	myco_SRR30825887	PRJNA1166329	infected	mhominis	1283	1	1	1159	0	mhominis,Bacteria,bdiazoefficiens
+deacon_a2	myco_SRR30825887	PRJNA1166329	infected	mhominis	1282	1	1	0	0	contaminant
+fqscreen_default	myco_SRR30825887	PRJNA1166329	infected	mhominis	1309.5	1	1	18.5	0	bacterial,cvibrioides,mhominis
+fqscreen_sens	myco_SRR30825887	PRJNA1166329	infected	mhominis	1414	1	1	13	0	bacterial,cvibrioides,smaltophilia
+kraken2_c0	myco_SRR30825887	PRJNA1166329	infected	mhominis	1374	1	1	1247	1	mhominis,bacterial,cvibrioides
+kunpeng_c0.05	myco_SRR30825887	PRJNA1166329	infected	mhominis	1365.5	1	1	1228.5	1	mhominis,bacterial,bdiazoefficiens
+kunpeng_c0	myco_SRR30825887	PRJNA1166329	infected	mhominis	1469.5	1	1	1247	1	mhominis,cvibrioides,bacterial
+sourmash_th50000	myco_SRR30825887	PRJNA1166329	infected	mhominis			0		0	
+sylph_m95	myco_SRR30825887	PRJNA1166329	infected	mhominis			0		0	
+bbsplit_m0.76	myco_SRR30825888	PRJNA1166329	infected	mhominis	1111.5	1	1	970	1	mhominis,bacterial,ecoli
+bycatch_default	myco_SRR30825888	PRJNA1166329	infected	mhominis	1081.5	1	1	908	0	mhominis,Bacteria,ecoli
+bycatch_mf0	myco_SRR30825888	PRJNA1166329	infected	mhominis	1085	1	1	979.5	0	mhominis,Bacteria,ecoli
+deacon_a2	myco_SRR30825888	PRJNA1166329	infected	mhominis	1083.5	1	1	0	0	contaminant
+fqscreen_default	myco_SRR30825888	PRJNA1166329	infected	mhominis	1107	1	1	21.5	0	bacterial,cvibrioides,mhominis
+fqscreen_sens	myco_SRR30825888	PRJNA1166329	infected	mhominis	1190.5	1	1	14	0	bacterial,cvibrioides,smaltophilia
+kraken2_c0	myco_SRR30825888	PRJNA1166329	infected	mhominis	1155.5	1	1	1053.5	1	mhominis,bacterial,ecoli
+kunpeng_c0.05	myco_SRR30825888	PRJNA1166329	infected	mhominis	1153	1	1	1037.5	1	mhominis,bacterial,ecoli
+kunpeng_c0	myco_SRR30825888	PRJNA1166329	infected	mhominis	1246	1	1	1058	1	mhominis,cvibrioides,bacterial
+sourmash_th50000	myco_SRR30825888	PRJNA1166329	infected	mhominis			0		0	
+sylph_m95	myco_SRR30825888	PRJNA1166329	infected	mhominis			0		0	
+bbsplit_m0.76	myco_SRR30825891	PRJNA1166329	control	-	25	0	0	0	0	bdiazoefficiens,spaucimobilis,bcepacia
+bycatch_default	myco_SRR30825891	PRJNA1166329	control	-	20	0	1	0	0	spaucimobilis,Bacteria,bdiazoefficiens
+bycatch_mf0	myco_SRR30825891	PRJNA1166329	control	-	22.5	0	1	0	0	spaucimobilis,bdiazoefficiens,Bacteria
+deacon_a2	myco_SRR30825891	PRJNA1166329	control	-	22	0	0	0	0	contaminant
+fqscreen_default	myco_SRR30825891	PRJNA1166329	control	-	56	0	1	0	0	cvibrioides,bacterial,ecoli
+fqscreen_sens	myco_SRR30825891	PRJNA1166329	control	-	166	0	1	0	0	cvibrioides,smaltophilia,bacterial
+kraken2_c0	myco_SRR30825891	PRJNA1166329	control	-	36.5	0	1	0.5	0	cvibrioides,bdiazoefficiens,spaucimobilis
+kunpeng_c0.05	myco_SRR30825891	PRJNA1166329	control	-	23.5	0	0	0	0	spaucimobilis,bdiazoefficiens,ecoli
+kunpeng_c0	myco_SRR30825891	PRJNA1166329	control	-	145	0	1	0	0	cvibrioides,bdiazoefficiens,spaucimobilis
+sourmash_th50000	myco_SRR30825891	PRJNA1166329	control	-			0		0	
+sylph_m95	myco_SRR30825891	PRJNA1166329	control	-			0		0	
+bbsplit_m0.76	myco_SRR30825892	PRJNA1166329	control	-	22.5	0	0	0	0	bcepacia,ecoli,axylosoxidans
+bycatch_default	myco_SRR30825892	PRJNA1166329	control	-	15	0	1	0	0	Bacteria,ecoli,axylosoxidans
+bycatch_mf0	myco_SRR30825892	PRJNA1166329	control	-	18	0	1	0	0	ecoli,bcepacia,Bacteria
+deacon_a2	myco_SRR30825892	PRJNA1166329	control	-	13.5	0	0	0	0	contaminant
+fqscreen_default	myco_SRR30825892	PRJNA1166329	control	-	48.5	0	1	0	0	cvibrioides,bacterial,bcepacia
+fqscreen_sens	myco_SRR30825892	PRJNA1166329	control	-	173	0	1	0	0	cvibrioides,smaltophilia,bacterial
+kraken2_c0	myco_SRR30825892	PRJNA1166329	control	-	30.5	0	1	0	0	cvibrioides,bcepacia,ecoli
+kunpeng_c0.05	myco_SRR30825892	PRJNA1166329	control	-	19.5	0	0	0	0	bcepacia,ecoli,axylosoxidans
+kunpeng_c0	myco_SRR30825892	PRJNA1166329	control	-	148.5	0	1	0	0	cvibrioides,bcepacia,ecoli
+sourmash_th50000	myco_SRR30825892	PRJNA1166329	control	-			0		0	
+sylph_m95	myco_SRR30825892	PRJNA1166329	control	-			0		0	
+bbsplit_m0.76	myco_SRR30825893	PRJNA1166329	control	-	61.5	0	1	0	0	efaecalis,bsubtilis,cperfringens
+bycatch_default	myco_SRR30825893	PRJNA1166329	control	-	44	0	1	0	0	Bacteria,bsubtilis,bcepacia
+bycatch_mf0	myco_SRR30825893	PRJNA1166329	control	-	54	0	1	0	0	Bacteria,efaecalis,cperfringens
+deacon_a2	myco_SRR30825893	PRJNA1166329	control	-	48.5	0	0	0	0	contaminant
+fqscreen_default	myco_SRR30825893	PRJNA1166329	control	-	84.5	0	1	0	0	bacterial,cvibrioides,cperfringens
+fqscreen_sens	myco_SRR30825893	PRJNA1166329	control	-	185.5	0	1	0	0	cvibrioides,bacterial,smaltophilia
+kraken2_c0	myco_SRR30825893	PRJNA1166329	control	-	73	0	1	0	0	efaecalis,bsubtilis,cvibrioides
+kunpeng_c0.05	myco_SRR30825893	PRJNA1166329	control	-	62	0	1	0	0	bacterial,efaecalis,bsubtilis
+kunpeng_c0	myco_SRR30825893	PRJNA1166329	control	-	153	0	1	0	0	cvibrioides,efaecalis,bacterial
+sourmash_th50000	myco_SRR30825893	PRJNA1166329	control	-			0		0	
+sylph_m95	myco_SRR30825893	PRJNA1166329	control	-			0		0	
+bbsplit_m0.76	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	98	0	1	0	0	spaucimobilis,ecoli,rpickettii
+bycatch_default	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	73.5	0	1	0	0	spaucimobilis,ecoli,Bacteria
+bycatch_mf0	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	83.5	0	1	0	0	spaucimobilis,ecoli,Bacteria
+deacon_a2	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	79.5	0	0	0	0	contaminant
+fqscreen_default	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	91	0	1	0	0	bacterial,ecoli,cacnes
+fqscreen_sens	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	109	0	1	0	0	bacterial,ecoli,cacnes
+kraken2_c0	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	100	0	1	0	0	spaucimobilis,ecoli,bacterial
+kunpeng_c0.05	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	92	0	1	0	0	spaucimobilis,ecoli,bacterial
+kunpeng_c0	myco_SRR14931013	PRJNA742024	infected	mpneumoniae	109.5	0	1	0	0	spaucimobilis,ecoli,bacterial
+sourmash_th50000	myco_SRR14931013	PRJNA742024	infected	mpneumoniae			0		0	
+sylph_m95	myco_SRR14931013	PRJNA742024	infected	mpneumoniae			0		0	
+bbsplit_m0.76	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	199.5	0	1	1.5	0	spaucimobilis,ecoli,cacnes
+bycatch_default	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	137	0	1	0	0	ecoli,cacnes,Bacteria
+bycatch_mf0	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	164	0	1	0	0	ecoli,cacnes,Bacteria
+deacon_a2	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	153.5	0	1	0	0	contaminant
+fqscreen_default	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	188.5	0	1	0	0	bacterial,cacnes,ecoli
+fqscreen_sens	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	235	0	1	0	0	bacterial,cacnes,ecoli
+kraken2_c0	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	210	0	1	0	0	ecoli,spaucimobilis,cacnes
+kunpeng_c0.05	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	188.5	0	1	0	0	ecoli,spaucimobilis,bacterial
+kunpeng_c0	myco_SRR14931014	PRJNA742024	infected	mpneumoniae	232.5	0	1	0	0	ecoli,spaucimobilis,cacnes
+sourmash_th50000	myco_SRR14931014	PRJNA742024	infected	mpneumoniae			0		0	
+sylph_m95	myco_SRR14931014	PRJNA742024	infected	mpneumoniae			0		0	
+bbsplit_m0.76	myco_SRR14931011	PRJNA742024	infected	mgenitalium	374.5	0	1	11.5	1	bacterial,spaucimobilis,ecoli
+bycatch_default	myco_SRR14931011	PRJNA742024	infected	mgenitalium	171	0	1	0	0	Bacteria,spaucimobilis,ecoli
+bycatch_mf0	myco_SRR14931011	PRJNA742024	infected	mgenitalium	278	0	1	0	0	Bacteria,spaucimobilis,morale
+deacon_a2	myco_SRR14931011	PRJNA742024	infected	mgenitalium	204.5	0	1	0	0	contaminant
+fqscreen_default	myco_SRR14931011	PRJNA742024	infected	mgenitalium	356	0	1	0	0	bacterial,morale,ecoli
+fqscreen_sens	myco_SRR14931011	PRJNA742024	infected	mgenitalium	494.5	1	1	0	0	bacterial,ecoli,morale
+kraken2_c0	myco_SRR14931011	PRJNA742024	infected	mgenitalium	425	1	1	0	0	bacterial,spaucimobilis,morale
+kunpeng_c0.05	myco_SRR14931011	PRJNA742024	infected	mgenitalium	351	1	1	0	0	bacterial,spaucimobilis,morale
+kunpeng_c0	myco_SRR14931011	PRJNA742024	infected	mgenitalium	484.5	1	1	0	0	bacterial,spaucimobilis,morale
+sourmash_th50000	myco_SRR14931011	PRJNA742024	infected	mgenitalium			0		0	
+sylph_m95	myco_SRR14931011	PRJNA742024	infected	mgenitalium			0		0	
+bbsplit_m0.76	myco_SRR14931012	PRJNA742024	infected	mgenitalium	888.5	1	1	11.5	1	spaucimobilis,bacterial,ecoli
+bycatch_default	myco_SRR14931012	PRJNA742024	infected	mgenitalium	523	1	1	0	0	Bacteria,spaucimobilis,ecoli
+bycatch_mf0	myco_SRR14931012	PRJNA742024	infected	mgenitalium	683	1	1	0	0	Bacteria,spaucimobilis,ecoli
+deacon_a2	myco_SRR14931012	PRJNA742024	infected	mgenitalium	583.5	1	1	0	0	contaminant
+fqscreen_default	myco_SRR14931012	PRJNA742024	infected	mgenitalium	811.5	1	1	0	0	bacterial,ecoli,rpickettii
+fqscreen_sens	myco_SRR14931012	PRJNA742024	infected	mgenitalium	1092.5	1	1	0	0	bacterial,ecoli,rpickettii
+kraken2_c0	myco_SRR14931012	PRJNA742024	infected	mgenitalium	944.5	1	1	0	0	spaucimobilis,bacterial,ecoli
+kunpeng_c0.05	myco_SRR14931012	PRJNA742024	infected	mgenitalium	809.5	1	1	0	0	bacterial,spaucimobilis,ecoli
+kunpeng_c0	myco_SRR14931012	PRJNA742024	infected	mgenitalium	1060	1	1	0	0	bacterial,spaucimobilis,ecoli
+sourmash_th50000	myco_SRR14931012	PRJNA742024	infected	mgenitalium			0		0	
+sylph_m95	myco_SRR14931012	PRJNA742024	infected	mgenitalium			0		0	
+bbsplit_m0.76	myco_SRR14931015	PRJNA742024	control	-	91.5	0	1	0	0	spaucimobilis,ecoli,cacnes
+bycatch_default	myco_SRR14931015	PRJNA742024	control	-	73.5	0	1	0	0	ecoli,cacnes,Bacteria
+bycatch_mf0	myco_SRR14931015	PRJNA742024	control	-	82.5	0	1	0	0	spaucimobilis,ecoli,cacnes
+deacon_a2	myco_SRR14931015	PRJNA742024	control	-	77.5	0	0	0	0	contaminant
+fqscreen_default	myco_SRR14931015	PRJNA742024	control	-	87.5	0	1	0	0	bacterial,cacnes,ecoli
+fqscreen_sens	myco_SRR14931015	PRJNA742024	control	-	99	0	1	0	0	bacterial,cacnes,ecoli
+kraken2_c0	myco_SRR14931015	PRJNA742024	control	-	90.5	0	1	0	0	spaucimobilis,ecoli,cacnes
+kunpeng_c0.05	myco_SRR14931015	PRJNA742024	control	-	82.5	0	1	0	0	spaucimobilis,ecoli,cacnes
+kunpeng_c0	myco_SRR14931015	PRJNA742024	control	-	96	0	1	0	0	spaucimobilis,ecoli,cacnes
+sourmash_th50000	myco_SRR14931015	PRJNA742024	control	-			0		0	
+sylph_m95	myco_SRR14931015	PRJNA742024	control	-			0		0	
+bbsplit_m0.76	myco_SRR14931016	PRJNA742024	control	-	74	0	1	0	0	cacnes,ecoli,spaucimobilis
+bycatch_default	myco_SRR14931016	PRJNA742024	control	-	63.5	0	1	0	0	ecoli,cacnes,spaucimobilis
+bycatch_mf0	myco_SRR14931016	PRJNA742024	control	-	68	0	1	0	0	ecoli,cacnes,spaucimobilis
+deacon_a2	myco_SRR14931016	PRJNA742024	control	-	65.5	0	0	0	0	contaminant
+fqscreen_default	myco_SRR14931016	PRJNA742024	control	-	72.5	0	1	0	0	bacterial,cacnes,ecoli
+fqscreen_sens	myco_SRR14931016	PRJNA742024	control	-	77	0	1	0	0	bacterial,cacnes,ecoli
+kraken2_c0	myco_SRR14931016	PRJNA742024	control	-	77	0	1	0	0	ecoli,cacnes,spaucimobilis
+kunpeng_c0.05	myco_SRR14931016	PRJNA742024	control	-	69.5	0	1	0	0	ecoli,cacnes,spaucimobilis
+kunpeng_c0	myco_SRR14931016	PRJNA742024	control	-	78	0	1	0	0	ecoli,cacnes,spaucimobilis
+sourmash_th50000	myco_SRR14931016	PRJNA742024	control	-			0		0	
+sylph_m95	myco_SRR14931016	PRJNA742024	control	-			0		0	

@@ -1,0 +1,4 @@
+Input is being processed as paired
+Input:                  	1160000 reads 		141567234 bases.
+Contaminants:           	223704 reads (19.28%) 	27471471 bases (19.41%)
+Result:                 	936296 reads (80.72%) 	114095763 bases (80.59%)

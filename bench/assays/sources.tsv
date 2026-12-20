@@ -1,0 +1,57 @@
+# picked 2026-12-18 by pick_assays.py
+role	name	run	study	instrument	pairs	bases	extra	sample_title
+rna_blank	PRJNA785930	SRR17119296	PRJNA785930	Illumina NovaSeq 6000	42009907	12602972100	-	Control, HTP0001B2
+rna_blank	PRJNA1163403	SRR30751795	PRJNA1163403	Illumina NovaSeq 6000	35657973	10382415591	-	KT-186
+rna_blank	PRJNA1064226	SRR27537819	PRJNA1064226	Illumina NovaSeq 6000	76837284	16727561166	-	Human sample from Homo sapiens
+rna_pool	rpickettii	SRR13132132	PRJNA680577	NextSeq 500	11629058	2250848007	329	Ralstonia pickettii isolated from pathogenic Rhizopus micrsporus
+rna_pool	bdiazoefficiens	SRR8955127	PRJNA535436	Illumina HiSeq 2000	4000000	808000000	1355477	WT_1
+rna_pool	dacidovorans	SRR8529673	PRJNA457231	Illumina HiSeq 2500	13186466	2663666132	80866	Delftia acidovorans ATCC 11299b Transcriptome - 14 5
+rna_pool	mextorquens	ERR2822809	PRJEB29055	Illumina HiSeq 4000	16567085	5003259670	408	
+rna_pool	bcepacia	SRR35900972	PRJNA1354655	Illumina NovaSeq 6000	7054152	2116245600	292	Microbe sample from Burkholderia cepacia
+rna_pool	abaumannii	DRR317626	PRJDB12223	Illumina HiSeq 2500	4048838	817865276	470	ATCC_19606_MD1_biological_replicate_1
+rna_pool	paeruginosa	DRR623698	PRJDB19804	Illumina NovaSeq X	29949050	9044613100	287	Pseudomonas aeruginosa in the presence of MVs, biological replicate 1
+rna_pool	smaltophilia	DRR1057443	PRJDB42349	Illumina NovaSeq X Plus	28078646	5671886492	40324	Stenotrophomonas maltophilia strain HASPN53-1
+rna_pool	cmetallidurans	SRR11696410	PRJNA420641	Illumina HiSeq 2500	16682016	3336403200	119219	Microbe sample from Cupriavidus metallidurans
+rna_pool	bdiminuta	SRR22033453	PRJNA894131	Illumina NovaSeq 6000	18755668	5626700400	293	a3-7d
+rna_pool	cvibrioides	SRR6914603	PRJNA447937	Illumina MiSeq	3177629	999643551	155892	Caulobacter crescentus NA1000 wildtype mid-log phase biological replicate A
+rna_pool	hseropedicae	ERR2259356	PRJEB24473	Illumina HiSeq 2000	6773530	1368253060	964	fnr1 deletion Switch A
+rna_pool	cacnes	ERR10787787	PRJEB42527	Illumina NovaSeq 6000	40586872	6128617672	1747	C. acnes RNA sequencing
+rna_pool	sepidermidis	ERR1337995	PRJEB13166	Illumina HiSeq 2000	13091013	2616659293	1282	Tu3298_control_1
+rna_pool	mluteus	SRR5307603	PRJNA375108	Illumina HiSeq 2000	31381215	6276243000	1270	Microbe sample from Micrococcus luteus
+rna_pool	smitis	SRR7769049	PRJNA488478	Illumina HiSeq 2000	8369376	1690613952	28037	Microbe sample from Streptococcus mitis
+rna_pool	lmurinus	SRR26713012	PRJNA1036640	Illumina HiSeq 2000	17693792	5343525184	1622	Tg_lactobacillus_murinus_RNAseq_bio_rep_3
+rna_pool	lreuteri	SRR3218562	PRJNA294773	Illumina HiSeq 2000	14469353	2922809306	1598	Sample LRLRA for RNASeq of bacteria-bacteria co-culture experiments
+rna_pool	ljohnsonii	SRR9001435	PRJNA540736	Illumina HiSeq 2500	29926393	6045131386	33959	Microbe sample from Lactobacillus johnsonii
+rna_pool	amuciniphila	ERR6377042	PRJEB41424	Illumina HiSeq 2500	16160444	2424066600	239935	FAmuc1
+rna_pool	ecoli	DRR023050	PRJDB3140	Illumina HiSeq 2500	15144738	3059237076	562	BHY187-1
+rna_pool	saureus	DRR213609	PRJDB9388	Illumina MiSeq	1237378	692767074	1280	Staphylococcus aureus strain JMUB217-22-mutant-treated with oxacillin
+rna_pool	kpneumoniae	DRR532171	PRJDB17114	Illumina HiSeq X	20758997	6269217094	573	gntK-deficient Kp-2H7 sample #564 cultured in minimal medium with gluconic acid
+rna_pool	efaecalis	DRR1237397	PRJDB45273	Illumina NovaSeq 6000	25812385	7743715500	1351	CK2 (SAMC7493190)
+rna_pool	bsubtilis	DRR139003	PRJDB7101	Illumina HiSeq 4000	17265981	5179794300	1423	wild type cells
+rna_pool	hinfluenzae	ERR752901	PRJEB8369	Illumina HiSeq 2000	29177077	5893769554	727	RNA-seq to identify the effect of beclomethasone on Haemophilus influenzae gene expression.
+rna_pool	cperfringens	SRR2096526	PRJNA289479	Illumina HiSeq 2500	4000000	808000000	1502	CP4-1-in vitro
+rna_pool	mtuberculosis	DRR138919	PRJDB7000	Illumina HiSeq 2500	22057142	4455542684	1773	Transcriptome of a control sample of Mycobacterium bovis BCG Tokyo 172, replicate 1
+rna_pool	spyogenes	DRR035419	PRJDB3008	Illumina MiSeq	1396343	759724755	1314	W-rocA-2h-S13
+myco_infected	mhominis	SRR30825886	PRJNA1166329	Illumina NovaSeq 6000	23607374	7082212200	PRJNA1166329	BPH-1, Mh5
+myco_infected	mhominis	SRR30825887	PRJNA1166329	Illumina NovaSeq 6000	28733888	8620166400	PRJNA1166329	BPH-1, Mh4
+myco_infected	mhominis	SRR30825888	PRJNA1166329	Illumina NovaSeq 6000	26044767	7813430100	PRJNA1166329	BPH-1, Mh3
+myco_control	-	SRR30825891	PRJNA1166329	Illumina NovaSeq 6000	33330949	9999284700	PRJNA1166329	BPH-1, Mock5
+myco_control	-	SRR30825892	PRJNA1166329	Illumina NovaSeq 6000	24712371	7413711300	PRJNA1166329	BPH-1, Mock4
+myco_control	-	SRR30825893	PRJNA1166329	Illumina NovaSeq 6000	20060283	6018084900	PRJNA1166329	BPH-1, Mock3
+myco_infected	mpneumoniae	SRR14931013	PRJNA742024	Illumina NovaSeq 6000	21224500	6367350000	PRJNA742024	HeLaMp rep 1
+myco_infected	mpneumoniae	SRR14931014	PRJNA742024	Illumina NovaSeq 6000	21426871	6428061300	PRJNA742024	HeLaMp rep 2
+myco_infected	mgenitalium	SRR14931011	PRJNA742024	Illumina NovaSeq 6000	21703211	6510963300	PRJNA742024	HeLaG371 rep 1
+myco_infected	mgenitalium	SRR14931012	PRJNA742024	Illumina NovaSeq 6000	23628314	7088494200	PRJNA742024	HeLaG372 rep 2
+myco_control	-	SRR14931015	PRJNA742024	Illumina NovaSeq 6000	21538559	6461567700	PRJNA742024	HeLaPBS rep 1
+myco_control	-	SRR14931016	PRJNA742024	Illumina NovaSeq 6000	22826893	6848067900	PRJNA742024	HeLaPBS rep 2
+16s_blank	PRJNA596776	SRR12542271	PRJNA596776	Illumina MiSeq	331761	187785158	-	Appendicitis
+16s_blank	PRJNA596776	SRR12542272	PRJNA596776	Illumina MiSeq	830140	469485076	-	Appendicitis
+16s_blank	PRJNA596776	SRR12542273	PRJNA596776	Illumina MiSeq	650634	336452991	-	Appendicitis
+mock	PRJEB73593	ERR12736123	PRJEB73593	Illumina MiSeq	2514728	756933128	-	ZymoBIOMICS_D6300
+mock	PRJEB73593	ERR14847100	PRJEB73593	Illumina MiSeq	1315310	395908310	-	ZymoBIOMICS_D6300
+mock	PRJNA762081	SRR16961582	PRJNA762081	Illumina MiSeq	194384	116809321	-	Metagenome sample from synthetic metagenome: ZymoBIOMICS Microbial Community Standard (cat. D6300)
+mock	PRJNA762081	SRR16961583	PRJNA762081	Illumina MiSeq	173770	104421175	-	Metagenome sample from synthetic metagenome: ZymoBIOMICS Microbial Community Standard (cat. D6300)
+spike_human	human	SRR14724532	PRJNA734598	Illumina NovaSeq 6000	355791257	107448959614	-	Human sample from Homo sapiens
+spike_phix	phix	ERR266411	PRJEB1861	Illumina HiSeq 2000	1450130	145013000	-	PhiX174
+mock	PRJNA1065643	SRR27587611	PRJNA1065643	Illumina MiSeq	119602	72000404	-	Positive control – PCR (Zymo D6305)
+mock	PRJNA1065643	SRR27587622	PRJNA1065643	Illumina MiSeq	92338	55587476	-	Positive control – sampling trip (Zymo D6305)

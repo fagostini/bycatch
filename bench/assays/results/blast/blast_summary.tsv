@@ -1,0 +1,8 @@
+category	tool	checked	host	bacterium	other	no_hit_host	no_hit
+blank_calls	bbsplit_m0.76	42	0	41	0	0	1
+blank_calls	bycatch_default	43	0	43	0	0	0
+blank_calls	deacon_a2	43	0	43	0	0	0
+blank_calls	fqscreen_default	43	0	41	1	0	1
+blank_calls	kraken2_c0	43	0	43	0	0	0
+blank_calls	kunpeng_c0	43	0	41	0	1	1
+disputed_blank	all	43	0	39	0	0	4

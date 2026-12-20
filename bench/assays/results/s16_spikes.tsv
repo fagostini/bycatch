@@ -1,0 +1,265 @@
+tool_setting	mix	spike	replicate	level	uniform_detected	own_detected	perread_frac_err	own_estimate	own_frac_err
+bbsplit_m0.76	s16mix_human_r1_0.0001	human	1	0.0001	0	1	1726.1		
+bycatch_default	s16mix_human_r1_0.0001	human	1	0.0001	0	0	1605.17	0.160657	1605.57
+bycatch_mf0	s16mix_human_r1_0.0001	human	1	0.0001	0	0	1616.83	0.161823	1617.23
+deacon_a2	s16mix_human_r1_0.0001	human	1	0.0001	0	-	1608.73		
+fqscreen_default	s16mix_human_r1_0.0001	human	1	0.0001	0	1	1700.6		
+fqscreen_sens	s16mix_human_r1_0.0001	human	1	0.0001	0	1	1728.8		
+kraken2_c0	s16mix_human_r1_0.0001	human	1	0.0001	0	1	1699.97	0.17587	1757.7
+kunpeng_c0.05	s16mix_human_r1_0.0001	human	1	0.0001	0	1	1698.13		
+kunpeng_c0	s16mix_human_r1_0.0001	human	1	0.0001	0	1	1706.6		
+sourmash_th50000	s16mix_human_r1_0.0001	human	1	0.0001		1		0.200797	2006.97
+sylph_m95	s16mix_human_r1_0.0001	human	1	0.0001		0		0	1
+bbsplit_m0.76	s16mix_human_r1_0.001	human	1	0.001	0	1	172.457		
+bycatch_default	s16mix_human_r1_0.001	human	1	0.001	0	0	160.37	0.16141	160.41
+bycatch_mf0	s16mix_human_r1_0.001	human	1	0.001	0	0	161.54	0.16258	161.58
+deacon_a2	s16mix_human_r1_0.001	human	1	0.001	0	-	160.723		
+fqscreen_default	s16mix_human_r1_0.001	human	1	0.001	0	1	169.9		
+fqscreen_sens	s16mix_human_r1_0.001	human	1	0.001	0	1	172.723		
+kraken2_c0	s16mix_human_r1_0.001	human	1	0.001	0	1	169.843	0.17664	175.64
+kunpeng_c0.05	s16mix_human_r1_0.001	human	1	0.001	0	1	169.657		
+kunpeng_c0	s16mix_human_r1_0.001	human	1	0.001	0	1	170.507		
+sourmash_th50000	s16mix_human_r1_0.001	human	1	0.001		1		0.201647	200.647
+sylph_m95	s16mix_human_r1_0.001	human	1	0.001		0		0	1
+bbsplit_m0.76	s16mix_human_r1_0.01	human	1	0.01	0	1	17.077		
+bycatch_default	s16mix_human_r1_0.01	human	1	0.01	0	0	15.8743	0.168783	15.8783
+bycatch_mf0	s16mix_human_r1_0.01	human	1	0.01	0	0	15.9957	0.169997	15.9997
+deacon_a2	s16mix_human_r1_0.01	human	1	0.01	0	-	15.9153		
+fqscreen_default	s16mix_human_r1_0.01	human	1	0.01	0	1	16.821		
+fqscreen_sens	s16mix_human_r1_0.01	human	1	0.01	0	1	17.0977		
+kraken2_c0	s16mix_human_r1_0.01	human	1	0.01	0	1	16.8157	0.18416	17.416
+kunpeng_c0.05	s16mix_human_r1_0.01	human	1	0.01	0	1	16.7957		
+kunpeng_c0	s16mix_human_r1_0.01	human	1	0.01	0	1	16.8843		
+sourmash_th50000	s16mix_human_r1_0.01	human	1	0.01		1		0.210424	20.0424
+sylph_m95	s16mix_human_r1_0.01	human	1	0.01		0		0	1
+bbsplit_m0.76	s16mix_human_r1_0.1	human	1	0.1	0	1	1.55183		
+bycatch_default	s16mix_human_r1_0.1	human	1	0.1	0	1	1.43677	0.243717	1.43717
+bycatch_mf0	s16mix_human_r1_0.1	human	1	0.1	0	1	1.45207	0.245247	1.45247
+deacon_a2	s16mix_human_r1_0.1	human	1	0.1	0	-	1.44333		
+fqscreen_default	s16mix_human_r1_0.1	human	1	0.1	0	1	1.52533		
+fqscreen_sens	s16mix_human_r1_0.1	human	1	0.1	0	1	1.5482		
+kraken2_c0	s16mix_human_r1_0.1	human	1	0.1	0	1	1.5251	0.2604	1.604
+kunpeng_c0.05	s16mix_human_r1_0.1	human	1	0.1	0	1	1.5198		
+kunpeng_c0	s16mix_human_r1_0.1	human	1	0.1	0	1	1.5331		
+sourmash_th50000	s16mix_human_r1_0.1	human	1	0.1		1		0.289344	1.89344
+sylph_m95	s16mix_human_r1_0.1	human	1	0.1		0		0	1
+bbsplit_m0.76	s16mix_human_r2_0.0001	human	2	0.0001	1	1	4441.77		
+bycatch_default	s16mix_human_r2_0.0001	human	2	0.0001	1	0	4230.37	0.42321	4231.1
+bycatch_mf0	s16mix_human_r2_0.0001	human	2	0.0001	1	0	4315.63	0.43176	4316.6
+deacon_a2	s16mix_human_r2_0.0001	human	2	0.0001	1	-	4288.23		
+fqscreen_default	s16mix_human_r2_0.0001	human	2	0.0001	1	1	4353.77		
+fqscreen_sens	s16mix_human_r2_0.0001	human	2	0.0001	1	1	4458.8		
+kraken2_c0	s16mix_human_r2_0.0001	human	2	0.0001	1	1	4416.03	0.46192	4618.2
+kunpeng_c0.05	s16mix_human_r2_0.0001	human	2	0.0001	1	1	4361.3		
+kunpeng_c0	s16mix_human_r2_0.0001	human	2	0.0001	1	1	4455.17		
+sourmash_th50000	s16mix_human_r2_0.0001	human	2	0.0001		1		0.390195	3900.95
+sylph_m95	s16mix_human_r2_0.0001	human	2	0.0001		0		0	1
+bbsplit_m0.76	s16mix_human_r2_0.001	human	2	0.001	1	1	443.727		
+bycatch_default	s16mix_human_r2_0.001	human	2	0.001	1	0	422.61	0.423683	422.683
+bycatch_mf0	s16mix_human_r2_0.001	human	2	0.001	1	0	431.127	0.432223	431.223
+deacon_a2	s16mix_human_r2_0.001	human	2	0.001	1	-	428.397		
+fqscreen_default	s16mix_human_r2_0.001	human	2	0.001	1	1	434.923		
+fqscreen_sens	s16mix_human_r2_0.001	human	2	0.001	1	1	445.423		
+kraken2_c0	s16mix_human_r2_0.001	human	2	0.001	1	1	441.16	0.46237	461.37
+kunpeng_c0.05	s16mix_human_r2_0.001	human	2	0.001	1	1	435.69		
+kunpeng_c0	s16mix_human_r2_0.001	human	2	0.001	1	1	445.07		
+sourmash_th50000	s16mix_human_r2_0.001	human	2	0.001		1		0.390678	389.678
+sylph_m95	s16mix_human_r2_0.001	human	2	0.001		0		0	1
+bbsplit_m0.76	s16mix_human_r2_0.01	human	2	0.01	1	1	43.971		
+bycatch_default	s16mix_human_r2_0.01	human	2	0.01	1	0	41.8773	0.428843	41.8843
+bycatch_mf0	s16mix_human_r2_0.01	human	2	0.01	1	0	42.7223	0.437317	42.7317
+deacon_a2	s16mix_human_r2_0.01	human	2	0.01	1	-	42.453		
+fqscreen_default	s16mix_human_r2_0.01	human	2	0.01	1	1	43.0953		
+fqscreen_sens	s16mix_human_r2_0.01	human	2	0.01	1	1	44.1323		
+kraken2_c0	s16mix_human_r2_0.01	human	2	0.01	1	1	43.713	0.46741	45.741
+kunpeng_c0.05	s16mix_human_r2_0.01	human	2	0.01	1	1	43.1703		
+kunpeng_c0	s16mix_human_r2_0.01	human	2	0.01	1	1	44.101		
+sourmash_th50000	s16mix_human_r2_0.01	human	2	0.01		1		0.394395	38.4395
+sylph_m95	s16mix_human_r2_0.01	human	2	0.01		0		0	1
+bbsplit_m0.76	s16mix_human_r2_0.1	human	2	0.1	1	1	3.99823		
+bycatch_default	s16mix_human_r2_0.1	human	2	0.1	1	1	3.80127	0.480197	3.80197
+bycatch_mf0	s16mix_human_r2_0.1	human	2	0.1	1	1	3.88377	0.488467	3.88467
+deacon_a2	s16mix_human_r2_0.1	human	2	0.1	1	-	3.85663		
+fqscreen_default	s16mix_human_r2_0.1	human	2	0.1	1	1	3.9144		
+fqscreen_sens	s16mix_human_r2_0.1	human	2	0.1	1	1	4.00547		
+kraken2_c0	s16mix_human_r2_0.1	human	2	0.1	1	1	3.97077	0.51793	4.1793
+kunpeng_c0.05	s16mix_human_r2_0.1	human	2	0.1	1	1	3.91783		
+kunpeng_c0	s16mix_human_r2_0.1	human	2	0.1	1	1	4.00913		
+sourmash_th50000	s16mix_human_r2_0.1	human	2	0.1		1		0.436189	3.36189
+sylph_m95	s16mix_human_r2_0.1	human	2	0.1		0		0	1
+bbsplit_m0.76	s16mix_human_r3_0.0001	human	3	0.0001	1	1	5083.2		
+bycatch_default	s16mix_human_r3_0.0001	human	3	0.0001	1	0	5013.7	0.501543	5014.43
+bycatch_mf0	s16mix_human_r3_0.0001	human	3	0.0001	1	0	5030.33	0.503233	5031.33
+deacon_a2	s16mix_human_r3_0.0001	human	3	0.0001	1	-	5019.87		
+fqscreen_default	s16mix_human_r3_0.0001	human	3	0.0001	1	1	5064.33		
+fqscreen_sens	s16mix_human_r3_0.0001	human	3	0.0001	1	1	5068.57		
+kraken2_c0	s16mix_human_r3_0.0001	human	3	0.0001	1	1	5075.83	0.51874	5186.4
+kunpeng_c0.05	s16mix_human_r3_0.0001	human	3	0.0001	1	1	5071.4		
+kunpeng_c0	s16mix_human_r3_0.0001	human	3	0.0001	1	1	5078.23		
+sourmash_th50000	s16mix_human_r3_0.0001	human	3	0.0001		1		0.432407	4323.07
+sylph_m95	s16mix_human_r3_0.0001	human	3	0.0001		0		0	1
+bbsplit_m0.76	s16mix_human_r3_0.001	human	3	0.001	1	1	507.853		
+bycatch_default	s16mix_human_r3_0.001	human	3	0.001	1	0	500.917	0.50199	500.99
+bycatch_mf0	s16mix_human_r3_0.001	human	3	0.001	1	0	502.58	0.50368	502.68
+deacon_a2	s16mix_human_r3_0.001	human	3	0.001	1	-	501.533		
+fqscreen_default	s16mix_human_r3_0.001	human	3	0.001	1	1	505.967		
+fqscreen_sens	s16mix_human_r3_0.001	human	3	0.001	1	1	506.38		
+kraken2_c0	s16mix_human_r3_0.001	human	3	0.001	1	1	507.113	0.51918	518.18
+kunpeng_c0.05	s16mix_human_r3_0.001	human	3	0.001	1	1	506.673		
+kunpeng_c0	s16mix_human_r3_0.001	human	3	0.001	1	1	507.353		
+sourmash_th50000	s16mix_human_r3_0.001	human	3	0.001		1		0.43274	431.74
+sylph_m95	s16mix_human_r3_0.001	human	3	0.001		0		0	1
+bbsplit_m0.76	s16mix_human_r3_0.01	human	3	0.01	1	1	50.3177		
+bycatch_default	s16mix_human_r3_0.01	human	3	0.01	1	0	49.6227	0.5063	49.63
+bycatch_mf0	s16mix_human_r3_0.01	human	3	0.01	1	0	49.792	0.50802	49.802
+deacon_a2	s16mix_human_r3_0.01	human	3	0.01	1	-	49.688		
+fqscreen_default	s16mix_human_r3_0.01	human	3	0.01	1	1	50.125		
+fqscreen_sens	s16mix_human_r3_0.01	human	3	0.01	1	1	50.1643		
+kraken2_c0	s16mix_human_r3_0.01	human	3	0.01	1	1	50.243	0.52353	51.353
+kunpeng_c0.05	s16mix_human_r3_0.01	human	3	0.01	1	1	50.1943		
+kunpeng_c0	s16mix_human_r3_0.01	human	3	0.01	1	1	50.2683		
+sourmash_th50000	s16mix_human_r3_0.01	human	3	0.01		1		0.437437	42.7437
+sylph_m95	s16mix_human_r3_0.01	human	3	0.01		0		0	1
+bbsplit_m0.76	s16mix_human_r3_0.1	human	3	0.1	1	1	4.5737		
+bycatch_default	s16mix_human_r3_0.1	human	3	0.1	1	1	4.50503	0.550573	4.50573
+bycatch_mf0	s16mix_human_r3_0.1	human	3	0.1	1	1	4.52467	0.552563	4.52563
+deacon_a2	s16mix_human_r3_0.1	human	3	0.1	1	-	4.51303		
+fqscreen_default	s16mix_human_r3_0.1	human	3	0.1	1	1	4.5524		
+fqscreen_sens	s16mix_human_r3_0.1	human	3	0.1	1	1	4.55357		
+kraken2_c0	s16mix_human_r3_0.1	human	3	0.1	1	1	4.56407	0.56768	4.6768
+kunpeng_c0.05	s16mix_human_r3_0.1	human	3	0.1	1	1	4.55653		
+kunpeng_c0	s16mix_human_r3_0.1	human	3	0.1	1	1	4.56883		
+sourmash_th50000	s16mix_human_r3_0.1	human	3	0.1		1		0.482706	3.82706
+sylph_m95	s16mix_human_r3_0.1	human	3	0.1		0		0	1
+bbsplit_m0.76	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.166667		
+bycatch_default	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.0666667	0.000113	0.13
+bycatch_mf0	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.1	0.000123	0.23
+deacon_a2	s16mix_phix_r1_0.0001	phix	1	0.0001	0	-	1		
+fqscreen_default	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.0666667		
+fqscreen_sens	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.1		
+kraken2_c0	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.3	0.00013	0.3
+kunpeng_c0.05	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.233333		
+kunpeng_c0	s16mix_phix_r1_0.0001	phix	1	0.0001	1	1	0.3		
+sourmash_th50000	s16mix_phix_r1_0.0001	phix	1	0.0001		0		0	1
+sylph_m95	s16mix_phix_r1_0.0001	phix	1	0.0001		0		0	1
+bbsplit_m0.76	s16mix_phix_r1_0.001	phix	1	0.001	1	1	0.0166667		
+bycatch_default	s16mix_phix_r1_0.001	phix	1	0.001	1	0	0.00666667	0.001013	0.013
+bycatch_mf0	s16mix_phix_r1_0.001	phix	1	0.001	1	0	0.01	0.001023	0.023
+deacon_a2	s16mix_phix_r1_0.001	phix	1	0.001	0	-	1		
+fqscreen_default	s16mix_phix_r1_0.001	phix	1	0.001	1	1	0.00666667		
+fqscreen_sens	s16mix_phix_r1_0.001	phix	1	0.001	1	1	0.01		
+kraken2_c0	s16mix_phix_r1_0.001	phix	1	0.001	1	1	0.03	0.00106	0.06
+kunpeng_c0.05	s16mix_phix_r1_0.001	phix	1	0.001	1	1	0.0233333		
+kunpeng_c0	s16mix_phix_r1_0.001	phix	1	0.001	1	1	0.03		
+sourmash_th50000	s16mix_phix_r1_0.001	phix	1	0.001		0		0	1
+sylph_m95	s16mix_phix_r1_0.001	phix	1	0.001		0		0	1
+bbsplit_m0.76	s16mix_phix_r1_0.01	phix	1	0.01	1	1	0.00166667		
+bycatch_default	s16mix_phix_r1_0.01	phix	1	0.01	1	0	0.00133333	0.009993	0.0007
+bycatch_mf0	s16mix_phix_r1_0.01	phix	1	0.01	1	0	0.000333333	0.01001	0.001
+deacon_a2	s16mix_phix_r1_0.01	phix	1	0.01	0	-	1		
+fqscreen_default	s16mix_phix_r1_0.01	phix	1	0.01	1	1	0.000333333		
+fqscreen_sens	s16mix_phix_r1_0.01	phix	1	0.01	1	1	0.000666667		
+kraken2_c0	s16mix_phix_r1_0.01	phix	1	0.01	1	1	0.003	0.01037	0.037
+kunpeng_c0.05	s16mix_phix_r1_0.01	phix	1	0.01	1	1	0.00233333		
+kunpeng_c0	s16mix_phix_r1_0.01	phix	1	0.01	1	1	0.003		
+sourmash_th50000	s16mix_phix_r1_0.01	phix	1	0.01		0		0	1
+sylph_m95	s16mix_phix_r1_0.01	phix	1	0.01		0		0	1
+bbsplit_m0.76	s16mix_phix_r1_0.1	phix	1	0.1	1	1	0.0001		
+bycatch_default	s16mix_phix_r1_0.1	phix	1	0.1	1	1	0.00113333	0.099893	0.00107
+bycatch_mf0	s16mix_phix_r1_0.1	phix	1	0.1	1	1	0.0004	0.099974	0.00026
+deacon_a2	s16mix_phix_r1_0.1	phix	1	0.1	0	-	1		
+fqscreen_default	s16mix_phix_r1_0.1	phix	1	0.1	1	1	6.66667e-05		
+fqscreen_sens	s16mix_phix_r1_0.1	phix	1	0.1	1	1	0.0002		
+kraken2_c0	s16mix_phix_r1_0.1	phix	1	0.1	1	1	0.0003	0.10307	0.0307
+kunpeng_c0.05	s16mix_phix_r1_0.1	phix	1	0.1	1	1	0.000233333		
+kunpeng_c0	s16mix_phix_r1_0.1	phix	1	0.1	1	1	0.0003		
+sourmash_th50000	s16mix_phix_r1_0.1	phix	1	0.1		0		0	1
+sylph_m95	s16mix_phix_r1_0.1	phix	1	0.1		0		0	1
+bbsplit_m0.76	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.1		
+bycatch_default	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.133333	0.000113	0.13
+bycatch_mf0	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.133333	0.000113	0.13
+deacon_a2	s16mix_phix_r2_0.0001	phix	2	0.0001	0	-	1		
+fqscreen_default	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.133333		
+fqscreen_sens	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.166667		
+kraken2_c0	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.2	0.00013	0.3
+kunpeng_c0.05	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.2		
+kunpeng_c0	s16mix_phix_r2_0.0001	phix	2	0.0001	1	1	0.2		
+sourmash_th50000	s16mix_phix_r2_0.0001	phix	2	0.0001		0		0	1
+sylph_m95	s16mix_phix_r2_0.0001	phix	2	0.0001		0		0	1
+bbsplit_m0.76	s16mix_phix_r2_0.001	phix	2	0.001	1	1	0.01		
+bycatch_default	s16mix_phix_r2_0.001	phix	2	0.001	1	0	0.01	0.00101	0.01
+bycatch_mf0	s16mix_phix_r2_0.001	phix	2	0.001	1	0	0.0133333	0.001013	0.013
+deacon_a2	s16mix_phix_r2_0.001	phix	2	0.001	0	-	1		
+fqscreen_default	s16mix_phix_r2_0.001	phix	2	0.001	1	1	0.0133333		
+fqscreen_sens	s16mix_phix_r2_0.001	phix	2	0.001	1	1	0.0166667		
+kraken2_c0	s16mix_phix_r2_0.001	phix	2	0.001	1	1	0.02	0.00107	0.07
+kunpeng_c0.05	s16mix_phix_r2_0.001	phix	2	0.001	1	1	0.02		
+kunpeng_c0	s16mix_phix_r2_0.001	phix	2	0.001	1	1	0.02		
+sourmash_th50000	s16mix_phix_r2_0.001	phix	2	0.001		0		0	1
+sylph_m95	s16mix_phix_r2_0.001	phix	2	0.001		0		0	1
+bbsplit_m0.76	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0.001		
+bycatch_default	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0	0.01	0
+bycatch_mf0	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0.000666667	0.010007	0.0007
+deacon_a2	s16mix_phix_r2_0.01	phix	2	0.01	0	-	1		
+fqscreen_default	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0.001		
+fqscreen_sens	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0.001		
+kraken2_c0	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0.002	0.01047	0.047
+kunpeng_c0.05	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0.002		
+kunpeng_c0	s16mix_phix_r2_0.01	phix	2	0.01	1	1	0.002		
+sourmash_th50000	s16mix_phix_r2_0.01	phix	2	0.01		0		0	1
+sylph_m95	s16mix_phix_r2_0.01	phix	2	0.01		0		0	1
+bbsplit_m0.76	s16mix_phix_r2_0.1	phix	2	0.1	1	1	3.33333e-05		
+bycatch_default	s16mix_phix_r2_0.1	phix	2	0.1	1	1	0.000966667	0.099907	0.00093
+bycatch_mf0	s16mix_phix_r2_0.1	phix	2	0.1	1	1	0.0005	0.099953	0.00047
+deacon_a2	s16mix_phix_r2_0.1	phix	2	0.1	0	-	1		
+fqscreen_default	s16mix_phix_r2_0.1	phix	2	0.1	1	1	0.0002		
+fqscreen_sens	s16mix_phix_r2_0.1	phix	2	0.1	1	1	0.000266667		
+kraken2_c0	s16mix_phix_r2_0.1	phix	2	0.1	1	1	0.0002	0.10413	0.0413
+kunpeng_c0.05	s16mix_phix_r2_0.1	phix	2	0.1	1	1	0.0002		
+kunpeng_c0	s16mix_phix_r2_0.1	phix	2	0.1	1	1	0.0002		
+sourmash_th50000	s16mix_phix_r2_0.1	phix	2	0.1		0		0	1
+sylph_m95	s16mix_phix_r2_0.1	phix	2	0.1		0		0	1
+bbsplit_m0.76	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.466667		
+bycatch_default	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.333333	0.000133	0.33
+bycatch_mf0	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.466667	0.000153	0.53
+deacon_a2	s16mix_phix_r3_0.0001	phix	3	0.0001	0	-	1		
+fqscreen_default	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.533333		
+fqscreen_sens	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.633333		
+kraken2_c0	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.8	0.00018	0.8
+kunpeng_c0.05	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.7		
+kunpeng_c0	s16mix_phix_r3_0.0001	phix	3	0.0001	1	1	0.8		
+sourmash_th50000	s16mix_phix_r3_0.0001	phix	3	0.0001		0		0	1
+sylph_m95	s16mix_phix_r3_0.0001	phix	3	0.0001		0		0	1
+bbsplit_m0.76	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.0466667		
+bycatch_default	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.0333333	0.001033	0.033
+bycatch_mf0	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.0466667	0.001053	0.053
+deacon_a2	s16mix_phix_r3_0.001	phix	3	0.001	0	-	1		
+fqscreen_default	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.05		
+fqscreen_sens	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.06		
+kraken2_c0	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.08	0.0011	0.1
+kunpeng_c0.05	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.07		
+kunpeng_c0	s16mix_phix_r3_0.001	phix	3	0.001	1	1	0.08		
+sourmash_th50000	s16mix_phix_r3_0.001	phix	3	0.001		0		0	1
+sylph_m95	s16mix_phix_r3_0.001	phix	3	0.001		0		0	1
+bbsplit_m0.76	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.00433333		
+bycatch_default	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.002	0.01002	0.002
+bycatch_mf0	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.00333333	0.01004	0.004
+deacon_a2	s16mix_phix_r3_0.01	phix	3	0.01	0	-	1		
+fqscreen_default	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.005		
+fqscreen_sens	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.006		
+kraken2_c0	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.008	0.0103	0.03
+kunpeng_c0.05	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.007		
+kunpeng_c0	s16mix_phix_r3_0.01	phix	3	0.01	1	1	0.008		
+sourmash_th50000	s16mix_phix_r3_0.01	phix	3	0.01		0		0	1
+sylph_m95	s16mix_phix_r3_0.01	phix	3	0.01		0		0	1
+bbsplit_m0.76	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.0004		
+bycatch_default	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.00103333	0.0999	0.001
+bycatch_mf0	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.000366667	0.099973	0.00027
+deacon_a2	s16mix_phix_r3_0.1	phix	3	0.1	0	-	1		
+fqscreen_default	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.000166667		
+fqscreen_sens	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.000266667		
+kraken2_c0	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.000733333	0.10203	0.0203
+kunpeng_c0.05	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.000633333		
+kunpeng_c0	s16mix_phix_r3_0.1	phix	3	0.1	1	1	0.000766667		
+sourmash_th50000	s16mix_phix_r3_0.1	phix	3	0.1		0		0	1
+sylph_m95	s16mix_phix_r3_0.1	phix	3	0.1		0		0	1

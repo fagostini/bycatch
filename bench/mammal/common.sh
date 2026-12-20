@@ -6,7 +6,7 @@ F=$(cd "$P/../fair" && pwd)                               # shared converters, m
 WORK=${WORK:-/var/tmp/bench_mammal}
 mkdir -p "$WORK"/{stages,logs}
 export PATH="$WORK/bin:$WORK/env/bin:$PATH"
-G=$P/genomes.tsv
+G=${G:-$P/genomes.tsv}   # bench/assays passes its own list for the human16s index
 log() { echo "$(date +%T) $*"; }
 # A step is done only when its marker exists; the marker is written last (PROTOCOL.md "Stages")
 stage() { [ -e "$WORK/stages/$1.done" ]; }
